@@ -133,7 +133,7 @@ with `qgis-processing/`, `scripts/` or `tests/`.
 
 ## 3. Data reruns (real computation, needs the Flask/Earth Engine stack)
 
-- [ ] **Recompute days-over-95°F baselines for the 34 original metros.**
+- [x] **Recompute days-over-95°F baselines for the 34 original metros.**
   `data/expanded_wet_bulb_projections.json` `baseline_1995_2014` holds hand-made values for
   these metros. For example, Miami is 52 and Houston 96, against CMIP6 2025 values of 9 and 66.
   Run `qgis-processing/backfill_wetbulb.py` (it uses `rwb.compute_decade(..., 1995,
