@@ -472,7 +472,7 @@ export function buildCityReportHtml(
 
   <div class="foot">
     Weighting: ${esc(wNote)}.<br>
-    Sources: NASA NEX-GDDP-CMIP6 wet-bulb (SSP5-8.5) and temperature (SSP2-4.5, SSP5-8.5) projections. River-flow projections (USGS, Bureau of Reclamation, EPA, literature-parameterized). Utility supply portfolios. FEMA National Risk Index 2.0 (present-day, principal county). Methodology: docs/resilience-index-framework.html. This report is a decision aid, not a guarantee of future conditions.
+    Sources: NASA NEX-GDDP-CMIP6 wet-bulb (SSP5-8.5) and temperature (SSP2-4.5, SSP5-8.5) projections. River flow: an illustrative model (hand-set regional decline rates by basin, not gauge data or climate-model output). Utility supply portfolios. FEMA National Risk Index 2.0 (present-day, principal county). Methodology: docs/resilience-index-framework.html. This report is a decision aid, not a guarantee of future conditions.
   </div>
 </div>
 </body>

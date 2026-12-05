@@ -226,7 +226,7 @@ function ResilienceTrajectoryCard({ ranked, weights, trajectoryKeys }: Trajector
       series={series}
       fitYDomain
       yClamp={[0, 100]}
-      source="Climate Studio · NEX-GDDP-CMIP6 + USGS/BuRec + FEMA NRI"
+      source="Climate Studio · NEX-GDDP-CMIP6 (SSP5-8.5) + illustrative river model + FEMA NRI"
       chartId="resilience-trajectory"
     />
   )

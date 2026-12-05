@@ -222,7 +222,7 @@ Same rules as above. Each item was checked against the code and data before it w
   - Pass: the baseline names its 4 models. No field called `*_summer_*` holds an all-year
     value. `resolveSummerBaseline` has no annual or `0` fallback.
 
-- [ ] **River-model citations match the model.** `utils/cityReport.ts:475` and
+- [x] **River-model citations match the model.** `utils/cityReport.ts:475` and
   `dashboard/ResilienceLeaderboard.tsx:229` cite USGS / Bureau of Reclamation / EPA / CMIP6
   for river flow, and `MetroMapCard.tsx` says "literature-parameterized declines". The data
   says it is an illustrative model. Use the same wording as the River Flow layer.

@@ -244,9 +244,9 @@ export function MetroMapCard({ metroName, year, onClose, scenario }: MetroMapCar
             })()}
             <p className="mt-1 text-[11px] text-[var(--cs-text-tertiary)]">
               {r.waterCoverage === 'portfolio'
-                ? 'utility supply portfolio · sources weighted by share; rivers/reservoirs carry projected flow declines'
+                ? 'utility supply portfolio · sources weighted by share; river and reservoir declines from an illustrative river model'
                 : r.waterCoverage === 'river'
-                  ? 'dependency-weighted river flow · literature-parameterized declines'
+                  ? 'dependency-weighted river flow · illustrative river model'
                   : 'no mapped river source — placeholder default; treat with caution'}
             </p>
           </DimensionRow>
