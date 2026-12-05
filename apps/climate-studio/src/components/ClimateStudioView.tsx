@@ -3264,19 +3264,6 @@ export default function ClimateStudioView() {
     try {
       // Only process and add data when layer is active
       if (isWetBulbActive) {
-        // Helper to create circle polygon from center point
-        const createCirclePolygon = (lng: number, lat: number, radiusKm: number, numPoints: number = 64): number[][] => {
-          const coords: number[][] = []
-          const earthRadiusKm = 6371
-          for (let i = 0; i <= numPoints; i++) {
-            const angle = (i / numPoints) * 2 * Math.PI
-            const latOffset = (radiusKm / earthRadiusKm) * (180 / Math.PI)
-            const lngOffset = (radiusKm / earthRadiusKm) * (180 / Math.PI) / Math.cos(lat * Math.PI / 180)
-            coords.push([lng + lngOffset * Math.cos(angle), lat + latOffset * Math.sin(angle)])
-          }
-          return coords
-        }
-
         // Helper to interpolate between projection years
         const interpolateProjection = (projections: Record<string, any>, targetYear: number) => {
           if (!projections || Object.keys(projections).length === 0) {
@@ -3314,39 +3301,22 @@ export default function ClimateStudioView() {
           }
         }
 
-        // COLOR based on danger level (combines frequency and humidity intensity)
-        const getDangerColor = (wetBulbEvents: number, peakHumidity: number): string => {
-          const dangerScore = wetBulbEvents * (peakHumidity / 70)
-          if (dangerScore < 5) return '#93c5fd'   // Light blue - minimal risk
-          if (dangerScore < 15) return '#fde047'  // Yellow - low risk
-          if (dangerScore < 30) return '#fbbf24'  // Amber - moderate
-          if (dangerScore < 50) return '#fb923c'  // Orange - elevated
-          if (dangerScore < 80) return '#ef4444'  // Red - high risk
-          return '#991b1b' // Dark red - extreme danger
-        }
-
-        // OPACITY based on danger level - faint for low risk, solid for high risk
-        const getDangerOpacity = (wetBulbEvents: number, peakHumidity: number): number => {
-          const dangerScore = wetBulbEvents * (peakHumidity / 70)
-          if (dangerScore < 5) return 0.15
-          if (dangerScore < 15) return 0.25
-          if (dangerScore < 30) return 0.4
-          if (dangerScore < 50) return 0.55
-          if (dangerScore < 80) return 0.7
-          return 0.85
-        }
-
-        // SIZE based on events and population
-        const getRadiusFromDanger = (wetBulbEvents: number, metroPop: number): number => {
-          let baseRadius = 20
-          if (wetBulbEvents <= 3) baseRadius = 25
-          else if (wetBulbEvents <= 10) baseRadius = 35
-          else if (wetBulbEvents <= 25) baseRadius = 50
-          else if (wetBulbEvents <= 50) baseRadius = 70
-          else if (wetBulbEvents <= 75) baseRadius = 95
-          else baseRadius = 120
-          const popFactor = Math.min(1.3, 0.8 + (metroPop / 10000000))
-          return Math.round(baseRadius * popFactor)
+        // Colour by projected wet-bulb event count only. Markers are a fixed size:
+        // each value is a 50 km-radius average around the metro centre
+        // (qgis-processing/regenerate_wet_bulb.py), so a circle sized in km from
+        // invented thresholds and population read as an extent the data does not have.
+        const WET_BULB_EVENT_COLORS: Array<[number, string]> = [
+          [0, '#93c5fd'],   // none
+          [1, '#fde047'],   // 1-3
+          [4, '#fbbf24'],   // 4-10
+          [11, '#fb923c'],  // 11-25
+          [26, '#ef4444'],  // 26-50
+          [51, '#991b1b'],  // more than 50
+        ]
+        const colorForEvents = (events: number): string => {
+          let color = WET_BULB_EVENT_COLORS[0][1]
+          for (const [min, c] of WET_BULB_EVENT_COLORS) if (events >= min) color = c
+          return color
         }
 
         // Generate GeoJSON features from expanded wet bulb data
@@ -3368,18 +3338,13 @@ export default function ClimateStudioView() {
             // Skip if no projection data
             if (!projection) return null
 
-            const radiusKm = getRadiusFromDanger(projection.wet_bulb_events, metro_population_2024)
-            const color = getDangerColor(projection.wet_bulb_events, projection.peak_humidity)
-            const opacity = getDangerOpacity(projection.wet_bulb_events, projection.peak_humidity)
-
-            // Show all cities for debugging
-            // if (projection.wet_bulb_events === 0 && controls.projectionYear < 2035) return null
+            const color = colorForEvents(projection.wet_bulb_events)
 
             return {
               type: 'Feature' as const,
               geometry: {
-                type: 'Polygon' as const,
-                coordinates: [createCirclePolygon(lon, lat, radiusKm)]
+                type: 'Point' as const,
+                coordinates: [lon, lat]
               },
               properties: {
                 name,
@@ -3389,11 +3354,9 @@ export default function ClimateStudioView() {
                 avg_summer_humidity: projection.avg_summer_humidity,
                 days_over_95F: projection.days_over_95F,
                 days_over_100F: projection.days_over_100F,
-                radius_km: radiusKm,
                 metro_population: metro_population_2024,
                 baseline_humidity,
-                color,
-                opacity
+                color
               }
             }
           })
@@ -3406,20 +3369,6 @@ export default function ClimateStudioView() {
 
         console.log(`🌡️ Wet Bulb Danger Zones: ${features.length} cities for year ${controls.projectionYear}`)
         console.log(`🔍 Wet Bulb Active: ${isWetBulbActive}, Opacity: ${controls.wetBulbOpacity}`)
-
-        // Debug: Show Miami specifically to verify interpolation
-        const miamiFeature = features.find(f => f.properties.name === 'Miami, FL')
-        if (miamiFeature) {
-          console.log(`🔥 MIAMI DEBUG - Year ${controls.projectionYear}:`, {
-            events: miamiFeature.properties.wet_bulb_events,
-            radius_km: miamiFeature.properties.radius_km,
-            peak_humidity: miamiFeature.properties.peak_humidity,
-            color: miamiFeature.properties.color
-          })
-        }
-
-        console.log(`📊 Sample feature:`, features[0])
-        console.log(`🗺️ GeoJSON data:`, geojsonData)
 
         // FORCE REBUILD: Remove existing layer and source to ensure clean update
         if (safeGetLayer(map, layerId)) {
@@ -3442,12 +3391,14 @@ export default function ClimateStudioView() {
         console.log('🎨 Adding Wet Bulb danger zones layer...')
         const layerConfig = {
           id: layerId,
-          type: 'fill' as const,
+          type: 'circle' as const,
           source: sourceId,
           paint: {
-            'fill-color': ['get', 'color'],
-            // Per-feature opacity multiplied by global slider control
-            'fill-opacity': ['*', ['get', 'opacity'], controls.wetBulbOpacity || 0.8]
+            'circle-radius': 9,
+            'circle-color': ['get', 'color'],
+            'circle-opacity': controls.wetBulbOpacity || 0.8,
+            'circle-stroke-width': 1.5,
+            'circle-stroke-color': '#ffffff'
           }
         }
         console.log('🎨 Adding layer with config:', layerConfig)
@@ -5483,33 +5434,24 @@ export default function ClimateStudioView() {
                           {/* Legend */}
                           <div className="space-y-3 pt-3 border-t border-border/40">
                             <div>
-                              <h4 className="text-xs font-semibold text-muted-foreground mb-2">Danger Level</h4>
-                              <p className="text-[10px] text-muted-foreground mb-2">Size, color & opacity increase with danger</p>
+                              <h4 className="text-xs font-semibold text-muted-foreground mb-2">Wet-bulb events per year</h4>
+                              <p className="text-[10px] text-muted-foreground mb-2" data-testid="wet-bulb-legend-note">
+                                SSP5-8.5 only · NASA NEX-GDDP-CMIP6 · each dot is a 50 km average around the metro centre
+                              </p>
                               <div className="space-y-1.5">
-                                <div className="flex items-center gap-2">
-                                  <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#93c5fd', opacity: 0.3 }}></div>
-                                  <span className="text-[11px] text-foreground">Minimal risk</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                  <div className="w-4 h-4 rounded-full" style={{ backgroundColor: '#fde047', opacity: 0.5 }}></div>
-                                  <span className="text-[11px] text-foreground">Low risk</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                  <div className="w-5 h-5 rounded-full" style={{ backgroundColor: '#fbbf24', opacity: 0.6 }}></div>
-                                  <span className="text-[11px] text-foreground">Moderate risk</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                  <div className="w-6 h-6 rounded-full" style={{ backgroundColor: '#fb923c', opacity: 0.7 }}></div>
-                                  <span className="text-[11px] text-foreground">Elevated risk</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                  <div className="w-7 h-7 rounded-full" style={{ backgroundColor: '#ef4444', opacity: 0.8 }}></div>
-                                  <span className="text-[11px] text-foreground">High risk</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                  <div className="w-8 h-8 rounded-full" style={{ backgroundColor: '#991b1b', opacity: 0.9 }}></div>
-                                  <span className="text-[11px] text-foreground">Extreme danger</span>
-                                </div>
+                                {[
+                                  ['#93c5fd', 'None'],
+                                  ['#fde047', '1–3'],
+                                  ['#fbbf24', '4–10'],
+                                  ['#fb923c', '11–25'],
+                                  ['#ef4444', '26–50'],
+                                  ['#991b1b', 'More than 50'],
+                                ].map(([c, label]) => (
+                                  <div key={label} className="flex items-center gap-2">
+                                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: c }}></div>
+                                    <span className="text-[11px] text-foreground">{label}</span>
+                                  </div>
+                                ))}
                               </div>
                             </div>
                           </div>

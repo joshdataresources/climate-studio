@@ -123,7 +123,7 @@ with `qgis-processing/`, `scripts/` or `tests/`.
     On `/dashboard`, the low option is labelled a scaled estimate, and selecting it shows how
     it was derived.
 
-- [ ] **Wet Bulb layer: no invented extent or scenario.** The circle radii (25-156 km,
+- [x] **Wet Bulb layer: no invented extent or scenario.** The circle radii (25-156 km,
   `ClimateStudioView.tsx` around lines 3330-3340) come from made-up thresholds, and the layer
   offers a scenario control (`climateLayers.ts` around line 407) although the data is
   SSP5-8.5 only. Use a fixed marker size, encode event count by colour only, remove the

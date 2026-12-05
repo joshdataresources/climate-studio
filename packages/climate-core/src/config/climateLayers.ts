@@ -383,14 +383,15 @@ export const climateLayers: ClimateLayerDefinition[] = [
   {
     id: 'wet_bulb',
     title: 'Wet Bulb Temperature',
-    description: 'Projected Wet Bulb Temperature (WBT) risk analysis based on NASA NEX-GDDP-CMIP6 data. Shows the combined effect of heat and humidity, identifying areas approaching human physiological limits (35°C).',
+    description: 'Projected wet-bulb events per year for each metro (SSP5-8.5 only), from NASA NEX-GDDP-CMIP6 averaged over 50 km around the metro centre. Shows the combined effect of heat and humidity.',
     category: 'temperature',
     source: {
-      name: 'NASA NEX-GDDP-CMIP6',
+      name: 'NASA NEX-GDDP-CMIP6 (SSP5-8.5)',
       url: 'https://www.nccs.nasa.gov/services/data-collections/land-based-products/nex-gddp-cmip6'
     },
     defaultActive: false,
-    controls: ['projectionYear', 'scenario', 'wetBulbOpacity'],
+    // No 'scenario' control: the data exists for SSP5-8.5 only.
+    controls: ['projectionYear', 'wetBulbOpacity'],
     // No fetch: this layer draws from the bundled metro projections in
     // src/data/expanded_wet_bulb_projections.json, not from the API.
     //
