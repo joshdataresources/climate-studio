@@ -165,7 +165,7 @@ with `qgis-processing/`, `scripts/` or `tests/`.
     New `tests/duluth-data.test.mjs`: the Duluth metro card shows temperatures equal to
     the new file values.
 
-- [ ] **Temperature anomaly layer is a real anomaly.** *(Found while working on
+- [x] **Temperature anomaly layer is a real anomaly.** *(Found while working on
   "Actual Temp.". It was not in the original audit.)* `qgis-processing/services/nasa_ee_climate.py`
   (around line 101) and `services/microclimate_downscaling.py` compute "anomaly" as the
   year's mean daily maximum temperature (`tasmax`, one model) minus a fixed

@@ -5295,25 +5295,8 @@ export default function ClimateStudioView() {
                             />
                           </div>
 
-                          {/* Temperature Legend */}
-                          <div className="mt-4 space-y-2">
-                            <h4 className="text-xs font-semibold text-foreground">
-                              {controls.temperatureMode === 'anomaly' ? 'Temperature Anomaly' : 'Temperature'}
-                            </h4>
-                            <div className="h-3 w-full rounded" style={{
-                              background: 'linear-gradient(to right, #0571b0 0%, #92c5de 25%, #ffffbf 50%, #f4a582 75%, #ca0020 100%)'
-                            }} />
-                            <div className="flex justify-between text-[9px] text-muted-foreground">
-                              <span>0°</span>
-                              <span>1°</span>
-                              <span>2°</span>
-                              <span>3°</span>
-                              <span>4°</span>
-                              <span>5°</span>
-                              <span>6°</span>
-                              <span>8°+</span>
-                            </div>
-                          </div>
+                          {/* Temperature Legend: same scales and palettes as the tiles */}
+                          <TemperatureLegend mode={controls.temperatureMode} />
                         </div>
                       )}
                     </div>
@@ -6235,25 +6218,8 @@ export default function ClimateStudioView() {
                               />
                             </div>
 
-                            {/* Temperature Legend */}
-                            <div className="mt-4 space-y-2">
-                              <h4 className="text-xs font-semibold text-foreground">
-                                {controls.temperatureMode === 'anomaly' ? 'Temperature Anomaly' : 'Temperature'}
-                              </h4>
-                              <div className="h-3 w-full rounded" style={{
-                                background: 'linear-gradient(to right, #0571b0 0%, #92c5de 25%, #ffffbf 50%, #f4a582 75%, #ca0020 100%)'
-                              }} />
-                              <div className="flex justify-between text-[9px] text-muted-foreground">
-                                <span>0°</span>
-                                <span>1°</span>
-                                <span>2°</span>
-                                <span>3°</span>
-                                <span>4°</span>
-                                <span>5°</span>
-                                <span>6°</span>
-                                <span>8°+</span>
-                              </div>
-                            </div>
+                            {/* Temperature Legend: same scales and palettes as the tiles */}
+                            <TemperatureLegend mode={controls.temperatureMode} />
                           </div>
                         )}
                       </div>
@@ -6804,6 +6770,36 @@ function MetroCityDots({
           </div>
         )
       })()}
+    </div>
+  )
+}
+
+/**
+ * Legend for the Future Temperature Anomaly layer. Scales and palettes match the
+ * tile services (qgis-processing/services/nasa_ee_climate.py and
+ * microclimate_downscaling.py). It used to show a blue-red 0-8° bar in both modes
+ * while the anomaly tiles were white-red and the actual tiles ran 10-40 °C.
+ */
+function TemperatureLegend({ mode }: { mode: string }) {
+  const anomaly = mode === 'anomaly'
+  const gradient = anomaly
+    ? 'linear-gradient(to right, #ffffff, #fef08a, #facc15, #fb923c, #ea580c, #dc2626, #991b1b, #7f1d1d)'
+    : 'linear-gradient(to right, #1e3a8a, #3b82f6, #fef08a, #fb923c, #ef4444, #7f1d1d, #450a0a)'
+  const ticks = anomaly ? ['0°', '2°', '4°', '6°', '8°C+'] : ['10°', '20°', '30°', '40°C']
+  return (
+    <div className="mt-4 space-y-2" data-testid="temperature-legend">
+      <h4 className="text-xs font-semibold text-foreground">
+        {anomaly ? 'Change in mean daily max temperature' : 'Mean daily max temperature'}
+      </h4>
+      <div className="h-3 w-full rounded" style={{ background: gradient }} />
+      <div className="flex justify-between text-[9px] text-muted-foreground">
+        {ticks.map(t => <span key={t}>{t}</span>)}
+      </div>
+      {anomaly && (
+        <p className="text-[10px] leading-snug text-muted-foreground">
+          vs 1995–2014, same model (ACCESS-CM2) historical run · NASA NEX-GDDP-CMIP6
+        </p>
+      )}
     </div>
   )
 }

@@ -14,6 +14,8 @@ At zoom >= 10: blends CMIP6 anomaly with 300m UHI spatial variation
 import ee
 import logging
 
+from nasa_ee_climate import year_tasmax_c, tasmax_anomaly_c, BASELINE_LABEL
+
 logger = logging.getLogger(__name__)
 
 
@@ -24,7 +26,6 @@ class MicroclimateDownscalingService:
     """
 
     # Baseline temperature for anomaly calculation (1986-2005 avg, °C)
-    BASELINE_TEMP_C = 14.5
 
     # Scenario mapping (RCP → SSP)
     SCENARIOS = {
@@ -93,13 +94,7 @@ class MicroclimateDownscalingService:
             ssp_scenario = self.SCENARIOS.get(scenario, 'ssp245')
 
             # --- Step 1: Get CMIP6 regional temperature (coarse, ~25km) ---
-            cmip6 = ee.ImageCollection('NASA/GDDP-CMIP6') \
-                .filter(ee.Filter.eq('model', self.DEFAULT_MODEL)) \
-                .filter(ee.Filter.eq('scenario', ssp_scenario)) \
-                .filter(ee.Filter.calendarRange(year, year, 'year')) \
-                .select('tasmax') \
-                .mean() \
-                .subtract(273.15)  # Kelvin → Celsius
+            cmip6 = year_tasmax_c(self.DEFAULT_MODEL, ssp_scenario, year)
 
             # --- Step 2: Get UHI spatial pattern (fine, 300m) ---
             # Yale YCEO: nighttime surface UHI intensity (°C difference from rural)
@@ -109,30 +104,22 @@ class MicroclimateDownscalingService:
 
             # --- Step 3: Statistical downscaling ---
             if mode == 'anomaly':
-                # Anomaly = (CMIP6_temp - baseline) + UHI_local_modifier
-                cmip6_anomaly = cmip6.subtract(self.BASELINE_TEMP_C)
+                # Change vs 1995-2014 from the same model's historical run, per pixel.
+                # The present-day urban heat island pattern is not added: it is not a
+                # change over time, so adding it to an anomaly overstated the warming
+                # in every city. (It used to be added to an anomaly taken against a
+                # fixed 14.5 °C global mean, which was not an anomaly at all.)
+                downscaled = tasmax_anomaly_c(self.DEFAULT_MODEL, ssp_scenario, year) \
+                    .resample('bilinear')
 
-                # Combine: regional anomaly + local UHI variation
-                # UHI values are already in °C (urban-rural difference)
-                downscaled = cmip6_anomaly.add(uhi_pattern)
-
-                # Where UHI data is missing (rural/ocean), fall back to CMIP6 alone
-                # Resample CMIP6 to match UHI resolution for the unmask
-                cmip6_anomaly_resampled = cmip6_anomaly.resample('bilinear').reproject(
-                    crs='EPSG:4326', scale=300
-                )
-                downscaled = downscaled.unmask(cmip6_anomaly_resampled)
-
+                # Same scale and palette as the regional tiles (nasa_ee_climate).
                 vis_params = {
-                    'min': -1,
-                    'max': 12,
+                    'min': 0,
+                    'max': 8,
                     'palette': [
-                        '#313695', '#4575b4', '#74add1',  # cool (UHI-reduced areas)
-                        '#ffffff', '#fefce8', '#fef9c3',  # neutral
-                        '#fef08a', '#fde047', '#facc15',  # warm
-                        '#f59e0b', '#fb923c', '#f97316',  # hot
-                        '#ea580c', '#dc2626', '#b91c1c',  # very hot
-                        '#7f1d1d'                          # extreme
+                        '#ffffff', '#fefce8', '#fef9c3', '#fef08a', '#fde047', '#facc15',
+                        '#f59e0b', '#fb923c', '#f97316', '#ea580c', '#dc2626', '#ef4444',
+                        '#dc2626', '#b91c1c', '#991b1b', '#7f1d1d'
                     ]
                 }
             else:
@@ -145,13 +132,12 @@ class MicroclimateDownscalingService:
                 )
                 downscaled = downscaled.unmask(cmip6_resampled)
 
+                # Same scale and palette as the regional tiles (nasa_ee_climate).
                 vis_params = {
-                    'min': 5,
-                    'max': 45,
+                    'min': 10,
+                    'max': 40,
                     'palette': [
-                        '#1e3a8a', '#3b82f6', '#93c5fd',
-                        '#fef08a', '#fb923c',
-                        '#ef4444', '#991b1b', '#450a0a'
+                        '#1e3a8a', '#3b82f6', '#fef08a', '#fb923c', '#ef4444', '#7f1d1d', '#450a0a'
                     ]
                 }
 
@@ -172,18 +158,21 @@ class MicroclimateDownscalingService:
             return {
                 'tile_fetcher': tile_fetcher,
                 'metadata': {
-                    'source': 'NASA NEX-GDDP-CMIP6 + Yale YCEO UHI (Statistical Downscaling)',
+                    'source': ('NASA NEX-GDDP-CMIP6 (change vs 1995-2014)' if mode == 'anomaly'
+                               else 'NASA NEX-GDDP-CMIP6 + Yale YCEO UHI (Statistical Downscaling)'),
+                    'baseline': BASELINE_LABEL if mode == 'anomaly' else None,
                     'model': self.DEFAULT_MODEL,
                     'scenario': scenario,
                     'ssp_scenario': ssp_scenario,
                     'year': year,
                     'mode': mode,
                     'resolution': '300m',
-                    'method': 'statistical_downscaling',
-                    'components': {
+                    'method': 'bilinear_resample' if mode == 'anomaly' else 'statistical_downscaling',
+                    'components': ({'projection': 'NASA/GDDP-CMIP6 (tasmax), historical baseline'}
+                                   if mode == 'anomaly' else {
                         'projection': 'NASA/GDDP-CMIP6 (tasmax)',
                         'spatial_detail': 'YALE/YCEO/UHI/Summer_UHI_yearly_pixel/v4 (Nighttime)',
-                    },
+                    }),
                     'isRealData': True,
                     'dataType': 'tiles',
                 }

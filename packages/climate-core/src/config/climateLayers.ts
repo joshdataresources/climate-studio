@@ -260,7 +260,7 @@ export const climateLayers: ClimateLayerDefinition[] = [
   {
     id: 'temperature_projection',
     title: 'Future Temperature Anomaly',
-    description: 'Projected temperature anomalies from NASA NEX-GDDP-CMIP6 climate models via Earth Engine.',
+    description: 'Projected change in mean daily maximum temperature vs 1995-2014, per pixel, from one NASA NEX-GDDP-CMIP6 model (ACCESS-CM2) and its own historical run, via Earth Engine.',
     category: 'temperature',
     source: {
       name: 'NASA NEX-GDDP-CMIP6',
