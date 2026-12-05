@@ -80,7 +80,7 @@ export function LocationCityMetricsGrid({
   const { current, baseline } = stats
   const summerDelta = current.summer_avg - baseline.summer_avg
   const winterDelta = current.winter_avg - baseline.winter_avg
-  const days110Delta = current.days_over_110 - baseline.days_over_110
+  const days110Delta = baseline.days_over_110 != null ? current.days_over_110 - baseline.days_over_110 : null
 
   return (
     <div className={cn('grid grid-cols-2 gap-3 sm:grid-cols-4', className)}>
@@ -106,9 +106,11 @@ export function LocationCityMetricsGrid({
         label="Days >100°F"
         value={String(current.days_over_100)}
         caption={
-          stats.daysOver100Increase > 0
-            ? `+${stats.daysOver100Increase} vs baseline`
-            : `Baseline ${baseline.days_over_100}`
+          baseline.days_over_100 == null
+            ? 'No baseline'
+            : stats.daysOver100Increase != null && stats.daysOver100Increase > 0
+              ? `+${stats.daysOver100Increase} vs baseline`
+              : `Baseline ${baseline.days_over_100}`
         }
         tone="red"
       />
@@ -134,9 +136,11 @@ export function LocationCityMetricsGrid({
         label="Days >110°F"
         value={String(current.days_over_110)}
         caption={
-          days110Delta > 0
-            ? `+${days110Delta} vs baseline`
-            : `Baseline ${baseline.days_over_110}`
+          baseline.days_over_110 == null
+            ? 'No baseline'
+            : days110Delta != null && days110Delta > 0
+              ? `+${days110Delta} vs baseline`
+              : `Baseline ${baseline.days_over_110}`
         }
         tone="red"
       />

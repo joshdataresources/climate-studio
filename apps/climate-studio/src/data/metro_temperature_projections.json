@@ -9,8 +9,8 @@
       "avg_annual": 71.0,
       "summer_avg": 93.2,
       "winter_avg": 56.1,
-      "days_over_100": 89,
-      "days_over_110": 18
+      "days_over_100": 82,
+      "days_over_110": 7
     },
     "projections": {
       "ssp245": {
@@ -177,7 +177,8 @@
           "models_used": 4
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "New York": {
     "name": "New York",
@@ -186,7 +187,9 @@
     "baseline_1995_2014": {
       "avg_summer_max": 63.8,
       "avg_winter_min": 46.0,
-      "avg_annual": 54.9
+      "avg_annual": 54.9,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -353,7 +356,8 @@
           "days_over_110": 0
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Denver": {
     "name": "Denver",
@@ -362,7 +366,9 @@
     "baseline_1995_2014": {
       "avg_summer_max": 63.2,
       "avg_winter_min": 34.8,
-      "avg_annual": 49.0
+      "avg_annual": 49.0,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -529,7 +535,8 @@
           "days_over_110": 1
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Philadelphia": {
     "name": "Philadelphia",
@@ -540,7 +547,9 @@
       "avg_winter_min": 45.3,
       "avg_annual": 55.4,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 2,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -707,7 +716,8 @@
           "days_over_110": 1
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Boston": {
     "name": "Boston",
@@ -718,7 +728,9 @@
       "avg_winter_min": 41.4,
       "avg_annual": 51.1,
       "summer_avg": 68.0,
-      "winter_avg": 28.0
+      "winter_avg": 28.0,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -885,7 +897,8 @@
           "days_over_110": 0
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Washington DC": {
     "name": "Washington DC",
@@ -896,7 +909,9 @@
       "avg_winter_min": 48.1,
       "avg_annual": 58.4,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 4,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -1063,7 +1078,8 @@
           "days_over_110": 3
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Baltimore": {
     "name": "Baltimore",
@@ -1074,7 +1090,9 @@
       "avg_winter_min": 46.5,
       "avg_annual": 57.0,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 4,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -1241,7 +1259,8 @@
           "days_over_110": 3
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Chicago": {
     "name": "Chicago",
@@ -1252,7 +1271,9 @@
       "avg_winter_min": 41.3,
       "avg_annual": 50.8,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -1419,7 +1440,8 @@
           "days_over_110": 1
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Detroit": {
     "name": "Detroit",
@@ -1430,7 +1452,9 @@
       "avg_winter_min": 41.5,
       "avg_annual": 50.2,
       "summer_avg": 68.0,
-      "winter_avg": 28.0
+      "winter_avg": 28.0,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -1597,7 +1621,8 @@
           "days_over_110": 1
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Cleveland": {
     "name": "Cleveland",
@@ -1608,7 +1633,9 @@
       "avg_winter_min": 41.3,
       "avg_annual": 50.8,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -1775,7 +1802,8 @@
           "days_over_110": 1
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Pittsburgh": {
     "name": "Pittsburgh",
@@ -1786,7 +1814,9 @@
       "avg_winter_min": 41.8,
       "avg_annual": 52.2,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 1,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -1953,7 +1983,8 @@
           "days_over_110": 1
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Buffalo": {
     "name": "Buffalo",
@@ -1962,7 +1993,9 @@
     "baseline_1995_2014": {
       "avg_summer_max": 57.5,
       "avg_winter_min": 40.4,
-      "avg_annual": 49.0
+      "avg_annual": 49.0,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -2129,7 +2162,8 @@
           "winter_avg": 39.3
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Milwaukee": {
     "name": "Milwaukee",
@@ -2140,7 +2174,9 @@
       "avg_winter_min": 39.6,
       "avg_annual": 48.9,
       "summer_avg": 68.0,
-      "winter_avg": 28.0
+      "winter_avg": 28.0,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -2307,7 +2343,8 @@
           "days_over_110": 0
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Minneapolis": {
     "name": "Minneapolis",
@@ -2318,7 +2355,9 @@
       "avg_winter_min": 36.2,
       "avg_annual": 46.8,
       "summer_avg": 68.0,
-      "winter_avg": 28.0
+      "winter_avg": 28.0,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -2485,7 +2524,8 @@
           "days_over_110": 3
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Atlanta": {
     "name": "Atlanta",
@@ -2496,7 +2536,9 @@
       "avg_winter_min": 51.8,
       "avg_annual": 62.8,
       "summer_avg": 85.0,
-      "winter_avg": 55.0
+      "winter_avg": 55.0,
+      "days_over_100": 2,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -2663,7 +2705,8 @@
           "days_over_110": 3
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Charlotte": {
     "name": "Charlotte",
@@ -2674,7 +2717,9 @@
       "avg_winter_min": 51.0,
       "avg_annual": 62.3,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 4,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -2841,7 +2886,8 @@
           "days_over_110": 4
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Raleigh": {
     "name": "Raleigh",
@@ -2852,7 +2898,9 @@
       "avg_winter_min": 49.5,
       "avg_annual": 61.5,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 7,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -3019,7 +3067,8 @@
           "days_over_110": 4
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Greensboro": {
     "name": "Greensboro",
@@ -3030,7 +3079,9 @@
       "avg_winter_min": 49.1,
       "avg_annual": 60.3,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 4,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -3197,7 +3248,8 @@
           "days_over_110": 3
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Greenville SC": {
     "name": "Greenville SC",
@@ -3208,7 +3260,9 @@
       "avg_winter_min": 49.9,
       "avg_annual": 61.5,
       "summer_avg": 85.0,
-      "winter_avg": 55.0
+      "winter_avg": 55.0,
+      "days_over_100": 3,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -3375,7 +3429,8 @@
           "days_over_110": 3
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Dallas": {
     "name": "Dallas",
@@ -3386,7 +3441,9 @@
       "avg_winter_min": 55.7,
       "avg_annual": 66.8,
       "summer_avg": 85.0,
-      "winter_avg": 55.0
+      "winter_avg": 55.0,
+      "days_over_100": 26,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -3553,7 +3610,8 @@
           "days_over_110": 22
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Houston": {
     "name": "Houston",
@@ -3564,7 +3622,9 @@
       "avg_winter_min": 60.9,
       "avg_annual": 70.6,
       "summer_avg": 85.0,
-      "winter_avg": 55.0
+      "winter_avg": 55.0,
+      "days_over_100": 8,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -3731,7 +3791,8 @@
           "days_over_110": 5
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Austin": {
     "name": "Austin",
@@ -3742,7 +3803,9 @@
       "avg_winter_min": 57.5,
       "avg_annual": 69.1,
       "summer_avg": 85.0,
-      "winter_avg": 55.0
+      "winter_avg": 55.0,
+      "days_over_100": 23,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -3909,7 +3972,8 @@
           "days_over_110": 19
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "San Antonio": {
     "name": "San Antonio",
@@ -3920,7 +3984,9 @@
       "avg_winter_min": 58.5,
       "avg_annual": 70.1,
       "summer_avg": 85.0,
-      "winter_avg": 55.0
+      "winter_avg": 55.0,
+      "days_over_100": 24,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -4087,7 +4153,8 @@
           "days_over_110": 18
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Los Angeles": {
     "name": "Los Angeles",
@@ -4098,7 +4165,9 @@
       "avg_winter_min": 51.3,
       "avg_annual": 61.9,
       "summer_avg": 85.0,
-      "winter_avg": 55.0
+      "winter_avg": 55.0,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -4265,7 +4334,8 @@
           "days_over_110": 0
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "San Diego": {
     "name": "San Diego",
@@ -4276,7 +4346,9 @@
       "avg_winter_min": 53.0,
       "avg_annual": 63.4,
       "summer_avg": 85.0,
-      "winter_avg": 55.0
+      "winter_avg": 55.0,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -4443,7 +4515,8 @@
           "days_over_110": 0
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Seattle": {
     "name": "Seattle",
@@ -4454,7 +4527,9 @@
       "avg_winter_min": 45.6,
       "avg_annual": 53.8,
       "summer_avg": 68.0,
-      "winter_avg": 28.0
+      "winter_avg": 28.0,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -4621,7 +4696,8 @@
           "days_over_110": 1
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Portland": {
     "name": "Portland",
@@ -4632,7 +4708,9 @@
       "avg_winter_min": 44.2,
       "avg_annual": 53.9,
       "summer_avg": 68.0,
-      "winter_avg": 28.0
+      "winter_avg": 28.0,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -4799,7 +4877,8 @@
           "days_over_110": 1
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Colorado Springs": {
     "name": "Colorado Springs",
@@ -4810,7 +4889,9 @@
       "avg_winter_min": 33.9,
       "avg_annual": 48.2,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 1,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -4977,7 +5058,8 @@
           "days_over_110": 1
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Miami": {
     "name": "Miami",
@@ -4988,7 +5070,9 @@
       "avg_winter_min": 70.5,
       "avg_annual": 77.9,
       "summer_avg": 85.0,
-      "winter_avg": 55.0
+      "winter_avg": 55.0,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -5155,7 +5239,8 @@
           "days_over_110": 0
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Tampa": {
     "name": "Tampa",
@@ -5166,7 +5251,9 @@
       "avg_winter_min": 65.2,
       "avg_annual": 74.7,
       "summer_avg": 85.0,
-      "winter_avg": 55.0
+      "winter_avg": 55.0,
+      "days_over_100": 8,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -5333,7 +5420,8 @@
           "days_over_110": 6
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Orlando": {
     "name": "Orlando",
@@ -5344,7 +5432,9 @@
       "avg_winter_min": 63.3,
       "avg_annual": 73.9,
       "summer_avg": 85.0,
-      "winter_avg": 55.0
+      "winter_avg": 55.0,
+      "days_over_100": 12,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -5511,7 +5601,8 @@
           "days_over_110": 8
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "New Orleans": {
     "name": "New Orleans",
@@ -5522,7 +5613,9 @@
       "avg_winter_min": 61.4,
       "avg_annual": 70.4,
       "summer_avg": 85.0,
-      "winter_avg": 55.0
+      "winter_avg": 55.0,
+      "days_over_100": 1,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -5689,7 +5782,8 @@
           "days_over_110": 1
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Tucson": {
     "name": "Tucson",
@@ -5700,7 +5794,9 @@
       "avg_winter_min": 53.5,
       "avg_annual": 68.0,
       "summer_avg": 85.0,
-      "winter_avg": 55.0
+      "winter_avg": 55.0,
+      "days_over_100": 41,
+      "days_over_110": 1
     },
     "projections": {
       "ssp245": {
@@ -5867,7 +5963,8 @@
           "days_over_110": 28
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "San Francisco": {
     "name": "San Francisco",
@@ -5878,7 +5975,9 @@
       "avg_winter_min": 49.5,
       "avg_annual": 59.2,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -6045,7 +6144,8 @@
           "days_over_110": 0
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Las Vegas": {
     "name": "Las Vegas",
@@ -6056,7 +6156,9 @@
       "avg_winter_min": 49.5,
       "avg_annual": 63.5,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 45,
+      "days_over_110": 2
     },
     "projections": {
       "ssp245": {
@@ -6223,7 +6325,8 @@
           "days_over_110": 33
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Nashville": {
     "name": "Nashville",
@@ -6234,7 +6337,9 @@
       "avg_winter_min": 49.0,
       "avg_annual": 60.1,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 4,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -6401,7 +6506,8 @@
           "days_over_110": 3
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Indianapolis": {
     "name": "Indianapolis",
@@ -6412,7 +6518,9 @@
       "avg_winter_min": 43.6,
       "avg_annual": 53.8,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 1,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -6579,7 +6687,8 @@
           "days_over_110": 2
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Columbus": {
     "name": "Columbus",
@@ -6590,7 +6699,9 @@
       "avg_winter_min": 42.6,
       "avg_annual": 52.9,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 1,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -6757,7 +6868,8 @@
           "days_over_110": 2
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Cincinnati": {
     "name": "Cincinnati",
@@ -6768,7 +6880,9 @@
       "avg_winter_min": 44.7,
       "avg_annual": 55.3,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 2,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -6935,7 +7049,8 @@
           "days_over_110": 2
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Kansas City": {
     "name": "Kansas City",
@@ -6946,7 +7061,9 @@
       "avg_winter_min": 45.9,
       "avg_annual": 56.7,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 5,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -7113,7 +7230,8 @@
           "days_over_110": 8
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "St. Louis": {
     "name": "St. Louis",
@@ -7124,7 +7242,9 @@
       "avg_winter_min": 47.5,
       "avg_annual": 57.9,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 4,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -7291,7 +7411,8 @@
           "days_over_110": 4
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Salt Lake City": {
     "name": "Salt Lake City",
@@ -7302,7 +7423,9 @@
       "avg_winter_min": 35.5,
       "avg_annual": 47.9,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -7469,7 +7592,8 @@
           "days_over_110": 2
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "San Jose": {
     "name": "San Jose",
@@ -7480,7 +7604,9 @@
       "avg_winter_min": 48.3,
       "avg_annual": 58.1,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -7647,7 +7773,8 @@
           "days_over_110": 0
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Sacramento": {
     "name": "Sacramento",
@@ -7658,7 +7785,9 @@
       "avg_winter_min": 48.7,
       "avg_annual": 62.2,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 16,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -7825,7 +7954,8 @@
           "days_over_110": 14
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Richmond": {
     "name": "Richmond",
@@ -7836,7 +7966,9 @@
       "avg_winter_min": 48.9,
       "avg_annual": 60.0,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 6,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -8003,7 +8135,8 @@
           "days_over_110": 3
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Jacksonville": {
     "name": "Jacksonville",
@@ -8014,7 +8147,9 @@
       "avg_winter_min": 59.8,
       "avg_annual": 70.5,
       "summer_avg": 85.0,
-      "winter_avg": 55.0
+      "winter_avg": 55.0,
+      "days_over_100": 4,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -8181,7 +8316,8 @@
           "days_over_110": 3
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Memphis": {
     "name": "Memphis",
@@ -8192,7 +8328,9 @@
       "avg_winter_min": 52.3,
       "avg_annual": 62.7,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 6,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -8359,7 +8497,8 @@
           "days_over_110": 5
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Louisville": {
     "name": "Louisville",
@@ -8370,7 +8509,9 @@
       "avg_winter_min": 46.1,
       "avg_annual": 56.9,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 2,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -8537,7 +8678,8 @@
           "days_over_110": 2
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Oklahoma City": {
     "name": "Oklahoma City",
@@ -8548,7 +8690,9 @@
       "avg_winter_min": 50.9,
       "avg_annual": 63.1,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 24,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -8715,7 +8859,8 @@
           "days_over_110": 24
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Albuquerque": {
     "name": "Albuquerque",
@@ -8726,7 +8871,9 @@
       "avg_winter_min": 35.4,
       "avg_annual": 52.2,
       "summer_avg": 75.0,
-      "winter_avg": 35.0
+      "winter_avg": 35.0,
+      "days_over_100": 1,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -8893,7 +9040,8 @@
           "days_over_110": 2
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Duluth": {
     "name": "Duluth",
@@ -8904,7 +9052,9 @@
       "avg_winter_min": 20.0,
       "avg_annual": 48.0,
       "summer_avg": 68.0,
-      "winter_avg": 28.0
+      "winter_avg": 28.0,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -9039,7 +9189,8 @@
           "models_used": 4
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   },
   "Merrick": {
     "name": "Merrick",
@@ -9048,7 +9199,9 @@
     "baseline_1995_2014": {
       "avg_summer_max": 63.7,
       "avg_winter_min": 46.6,
-      "avg_annual": 55.2
+      "avg_annual": 55.2,
+      "days_over_100": 0,
+      "days_over_110": 0
     },
     "projections": {
       "ssp245": {
@@ -9215,6 +9368,7 @@
           "winter_avg": 45.3
         }
       }
-    }
+    },
+    "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"
   }
 }

@@ -145,7 +145,7 @@ with `qgis-processing/`, `scripts/` or `tests/`.
     (2025 value − file baseline). No metro card shows a delta beyond ±40 days unless the
     file values give that delta.
 
-- [ ] **Days >100°F / >110°F baselines are real or absent.** 51 of 52 metros have no
+- [x] **Days >100°F / >110°F baselines are real or absent.** 51 of 52 metros have no
   `days_over_100` baseline, so `utils/metroChartData.ts` (around lines 335-344 and 567)
   falls back to a 2025 SSP5-8.5 value, to the 95°F threshold, or to 0, and labels the
   result "1995-2014 baseline". Compute a historical decade with

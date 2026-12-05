@@ -100,8 +100,9 @@ function maxLevel(a: OutlookLevel, b: OutlookLevel): OutlookLevel {
   return LEVEL_ORDER.indexOf(a) >= LEVEL_ORDER.indexOf(b) ? a : b
 }
 
-function heatScore(tempIncrease: number, daysOver100: number, daysBaseline: number): number {
-  const daysDelta = Math.max(0, daysOver100 - daysBaseline)
+function heatScore(tempIncrease: number, daysOver100: number, daysBaseline: number | null): number {
+  // Without a computed baseline the heat-day term is left out rather than guessed.
+  const daysDelta = daysBaseline == null ? 0 : Math.max(0, daysOver100 - daysBaseline)
   return Math.min(100, tempIncrease * 7 + daysDelta * 2.5)
 }
 

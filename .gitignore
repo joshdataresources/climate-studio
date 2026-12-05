@@ -106,6 +106,8 @@ wetbulb_backfill_progress.json
 wetbulb_temps_progress.json
 wetbulb_temps.log
 wetbulb_decades_progress.json
+wetbulb_baselines_progress.json
+heatday_baselines_progress.json
 wetbulb_decades.log
 
 LINKEDIN_TECH_INVENTORY.md
