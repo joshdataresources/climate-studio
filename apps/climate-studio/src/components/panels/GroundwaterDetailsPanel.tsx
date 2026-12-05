@@ -307,7 +307,7 @@ export function GroundwaterDetailsPanel({ selectedAquifer, projectionYear, onClo
                   Recharge
                 </p>
                 <p className="flex-1 m-0 text-xs font-semibold whitespace-pre-wrap" style={{ color: statusColor }}>
-                  {selectedAquifer.recharge_rate || 'Low (<1 in/yr)'}
+                  {selectedAquifer.recharge_rate || '—'}
                 </p>
               </div>
             </div>
@@ -321,7 +321,7 @@ export function GroundwaterDetailsPanel({ selectedAquifer, projectionYear, onClo
                   Consumption
                 </p>
                 <p className="flex-1 m-0 text-xs font-semibold whitespace-pre-wrap" style={{ color: statusColor }}>
-                  {selectedAquifer.consumption_factor || 'Very High (Agriculture)'}
+                  {selectedAquifer.consumption_factor || '—'}
                 </p>
               </div>
             </div>

@@ -39,7 +39,7 @@ with `qgis-processing/`, `scripts/` or `tests/`.
   - Pass: `grep -rn "grace-mock-data\|localhost:8081" apps/climate-studio/src/components/GRACELayerDemo.tsx`
     prints nothing.
 
-- [ ] **Groundwater panel: no invented defaults.** `components/panels/GroundwaterDetailsPanel.tsx:310`
+- [x] **Groundwater panel: no invented defaults.** `components/panels/GroundwaterDetailsPanel.tsx:310`
   and `:324` fall back to `'Low (<1 in/yr)'` and `'Very High (Agriculture)'`. Replace both
   fallbacks with `'—'`. (All 72 aquifers have the field today, so no visible change is
   expected now. This stops the defaults showing for any aquifer added later.)
