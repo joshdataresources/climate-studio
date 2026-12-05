@@ -20,6 +20,7 @@ import { useClimate } from '@climate-studio/core'
 import { climateLayers } from '@climate-studio/core/config'
 import { useClimateLayerData } from '../hooks/useClimateLayerData'
 import { GroundwaterDetailsPanel, SelectedAquifer } from './panels/GroundwaterDetailsPanel'
+import { AQUIFER_SOURCE } from '../utils/metroAquiferData'
 import { SelectedFactory, FactoryDetailPanel } from './panels/FactoryDetailPanel'
 import { SelectedDam, DamDetailsPanel } from './panels/DamDetailsPanel'
 import { AIDataCenterDetailPanel, SelectedDataCenter } from './panels/AIDataCenterDetailPanel'
@@ -958,7 +959,7 @@ export default function ClimateStudioView() {
     seaLevel: 'NOAA Sea Level Rise',
     wildfire: 'USFS Wildfire Risk to Communities',
     femaFlood: 'FEMA National Flood Hazard Layer',
-    aquifers: 'USGS',
+    aquifers: AQUIFER_SOURCE,
     precipitation: climateLayers.find(l => l.id === 'precipitation_drought')?.source.name,
     wetBulb: climateLayers.find(l => l.id === 'wet_bulb')?.source.name,
     temperature: climateLayers.find(l => l.id === 'temperature_projection')?.source.name,
@@ -4730,7 +4731,7 @@ export default function ClimateStudioView() {
                       </div>
                       {showSourceInfo && (
                         <p className="text-[11px] text-muted-foreground/80 truncate">
-                          Source: <span className="font-medium text-foreground">USGS</span>
+                          Source: <span className="font-medium text-foreground">{AQUIFER_SOURCE}</span>
                         </p>
                       )}
                     </div>

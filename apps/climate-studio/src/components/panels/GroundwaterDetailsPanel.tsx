@@ -108,6 +108,11 @@ function classifyPercentage(percentage: number): { label: string; color: string;
 }
 
 // Format large numbers
+// aquifers.json carries real USGS Principal Aquifer boundaries, but its volumes and
+// projections are straight-line depletion figures with no cited source.
+const AQUIFER_MODEL_NOTE =
+  'Boundaries: USGS Principal Aquifers. Volumes and projections are an illustrative straight-line depletion model, not measured storage.'
+
 function formatVolume(value?: number | string): string {
   if (!value) return 'N/A'
   if (typeof value === 'string') return value
@@ -124,11 +129,11 @@ function formatDepletionRate(value?: number | string): string {
   if (!value) return 'N/A'
   if (typeof value === 'string') return value
 
-  if (value >= 1e12) return `${(value / 1e12).toFixed(1)} Trillion gal/yr`
-  if (value >= 1e9) return `${(value / 1e9).toFixed(1)} Billion gal/yr`
-  if (value >= 1e6) return `${(value / 1e6).toFixed(1)} Million gal/yr`
+  if (value >= 1e12) return `${(value / 1e12).toFixed(1)} Trillion gal`
+  if (value >= 1e9) return `${(value / 1e9).toFixed(1)} Billion gal`
+  if (value >= 1e6) return `${(value / 1e6).toFixed(1)} Million gal`
 
-  return value.toLocaleString() + ' gal/yr'
+  return value.toLocaleString() + ' gal'
 }
 
 // Generate a light tinted background from the status color
@@ -207,7 +212,7 @@ export function GroundwaterDetailsPanel({ selectedAquifer, projectionYear, onClo
           >
             <AlertTriangle size={16} style={{ color: '#fff', height: '13.818px', width: '16px' }} />
             <span className="text-xs font-semibold text-white text-center">
-              {status.label} • {safePercentage.toFixed(0)}% of 2025 Capacity
+              {status.label} • {safePercentage.toFixed(0)}% of 2025 Capacity (modelled)
             </span>
           </div>
 
@@ -221,17 +226,17 @@ export function GroundwaterDetailsPanel({ selectedAquifer, projectionYear, onClo
                 <div className="flex items-center gap-2 w-full">
                   <Thermometer size={20} style={{ color: statusColor }} />
                   <span className="text-xs font-semibold text-center" style={{ color: statusColor }}>
-                    {projectionYear} Projection
+                    {projectionYear} Projection (illustrative model)
                   </span>
                 </div>
 
                 <div className="text-xs w-full" style={{ color: '#697487' }}>
                   <p className="m-0 mb-0">
                     {safePercentage >= 98
-                      ? 'Aquifer capacity remains stable with sustainable recharge rates.'
+                      ? 'Modelled storage stays near its 2025 level.'
                       : safePercentage >= 90
-                        ? 'Moderate depletion detected. Monitoring recommended.'
-                        : 'Significant depletion observed.'}
+                        ? 'Moderate modelled depletion.'
+                        : 'Significant modelled depletion.'}
                   </p>
                   <p className="m-0">
                     {safePercentage < 90 && 'Conservation Measures may be needed'}
@@ -273,7 +278,7 @@ export function GroundwaterDetailsPanel({ selectedAquifer, projectionYear, onClo
             >
               <div className="flex-1 flex flex-col gap-1 items-start">
                 <p className="m-0 text-[11px] font-normal" style={{ color: '#697487' }}>
-                  Volume
+                  Modelled volume
                 </p>
                 <p className="flex-1 m-0 text-xs font-semibold whitespace-pre-wrap" style={{ color: statusColor }}>
                   {formatVolume(currentVolume)}
@@ -287,7 +292,7 @@ export function GroundwaterDetailsPanel({ selectedAquifer, projectionYear, onClo
             >
               <div className="flex-1 flex flex-col gap-1 items-start">
                 <p className="m-0 text-[11px] font-normal" style={{ color: '#697487' }}>
-                  2025 Baseline
+                  2025 baseline (modelled)
                 </p>
                 <p className="flex-1 m-0 text-xs font-semibold whitespace-pre-wrap" style={{ color: '#4fc660' }}>
                   {formatVolume(baselineVolume)}
@@ -328,6 +333,10 @@ export function GroundwaterDetailsPanel({ selectedAquifer, projectionYear, onClo
           </div>
         </div>
       </div>
+
+      <p className="mt-3 mb-0 text-[10px] leading-snug" style={{ color: '#697487' }} data-testid="aquifer-model-note">
+        {AQUIFER_MODEL_NOTE}
+      </p>
 
       {/* Historical Depletion / Stress Note */}
       {(selectedAquifer.stress_level || selectedAquifer.depletion_ft || selectedAquifer.stress_note || selectedAquifer.primary_use) && (

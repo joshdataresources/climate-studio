@@ -89,7 +89,7 @@ with `qgis-processing/`, `scripts/` or `tests/`.
     caveat text. The JSON `source` fields no longer say CMIP6:
     `grep -n CMIP6 apps/climate-studio/src/data/rivers-with-projections.json` prints nothing.
 
-- [ ] **Aquifers layer labelled as a model.** The volumes in `data/aquifers.json` are straight-line
+- [x] **Aquifers layer labelled as a model.** The volumes in `data/aquifers.json` are straight-line
   projections with no source, yet the card says "Source: USGS" (`ClimateStudioView.tsx`
   around line 4727) and `formatVolume` shows a stored volume as "gal/yr". Change the source
   line to "Boundaries: USGS. Volumes: illustrative depletion model". Mark the panel's
