@@ -195,9 +195,14 @@ export function AIDataCenterDetailPanel({ datacenter, onClose }: AIDataCenterDet
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span style={{ color: isDark ? '#9ca3af' : '#697487' }}>Annual Electricity</span>
-                  <span className="font-semibold text-right" style={{ color: isDark ? '#e5e7eb' : '#101728' }}>
+                  <span style={{ color: isDark ? '#9ca3af' : '#697487' }} title="Not a reported figure: capacity × 8,760 h, assuming full load all year">
+                    Annual Electricity (max)
+                  </span>
+                  <span className="font-semibold text-right" style={{ color: isDark ? '#e5e7eb' : '#101728' }} data-testid="dc-electricity">
                     {formatNumber(datacenter.environmental_impact.annual_electricity_mwh)} MWh
+                    <span className="block text-[10px] font-normal" style={{ color: isDark ? '#9ca3af' : '#697487' }}>
+                      capacity × 8,760 h (assumes full load)
+                    </span>
                   </span>
                 </div>
                 <div className="flex justify-between">

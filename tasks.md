@@ -98,7 +98,7 @@ with `qgis-processing/`, `scripts/` or `tests/`.
     polygon. The panel shows "illustrative" (or "model"), and no volume string ends in
     "gal/yr". The layer card no longer reads exactly "Source: USGS".
 
-- [ ] **Factory and data-centre risk figures.** `factories-expanded.json` `environmental_risk`
+- [x] **Factory and data-centre risk figures.** `factories-expanded.json` `environmental_risk`
   has no source for any of its 36 factories. Marker colour uses `overall_risk_score || 5`
   (`ClimateStudioView.tsx` around line 3604). Hide the risk block in
   `FactoryDetailPanel.tsx` (around lines 208-236) and colour markers one neutral colour.

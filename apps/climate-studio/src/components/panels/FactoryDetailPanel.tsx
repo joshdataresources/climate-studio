@@ -1,5 +1,5 @@
 // Factory Detail Panel - Compact detail card matching Figma design
-import { X, AlertTriangle, MapPin, Factory as FactoryIcon, Thermometer } from 'lucide-react'
+import { X, MapPin, Factory as FactoryIcon } from 'lucide-react'
 import { useTheme } from '../../contexts/ThemeContext'
 
 export interface SelectedFactory {
@@ -85,26 +85,6 @@ interface FactoryDetailPanelProps {
   onClose: () => void
 }
 
-// Water stress severity → badge color + label
-function getWaterStressInfo(stress?: string): { label: string; color: string; bgTint: string; show: boolean } {
-  if (!stress) return { label: '', color: '#6b7280', bgTint: 'rgba(107,114,128,0.1)', show: false }
-
-  switch (stress.toLowerCase()) {
-    case 'extreme':
-      return { label: 'Extreme Water Stress', color: '#ff3636', bgTint: 'rgba(255, 57, 57, 0.1)', show: true }
-    case 'high':
-      return { label: 'High Water Stress', color: '#e97b35', bgTint: 'rgba(233, 123, 53, 0.1)', show: true }
-    case 'moderate':
-      return { label: 'Moderate Water Stress', color: '#eab308', bgTint: 'rgba(234, 179, 8, 0.1)', show: true }
-    case 'low':
-      return { label: 'Low Water Stress', color: '#22c55e', bgTint: 'rgba(34, 197, 94, 0.1)', show: false }
-    case 'very_low':
-      return { label: 'Very Low Water Stress', color: '#22c55e', bgTint: 'rgba(34, 197, 94, 0.1)', show: false }
-    default:
-      return { label: stress, color: '#6b7280', bgTint: 'rgba(107,114,128,0.1)', show: false }
-  }
-}
-
 export function FactoryDetailPanel({ factory, onClose }: FactoryDetailPanelProps) {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
@@ -128,13 +108,6 @@ export function FactoryDetailPanel({ factory, onClose }: FactoryDetailPanelProps
     }
     return `$${amount.toLocaleString()}`
   }
-
-  // Water stress info
-  const stressInfo = getWaterStressInfo(factory.environmental_risk.water_stress)
-
-  // Environmental impact color — use the stress color, fallback to risk score based
-  const envColor = stressInfo.show ? stressInfo.color : '#ff2222'
-  const envBg = stressInfo.show ? stressInfo.bgTint : 'rgba(255, 57, 57, 0.1)'
 
   return (
     <div className="widget-container">
@@ -168,86 +141,28 @@ export function FactoryDetailPanel({ factory, onClose }: FactoryDetailPanelProps
       <div className="flex gap-4">
         {/* LEFT COLUMN - Warning & Environmental */}
         <div className="flex-1 flex flex-col gap-3">
-          {/* Warning Badge - Water Stress (only show for moderate+ stress) */}
-          {stressInfo.show && (
-            <div
-              className="flex items-center justify-center gap-3 px-3 py-2 rounded-lg border border-solid w-full"
-              style={{
-                backgroundColor: stressInfo.color,
-                borderColor: stressInfo.color,
-                boxShadow: '0px 0px 8px 0px rgba(0,0,0,0.03)'
-              }}
-            >
-              <AlertTriangle size={16} style={{ color: '#fff', height: '13.818px', width: '16px' }} />
-              <span className="text-xs font-semibold text-white text-center">
-                {stressInfo.label}
-              </span>
-            </div>
-          )}
-
-          {/* Environmental Impact Box */}
-          <div className="flex flex-col items-start w-full">
-            <div
-              className="flex flex-col gap-3 items-start p-3 rounded-lg w-full"
-              style={{
-                backgroundColor: envBg,
-                boxShadow: '0px 0px 8px 0px rgba(0,0,0,0.03)'
-              }}
-            >
-              <div className="flex flex-col gap-1 items-start w-full">
-                <div className="flex items-center gap-2 w-full">
-                  <Thermometer size={20} style={{ color: envColor }} />
-                  <span className="text-xs font-semibold text-center" style={{ color: envColor }}>
-                    Environmental Impact
-                  </span>
-                </div>
-
-                <div className="flex gap-1 items-start w-full text-xs">
-                  <p className="flex-1 m-0" style={{ color: isDark ? '#9ca3af' : '#697487' }}>Climate Risk Score:</p>
-                  <p className="flex-1 m-0 font-semibold text-right" style={{ color: isDark ? '#e5e7eb' : '#101728' }}>
-                    {factory.environmental_risk.overall_risk_score.toFixed(1)}/10
-                  </p>
-                </div>
-
-                <div className="flex gap-1 items-start w-full text-xs">
-                  <p className="flex-1 m-0" style={{ color: isDark ? '#9ca3af' : '#697487' }}>Heat Risk:</p>
-                  <p className="flex-1 m-0 font-semibold text-right" style={{ color: isDark ? '#e5e7eb' : '#101728' }}>
-                    {factory.environmental_risk.heat_risk || 'Undefined'}
-                  </p>
-                </div>
-
-                <div className="flex gap-1 items-start w-full text-xs">
-                  <p className="flex-1 m-0" style={{ color: isDark ? '#9ca3af' : '#697487' }}>Drought Risk:</p>
-                  <p className="flex-1 m-0 font-semibold text-right" style={{ color: isDark ? '#e5e7eb' : '#101728' }}>
-                    {factory.environmental_risk.drought_risk || 'Undefined'}
-                  </p>
-                </div>
-
-                <div className="flex gap-1 items-start w-full text-xs">
-                  <p className="flex-1 m-0" style={{ color: isDark ? '#9ca3af' : '#697487' }}>Wildfire Risk:</p>
-                  <p className="flex-1 m-0 font-semibold text-right" style={{ color: isDark ? '#e5e7eb' : '#101728' }}>
-                    {factory.environmental_risk.wildfire_risk || 'Undefined'}
-                  </p>
-                </div>
-
-                <div className="flex gap-1 items-start w-full text-xs">
-                  <p className="flex-1 m-0" style={{ color: isDark ? '#9ca3af' : '#697487' }}>Water Risk:</p>
-                  <p className="flex-1 m-0 font-semibold text-right" style={{ color: isDark ? '#e5e7eb' : '#101728' }}>
-                    {factory.environmental_risk.water_risk || factory.environmental_risk.water_stress || 'Undefined'}
-                  </p>
-                </div>
-
-                {/* Water Access - only show if actual data exists */}
-                {factory.water_source && (
-                  <div className="flex gap-1 items-start w-full text-xs">
-                    <p className="flex-1 m-0" style={{ color: isDark ? '#9ca3af' : '#697487' }}>Water Access:</p>
-                    <p className="flex-1 m-0 font-semibold text-right" style={{ color: isDark ? '#e5e7eb' : '#101728' }}>
-                      {factory.water_source}
-                    </p>
-                  </div>
-                )}
+          {/* Climate risk. factories-expanded.json carries an environmental_risk block
+              (risk score, heat/drought/wildfire/water risk, water stress) for every site,
+              but none of it has a source, so it is not shown. */}
+          <div
+            className="flex flex-col gap-2 items-start p-3 rounded-lg w-full"
+            style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)' }}
+            data-testid="factory-risk-note"
+          >
+            <span className="text-xs font-semibold" style={{ color: isDark ? '#e5e7eb' : '#101728' }}>
+              Climate risk
+            </span>
+            <p className="m-0 text-xs" style={{ color: isDark ? '#9ca3af' : '#697487' }}>
+              No sourced site-level climate-risk assessment is available for this facility.
+            </p>
+            {factory.water_source && (
+              <div className="flex gap-1 items-start w-full text-xs">
+                <p className="flex-1 m-0" style={{ color: isDark ? '#9ca3af' : '#697487' }}>Water Access:</p>
+                <p className="flex-1 m-0 font-semibold text-right" style={{ color: isDark ? '#e5e7eb' : '#101728' }}>
+                  {factory.water_source}
+                </p>
               </div>
-            </div>
+            )}
           </div>
         </div>
 

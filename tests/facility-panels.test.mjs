@@ -1,0 +1,67 @@
+import { launchBrowser, createReporter, BASE_URL } from './lib/browser.mjs'
+
+/**
+ * factories-expanded.json gives every site an environmental_risk block (risk score,
+ * heat/drought/wildfire/water risk, a 2040 projection) with no source, and markers
+ * were coloured by that score, defaulting to 5 when missing. ai-datacenters.json's
+ * annual electricity is capacity × 8,760 h, presented as if reported.
+ */
+const report = createReporter('Facility panels show no unsourced risk figures')
+const browser = await launchBrowser()
+const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } })
+
+const openFeature = async (layerId, lat, lng) => {
+  // Fly to the feature, then click it where the map draws it.
+  await page.evaluate(([lat, lng]) => window.__climateMap.jumpTo({ center: [lng, lat], zoom: 9 }), [lat, lng])
+  await page.waitForTimeout(2500)
+  const pt = await page.evaluate(([lat, lng]) => {
+    const m = window.__climateMap
+    const p = m.project([lng, lat]); const r = m.getCanvas().getBoundingClientRect()
+    return { x: r.left + p.x, y: r.top + p.y }
+  }, [lat, lng])
+  await page.mouse.click(pt.x, pt.y)
+  await page.waitForTimeout(1500)
+}
+
+await page.goto(`${BASE_URL}/?layers=factories,ai_data_centers`, { waitUntil: 'domcontentloaded' })
+await page.locator('.layer-card').first().waitFor({ timeout: 30000 })
+await page.waitForFunction(() => window.__climateMap && window.__climateMap.getLayer('factory-circles'), null, { timeout: 30000 })
+
+const paint = await page.evaluate(() => window.__climateMap.getPaintProperty('factory-circles', 'circle-color'))
+report.ok('factory markers use one colour, not the unsourced risk score', typeof paint === 'string', JSON.stringify(paint))
+
+const factory = await page.evaluate(async () => {
+  const src = window.__climateMap.getSource('factories')
+  const data = await src.getData()
+  const f = data.features[0]
+  return { name: f.properties.name, risk: f.properties.risk_score, lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }
+})
+report.ok('factory features carry no risk_score', factory.risk === undefined)
+
+await openFeature('factory-circles', factory.lat, factory.lng)
+const note = page.locator('[data-testid="factory-risk-note"]')
+report.ok(`clicking ${factory.name} opens its panel`, (await note.count()) === 1)
+const panelText = (await note.count()) ? await note.locator('xpath=ancestor::div[contains(@class,"widget-container")][1]').innerText() : ''
+report.ok('no Climate Risk Score is shown', !/Risk Score/i.test(panelText))
+report.ok('no heat, drought or wildfire risk rating is shown', !/Heat Risk|Drought Risk|Wildfire Risk|Water Risk|Water Stress/i.test(panelText))
+report.ok('no 2040 projection is shown', !/2040/.test(panelText))
+report.ok('the panel says no sourced assessment exists', /No sourced site-level climate-risk assessment/.test(panelText))
+
+// Close it, then open a data centre.
+await page.keyboard.press('Escape')
+const dc = await page.evaluate(async () => {
+  const m = window.__climateMap
+  const id = Object.keys(m.style._layers).find(l => /datacenter|data-center/i.test(l) && m.getLayer(l).type === 'circle')
+  const src = m.getSource(m.getLayer(id).source)
+  const data = await src.getData()
+  const f = data.features[0]
+  return { id, name: f.properties.name, lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }
+})
+await openFeature(dc.id, dc.lat, dc.lng)
+const elec = page.locator('[data-testid="dc-electricity"]')
+report.ok(`clicking ${dc.name} opens its panel`, (await elec.count()) === 1)
+const elecText = (await elec.count()) ? await elec.innerText() : ''
+report.ok('annual electricity is labelled as a full-load estimate', /assumes full load/.test(elecText), elecText)
+
+await browser.close()
+process.exit(report.finish() ? 0 : 1)

@@ -2255,6 +2255,9 @@ export default function ClimateStudioView() {
       return
     }
 
+    // Dev builds expose the map so the e2e suite can inspect what is drawn.
+    if (import.meta.env.DEV) (window as any).__climateMap = map
+
     // Keep the stack sorted no matter which code path adds a layer or when.
     // Tile URLs resolve asynchronously long after load, so this has to hook the map
     // itself rather than rely on React deps. See config/layerOrder.ts.
@@ -3608,8 +3611,7 @@ export default function ClimateStudioView() {
           id: factory.id,
           name: factory.name,
           company: factory.company,
-          risk_score: factory.environmental_risk?.overall_risk_score || 5,
-          total_investment: factory.investment?.total || 1000000000,
+          total_investment: factory.investment?.total ?? null,
           status: factory.status,
           type: factory.type
         }
@@ -3632,16 +3634,9 @@ export default function ClimateStudioView() {
         source: 'factories',
         paint: {
           'circle-radius': 10,
-          'circle-color': [
-            'interpolate',
-            ['linear'],
-            ['get', 'risk_score'],
-            0, '#10b981',
-            3, '#eab308',
-            5, '#f97316',
-            7, '#ef4444',
-            10, '#dc2626'
-          ],
+          // One colour: the per-site risk scores have no source, so they do not
+          // drive the marker.
+          'circle-color': '#64748b',
           'circle-opacity': 0.8,
           'circle-stroke-width': 2,
           'circle-stroke-color': '#ffffff',
