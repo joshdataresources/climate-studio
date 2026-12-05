@@ -182,14 +182,92 @@ with `qgis-processing/`, `scripts/` or `tests/`.
 
 ## 4. Close-out
 
-- [ ] **Full sweep.** Run `npm run test:e2e` and `npm run build:studio`, and repeat the
+- [x] **Full sweep.** Run `npm run test:e2e` and `npm run build:studio`, and repeat the
   invented-data audit over the files reachable from `main.tsx` (with a subagent).
   - Pass: both commands exit 0. The audit finds none of the items above still live. Any
     new finding is added below as an unchecked item rather than fixed silently.
+  - Result (2026-12-05): 21 suites green, build passes. The re-audit confirmed all 14
+    items above are gone from live code, and found the new items in section 5.
+
+## 5. Found by the close-out audit
+
+Same rules as above. Each item was checked against the code and data before it was added.
+
+- [ ] **Seasonal baselines are latitude buckets.** 46 of 52 metros in
+  `data/metro_temperature_projections.json` carry one of three `baseline_1995_2014`
+  summer/winter pairs from `qgis-processing/generate_temp_estimates.py` (75/35 ×26,
+  85/55 ×14, 68/28 ×6). Four have none. This gives San Francisco a winter Δ of
+  +19.8 °F and Los Angeles a summer Δ of −11.5 °F, in `LocationCityMetricsGrid.tsx`
+  and the dashed lines on the Summer and Winter charts. It also distorts the RCP 2.6
+  scaling. Compute JJA/DJF baselines from the historical runs with `compute_extra`,
+  as was done for Duluth.
+  - Pass: no two metros share an identical (summer_avg, winter_avg) baseline pair. Every
+    metro names the historical source. A dashboard tile for San Francisco shows a winter Δ
+    under 8 °F for 2055 SSP2-4.5.
+
+- [ ] **Days >100°F chart follows the selected scenario.** `buildDaysOver100Series` and
+  `buildMultiCityDaysOver100Series` (`utils/metroChartData.ts`) prefer the SSP5-8.5-only
+  wet-bulb file. Houston 2055 under SSP2-4.5 plots 44 days while the tile beside it shows 30.
+  Use the temperature file's `days_over_100` for the selected scenario.
+  - Pass: for Houston 2055 SSP2-4.5, the chart point equals the tile value. Under SSP5-8.5 the
+    chart uses SSP5-8.5 values.
+
+- [ ] **One baseline model set.** The baseline `avg_annual` / `avg_summer_max` /
+  `avg_winter_min` come from ACCESS-CM2 alone (`services/metro_temperature_projections.py`
+  `get_baseline_temperatures`), but the projections average 4 models. Also,
+  `avg_summer_max` / `avg_winter_min` are all-year means of daily max/min, mislabelled as
+  summer and winter, and they feed `resolveSummerBaseline` / `resolveWinterBaseline`.
+  Recompute the baseline with the 4 models and rename the fields. Remove them from the
+  seasonal fallback chain, and remove its `?? 0`.
+  - Pass: the baseline names its 4 models. No field called `*_summer_*` holds an all-year
+    value. `resolveSummerBaseline` has no annual or `0` fallback.
+
+- [ ] **River-model citations match the model.** `utils/cityReport.ts:475` and
+  `dashboard/ResilienceLeaderboard.tsx:229` cite USGS / Bureau of Reclamation / EPA / CMIP6
+  for river flow, and `MetroMapCard.tsx` says "literature-parameterized declines". The data
+  says it is an illustrative model. Use the same wording as the River Flow layer.
+  - Pass: no live text cites USGS, BuRec, EPA or CMIP6 for river flow. The report, the
+    leaderboard and the card say "illustrative river model".
+
+- [ ] **Canals & Aqueducts layer (on by default) is labelled as the model.** Canal risk
+  colours come from the illustrative river model × 1.5, and missing data becomes
+  'natural' / low. The card says "Source: USBR / MWD". Use the river model's label and caveat,
+  and show missing data as missing.
+  - Pass: the card and legend say "illustrative model". A canal with no projection is
+    not coloured low-risk.
+
+- [ ] **Dashboard wet-bulb figures say SSP5-8.5.** Peak humidity and wet-bulb events in
+  `LocationCompareView.tsx` (where `?? 0` turns missing into "0%"), the Wet Bulb Events
+  charts, the bubble chart and the resilience leaderboard are all SSP5-8.5 whatever
+  scenario is selected.
+  - Pass: each of those titles or sources says SSP5-8.5. Missing values show "—".
+
+- [ ] **Sea-level display.** `ClimateProjectionsWidget.tsx:104` prints the raw float
+  (for example "~1.2000000000000002ft"), and the widget's "Temp. Anomaly" doesn't say it is
+  vs 1850-1900. Round to 0.1 ft and name the baseline.
+  - Pass: the widget shows one decimal place across a year sweep, and states "vs 1850–1900".
+
+- [ ] **Small mislabels.** Topographic relief says "USGS National Elevation Dataset" (and
+  links Copernicus) but uses SRTM `USGS/SRTMGL1_003`. Metro Weather says "NOAA / NASA"
+  but is NEX-GDDP-CMIP6 SSP5-8.5, FEMA NRI and utility portfolios. The design-system
+  page hard-codes "+4.8°C" (IPCC SSP5-8.5 long-term is 4.4). The factory "Climate Risk
+  Low/Medium/High" filter refers to a score that no longer exists. The metro card says
+  "vs 1995" instead of "vs 1995–2014".
+  - Pass: each corrected string is asserted in one new test, and the factory risk filter is gone.
 
 ---
 
 ### Not in this list (deliberately)
+
+Added after the close-out audit (each needs a product or method decision, not a data fix):
+- Water-score health constants (desal 92, recycled 90, `AQUIFER_HEALTH`, `SOURCE_DEFAULT`)
+  and data-centre impact thresholds and `grid_strain`.
+- "Actual temperature" map mode adds nighttime surface UHI to daytime max air temperature.
+- Single-year, single-model precipitation and temperature values shown as decade values.
+  This needs multi-year windows, which is a change of method.
+- `noaaInundationFeet` clamps 2025 to a 1 ft layer, and global-mean rise drives local
+  inundation layers.
+- The stale `qgis-processing/metro_temperature_projections.json` served by an uncalled route.
 
 - Drought index: three different arbitrary formulas
   (`useDashboardPrecipitationCharts.ts`, `services/precipitation_drought.py`). The UI
