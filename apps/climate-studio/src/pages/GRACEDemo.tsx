@@ -35,6 +35,9 @@ export default function GRACEDemo() {
       bearing: 0
     })
 
+    // Dev builds expose the map so the e2e suite can inspect what is drawn.
+    if (import.meta.env.DEV) (window as any).__graceMap = map.current
+
     map.current.on('load', () => {
       setMapLoaded(true)
       console.log('✅ Map loaded, ready for GRACE data')
@@ -135,8 +138,8 @@ export default function GRACEDemo() {
           GRACE Groundwater Depletion
         </h2>
         <p style={{ margin: 0, fontSize: '12px', lineHeight: '1.5' }}>
-          Real-time visualization of groundwater storage changes from NASA's
-          Gravity Recovery and Climate Experiment (GRACE) satellite mission.
+          Groundwater storage trends, 2002–2024, from NASA's GRACE and GRACE-FO
+          satellite missions (JPL mascons via Earth Engine).
           Click on hexagons to see detailed depletion data.
         </p>
       </div>

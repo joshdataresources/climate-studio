@@ -9,7 +9,6 @@
 
 import { useEffect, useState } from 'react'
 import mapboxgl from 'maplibre-gl'
-import graceMockData from '../data/grace-mock-data.json'
 
 interface GRACELayerProps {
   map: mapboxgl.Map | null
@@ -17,28 +16,25 @@ interface GRACELayerProps {
   resolution?: number
 }
 
+// The groundwater endpoint accepts H3 resolutions 6-8 for viewport queries.
+function graceResolution(zoom: number): number {
+  if (zoom < 7) return 6
+  if (zoom < 9) return 7
+  return 8
+}
+
 export function GRACELayer({ map, aquifer = 'high_plains', resolution = 6 }: GRACELayerProps) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [dataLoaded, setDataLoaded] = useState(false)
+  // Bumped by pan/zoom to refetch; the effect must not depend on its own result.
+  const [reloadKey, setReloadKey] = useState(0)
 
   useEffect(() => {
     if (!map) return
 
     // Adaptive resolution based on zoom level
     const currentZoom = map.getZoom()
-    let adaptiveResolution = resolution
-
-    // Zoom-adaptive resolution for better performance and visibility
-    if (currentZoom < 4) {
-      adaptiveResolution = 4  // Very large hexagons for country view
-    } else if (currentZoom < 6) {
-      adaptiveResolution = 5  // Large hexagons for state view
-    } else if (currentZoom < 8) {
-      adaptiveResolution = 6  // Medium hexagons for region view
-    } else {
-      adaptiveResolution = 7  // Small hexagons for city view
-    }
+    const adaptiveResolution = graceResolution(currentZoom)
 
     console.log(`📊 GRACE: zoom=${currentZoom.toFixed(1)}, resolution=${adaptiveResolution}`)
 
@@ -47,43 +43,25 @@ export function GRACELayer({ map, aquifer = 'high_plains', resolution = 6 }: GRA
       setError(null)
 
       try {
-        let data
+        const bounds = map.getBounds()
+        const boundsParam = encodeURIComponent(JSON.stringify({
+          west: bounds.getWest(),
+          east: bounds.getEast(),
+          south: bounds.getSouth(),
+          north: bounds.getNorth()
+        }))
 
-        // Try to fetch from API, fall back to mock data if it fails
-        try {
-          // Get current map bounds
-          const bounds = map.getBounds()
-          const boundsObj = {
-            west: bounds.getWest(),
-            east: bounds.getEast(),
-            south: bounds.getSouth(),
-            north: bounds.getNorth()
-          }
-
-          // Use environment variable or default to localhost:5001
-          const apiUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:8081'
-
-          // Use viewport bounds instead of fixed aquifer with adaptive resolution
-          const boundsParam = encodeURIComponent(JSON.stringify(boundsObj))
-          const response = await fetch(
-            `${apiUrl}/api/climate/groundwater?bounds=${boundsParam}&resolution=${adaptiveResolution}`,
-            { signal: AbortSignal.timeout(10000) } // 10 second timeout for larger queries
-          )
-
-          if (response.ok) {
-            const apiData = await response.json()
-            if (!apiData.error) {
-              data = apiData
-            }
-          }
-        } catch (apiError) {
-          console.warn('API fetch failed, using mock data:', apiError)
+        // Same-origin /api goes through the Vite proxy to the Flask server.
+        const response = await fetch(
+          `/api/climate/groundwater?bounds=${boundsParam}&resolution=${adaptiveResolution}`,
+          { signal: AbortSignal.timeout(60000) }
+        )
+        if (!response.ok) {
+          throw new Error(`Groundwater service returned ${response.status}`)
         }
-
-        // Use mock data if API failed
-        if (!data) {
-          console.log('📊 Using mock GRACE data for demonstration')
-          data = graceMockData
+        const data = await response.json()
+        if (data.error) {
+          throw new Error(data.error)
         }
 
         console.log('🌍 GRACE data loaded:', {
@@ -207,7 +185,6 @@ export function GRACELayer({ map, aquifer = 'high_plains', resolution = 6 }: GRA
           map.getCanvas().style.cursor = ''
         })
 
-        setDataLoaded(true)
         setLoading(false)
       } catch (err) {
         console.error('❌ Failed to load GRACE data:', err)
@@ -226,22 +203,13 @@ export function GRACELayer({ map, aquifer = 'high_plains', resolution = 6 }: GRA
       const zoom = map.getZoom()
 
       // Calculate what resolution we should be at
-      let newResolution = resolution
-      if (zoom < 4) {
-        newResolution = 4
-      } else if (zoom < 6) {
-        newResolution = 5
-      } else if (zoom < 8) {
-        newResolution = 6
-      } else {
-        newResolution = 7
-      }
+      const newResolution = graceResolution(zoom)
 
       // Reload if resolution changed
       if (newResolution !== currentResolution) {
         console.log(`🔄 Resolution changed: ${currentResolution} → ${newResolution}`)
         currentResolution = newResolution
-        setDataLoaded(false)
+        setReloadKey(k => k + 1)
       }
     }
 
@@ -250,7 +218,7 @@ export function GRACELayer({ map, aquifer = 'high_plains', resolution = 6 }: GRA
     const handleMoveEnd = () => {
       clearTimeout(moveTimeout)
       moveTimeout = setTimeout(() => {
-        setDataLoaded(false) // Force reload after pan
+        setReloadKey(k => k + 1) // Force reload after pan
       }, 500) // Debounce 500ms
     }
 
@@ -272,7 +240,7 @@ export function GRACELayer({ map, aquifer = 'high_plains', resolution = 6 }: GRA
         map.removeSource('grace-groundwater')
       }
     }
-  }, [map, aquifer, resolution, dataLoaded])
+  }, [map, aquifer, resolution, reloadKey])
 
   // Helper functions
   function getStatusColor(status: string): string {
@@ -291,6 +259,28 @@ export function GRACELayer({ map, aquifer = 'high_plains', resolution = 6 }: GRA
     ).join(' ')
   }
 
-  // Don't render debug overlay - data is visible on map
-  return null
+  if (!error && !loading) return null
+
+  return (
+    <div
+      role={error ? 'alert' : 'status'}
+      data-testid="grace-status"
+      style={{
+        position: 'absolute',
+        top: 10,
+        left: 10,
+        zIndex: 1000,
+        background: error ? 'rgba(120, 0, 0, 0.9)' : 'rgba(0, 0, 0, 0.7)',
+        color: 'white',
+        padding: '10px 14px',
+        borderRadius: 5,
+        fontSize: 12,
+        maxWidth: 360
+      }}
+    >
+      {error
+        ? `Could not load GRACE groundwater data: ${error}`
+        : 'Loading GRACE groundwater data…'}
+    </div>
+  )
 }

@@ -27,7 +27,7 @@ with `qgis-processing/`, `scripts/` or `tests/`.
 
 ## 1. Quick removals (code only, no data reruns)
 
-- [ ] **GRACE demo: no mock fallback.** `components/GRACELayerDemo.tsx` imports
+- [x] **GRACE demo: no mock fallback.** `components/GRACELayerDemo.tsx` imports
   `data/grace-mock-data.json` and swaps it in when the API fails, and its default URL is
   `localhost:8081`. Remove the import and the fallback, call the real groundwater route
   through the Vite `/api` proxy, and show an error state when the call fails. Delete
