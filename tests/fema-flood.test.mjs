@@ -93,8 +93,16 @@ const browser = await launchBrowser()
       return [(x/n)*2*HALF-HALF, HALF-((y+1)/n)*2*HALF, ((x+1)/n)*2*HALF-HALF, HALF-(y/n)*2*HALF].join(',') }
     const q = new URLSearchParams({ bbox: bbox(13, 2046, 3381), bboxSR: '3857', imageSR: '3857',
       size: '256,256', format: 'png32', transparent: 'true', layers: 'show:28', dpi: '48', f: 'image' })
-    const res = await fetch(`https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/export?${q}`)
-    const bmp = await createImageBitmap(await res.blob())
+    // FEMA's export endpoint intermittently answers 504 with an HTML body; retry
+    // those, but still fail if no image ever arrives.
+    let blob = null
+    for (let attempt = 0; attempt < 4 && !blob; attempt++) {
+      const res = await fetch(`https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/export?${q}`)
+      const b = await res.blob()
+      if (res.ok && b.type.startsWith('image/')) blob = b
+    }
+    if (!blob) throw new Error('FEMA export returned no image after 4 attempts')
+    const bmp = await createImageBitmap(blob)
     const c = new OffscreenCanvas(256, 256); const ctx = c.getContext('2d'); ctx.drawImage(bmp, 0, 0)
     const img = ctx.getImageData(0, 0, 256, 256)
     const before = new Uint8ClampedArray(img.data)
