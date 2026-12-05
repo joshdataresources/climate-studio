@@ -3,9 +3,7 @@
 export {
   seaLevelRiseFeet,
   temperatureAnomalyC,
-  actualTemperatureC,
   noaaInundationFeet,
-  GLOBAL_BASELINE_TEMP_C,
   NOAA_MIN_FEET,
   NOAA_MAX_FEET,
   PROJECTION_SOURCES,

@@ -25,7 +25,7 @@ import { LayerRow } from '../components/ui/layer-row'
 import { GradientBar, LegendRow, climateGradients } from '../components/ui/legend'
 import { LayerStatus } from '../components/ui/layer-status'
 import { ImpactGrid, ImpactMetric } from '../components/ui/impact-grid'
-import { seaLevelRiseFeet, temperatureAnomalyC, actualTemperatureC, PROJECTION_SOURCES } from '../config/climateProjections'
+import { seaLevelRiseFeet, temperatureAnomalyC, PROJECTION_SOURCES } from '../config/climateProjections'
 import { ErrorOverlay } from '../components/ui/error-overlay'
 import { ThemeToggle } from '../components/ui/theme-toggle'
 import {
@@ -775,7 +775,6 @@ function GlobalControlsDemo() {
   const y = year[0]
   const feet = seaLevelRiseFeet(y, scenario)
   const anomaly = temperatureAnomalyC(y, scenario)
-  const actual = actualTemperatureC(y, scenario)
 
   return (
     <div className="widget-container" data-testid="global-controls-demo">
@@ -808,7 +807,6 @@ function GlobalControlsDemo() {
           <ImpactGrid className="mt-3.5">
             <ImpactMetric label="Sea Level Rise" value={`~${feet} ft`} tone="sky" />
             <ImpactMetric label="Temp. Anomaly" value={`+${anomaly.toFixed(1)}°C`} tone="orange" />
-            <ImpactMetric label="Actual Temp." value={`${actual.toFixed(1)}°C`} tone="red" />
           </ImpactGrid>
           <p className="mt-2 text-[10px] leading-snug text-[var(--cs-text-tertiary)]">
             Sea level: {PROJECTION_SOURCES.seaLevel}. Temperature: {PROJECTION_SOURCES.temperature}.

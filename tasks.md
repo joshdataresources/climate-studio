@@ -65,7 +65,7 @@ with `qgis-processing/`, `scripts/` or `tests/`.
     shows no linear formula. `node tests/projections-sourced.test.mjs` passes.
     `npm run build:studio` exits 0.
 
-- [ ] **"Actual Temp." uses a cited baseline.** `components/ClimateProjectionsWidget.tsx:34`
+- [x] **"Actual Temp." uses a cited baseline.** `components/ClimateProjectionsWidget.tsx:34`
   adds an uncited `15.0` °C to an anomaly measured against 1850-1900. Replace it with the
   1850-1900 global mean from a named dataset (for example Berkeley Earth or HadCRUT5), and
   add that dataset to the panel's source line. If you cannot confirm a published value,
@@ -161,6 +161,21 @@ with `qgis-processing/`, `scripts/` or `tests/`.
     `models_used` reflects the models actually used. The days-over-100 fields exist.
     New `tests/duluth-data.test.mjs`: the Duluth metro card shows temperatures equal to
     the new file values.
+
+- [ ] **Temperature anomaly layer is a real anomaly.** *(Found while working on
+  "Actual Temp.". It was not in the original audit.)* `qgis-processing/services/nasa_ee_climate.py`
+  (around line 101) and `services/microclimate_downscaling.py` compute "anomaly" as the
+  year's mean daily maximum temperature (`tasmax`, one model) minus a fixed
+  `BASELINE_TEMP_C = 14.5`, a global mean. That inflates every warm region by
+  many degrees. Compute it per pixel against the same model's `historical`
+  1995-2014 `tasmax` mean from `NASA/GDDP-CMIP6`, and state the baseline in the layer's
+  description and legend.
+  - Pass: new `tests/temperature-anomaly.test.mjs`. Call the tile-URL endpoint for
+    anomaly mode, then sample one Earth Engine value (through a small debug or sample
+    route, or `ee` in a script) at Phoenix and at Duluth for 2050 SSP2-4.5. Both lie
+    between 0 and 5 °C. Before the fix, Phoenix reads above 15 °C. The legend or description
+    names "1995-2014". `grep -n "BASELINE_TEMP_C" qgis-processing/services/nasa_ee_climate.py qgis-processing/services/microclimate_downscaling.py`
+    shows no subtraction of the constant.
 
 ## 4. Close-out
 

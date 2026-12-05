@@ -48,6 +48,9 @@ const body = await page.evaluate(() => document.body.innerText)
 report.ok('no unsourced Drought Index figure is shown', !/Drought Index/.test(body))
 report.ok('no unsourced Soil Moisture figure is shown', !/Soil Moisture/.test(body))
 report.ok('sources are cited in the panel', /NOAA Technical Report|IPCC AR6/.test(body))
+// "Actual Temp." added an uncited 15.0 °C to an anomaly measured against 1850-1900.
+// No published absolute 1850-1900 mean could be confirmed, so the tile is gone.
+report.ok('no uncited Actual Temp. figure is shown', !/Actual Temp/.test(body))
 
 await browser.close()
 process.exit(report.finish() ? 0 : 1)

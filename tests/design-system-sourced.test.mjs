@@ -40,7 +40,7 @@ for (const scenario of ['rcp45', 'rcp85']) {
   await page.waitForTimeout(300)
   const demoText = await demo.innerText()
 
-  for (const label of ['Sea Level Rise', 'Temp. Anomaly', 'Actual Temp.']) {
+  for (const label of ['Sea Level Rise', 'Temp. Anomaly']) {
     const a = metric(demoText, label.replace('.', '\\.'))
     const b = metric(studioText, label.replace('.', '\\.'))
     report.ok(`${scenario} 2100 ${label}: demo ${a}, studio ${b}`, Number.isFinite(a) && Math.abs(a - b) < 0.05)

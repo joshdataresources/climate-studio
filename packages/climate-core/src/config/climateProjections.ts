@@ -85,16 +85,12 @@ export function temperatureAnomalyC(year: number, scenario: string): number {
   return interpolate(TEMP_ANOMALY_BY_PERIOD[asScenario(scenario)], year)
 }
 
-/**
- * Global mean surface temperature, in °C, for a year and scenario: the baseline
- * below plus the projected anomaly. Shared by the projections widget and the
- * design-system demo so both always show the same figure.
+/*
+ * No absolute "actual temperature" is derived here. The anomalies above are
+ * relative to 1850-1900, and no published absolute mean for that period could
+ * be confirmed, so adding one (the old code used an uncited 15.0 °C) would show
+ * a figure without a source.
  */
-export const GLOBAL_BASELINE_TEMP_C = 15.0
-
-export function actualTemperatureC(year: number, scenario: string): number {
-  return GLOBAL_BASELINE_TEMP_C + temperatureAnomalyC(year, scenario)
-}
 
 /** Citations, so the UI can say where a figure came from. */
 export const PROJECTION_SOURCES = {

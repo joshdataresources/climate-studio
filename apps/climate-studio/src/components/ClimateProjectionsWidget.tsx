@@ -4,7 +4,7 @@ import React from "react"
 import { useClimate } from "@climate-studio/core"
 import { Slider } from "./ui/slider"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select"
-import { seaLevelRiseFeet, temperatureAnomalyC, actualTemperatureC, PROJECTION_SOURCES } from '../config/climateProjections'
+import { seaLevelRiseFeet, temperatureAnomalyC, PROJECTION_SOURCES } from '../config/climateProjections'
 
 const scenarioOptions = [
   { value: "rcp26", label: "RCP 2.6 (Low)" },
@@ -30,7 +30,6 @@ export function ClimateProjectionsWidget({ className = "" }: ClimateProjectionsW
     // and the inundation actually drawn are the same projection.
     const seaLevelFeet = seaLevelRiseFeet(year, scenario)
 
-    const actualTemp = actualTemperatureC(year, scenario)
 
     // Precipitation, drought index and soil moisture used to be shown here as
     // single global figures built from invented constants — 800 mm baseline, a
@@ -43,7 +42,6 @@ export function ClimateProjectionsWidget({ className = "" }: ClimateProjectionsW
 
     return {
       tempAnomaly,
-      actualTemp,
       seaLevelFeet,
     }
   }
@@ -100,7 +98,7 @@ export function ClimateProjectionsWidget({ className = "" }: ClimateProjectionsW
         </div>
 
         {/* Climate Impact Metrics - 6 data points in 2 rows */}
-        <div className="mt-3 grid grid-cols-3 gap-x-3 gap-y-2.5 text-xs">
+        <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2.5 text-xs">
           <div className="flex flex-col space-y-1">
             <span className="text-muted-foreground">Sea Level Rise</span>
             <span className="font-semibold text-sky-400">~{projected.seaLevelFeet}ft</span>
@@ -109,12 +107,6 @@ export function ClimateProjectionsWidget({ className = "" }: ClimateProjectionsW
             <span className="text-muted-foreground">Temp. Anomaly</span>
             <span className="font-semibold text-orange-400">
               +{projected.tempAnomaly.toFixed(1)}°C
-            </span>
-          </div>
-          <div className="flex flex-col space-y-1">
-            <span className="text-muted-foreground">Actual Temp.</span>
-            <span className="font-semibold text-red-400">
-              {projected.actualTemp.toFixed(1)}°C
             </span>
           </div>
         </div>
