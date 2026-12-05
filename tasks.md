@@ -76,7 +76,7 @@ with `qgis-processing/`, `scripts/` or `tests/`.
 
 ## 2. Labels that overstate the data
 
-- [ ] **River Flow layer is not "live".** The `flow_status` and `flow_projections` values in
+- [x] **River Flow layer is not "live".** The `flow_status` and `flow_projections` values in
   `data/rivers-with-projections.json` and `data/enhanced-water-infrastructure.json` come from
   hand-picked decline rates in `scripts/fetch-river-flow-projections.py` (`REGIONAL_DECLINE_RATES`).
   The layer is still labelled "Live River Flow (USGS), real-time" (`climateLayers.ts:140-147`)

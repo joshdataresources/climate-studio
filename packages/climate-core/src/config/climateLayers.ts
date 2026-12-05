@@ -126,29 +126,24 @@ export const climateLayers: ClimateLayerDefinition[] = [
       valueProperty: 'depth'
     }
   },
-  // 1b. Live River Flow (real-time USGS gauges)
+  // 1b. River Flow Status: an illustrative model, drawn from bundled data.
+  // It used to claim live USGS gauges via /api/usgs/streamflow, a route the
+  // Flask server does not serve. Nothing here is live or gauge-measured.
   {
     id: 'river_flow_status',
-    title: 'Live River Flow (USGS)',
-    description: 'Real-time river discharge from USGS stream gauges. Zoom into a metro to see live cubic-feet-per-second readings; dot size scales with flow.',
+    title: 'River Flow Status (illustrative model)',
+    description: 'Natural Earth river lines coloured by an illustrative flow-status model: hand-set regional decline rates by basin, not gauge readings or climate-model output.',
     category: 'coastal',
     source: {
-      name: 'USGS NWIS Instantaneous Values (real-time)',
-      url: 'https://waterservices.usgs.gov/'
+      name: 'Natural Earth rivers; flow status: illustrative model',
+      url: undefined
     },
     defaultActive: false,
     controls: [],
     fetch: {
       method: 'GET',
-      route: '/api/usgs/streamflow',
-      query: ({ bounds }) => {
-        const b = bounds ?? { north: 41, south: 40, east: -73, west: -74 };
-        // USGS expects west,south,east,north and caps the bbox area, so this
-        // is meaningful at metro zoom (it returns nothing useful zoomed all the way out).
-        return {
-          bbox: `${b.west.toFixed(4)},${b.south.toFixed(4)},${b.east.toFixed(4)},${b.north.toFixed(4)}`
-        };
-      }
+      route: '', // Bundled data only; drawn by ClimateStudioView.
+      query: () => ({})
     },
     style: {
       color: '#2563eb',

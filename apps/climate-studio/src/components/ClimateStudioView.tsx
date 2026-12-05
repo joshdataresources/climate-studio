@@ -58,6 +58,12 @@ import { CSS } from '@dnd-kit/utilities'
 import aquifersData from '../data/aquifers.json'
 // Import river data - Natural Earth 10m rivers with flow projections by year/scenario
 import riversData from '../data/rivers-with-projections.json'
+
+// The river colours come from a hand-built model (scripts/fetch-river-flow-projections.py:
+// regional decline rates chosen by hand), not from gauges or climate-model runs.
+const RIVER_FLOW_SOURCE = 'Natural Earth rivers; flow status: illustrative model'
+const RIVER_FLOW_CAVEAT =
+  'Illustrative model: flow status and projections use hand-set regional decline rates by basin, not stream-gauge readings or climate-model output.'
 // One point per named river (midpoint of its longest segment), generated from
 // rivers-with-projections.json. The Natural Earth river lines are pre-split into many
 // short segments per name (see each feature's 'dissolve' property) — MapLibre's
@@ -947,7 +953,7 @@ export default function ClimateStudioView() {
     factories: 'CHIPS Act, DOE',
     aiDataCenters: 'Public filings, DOE',
     dams: 'USGS / USBR',
-    rivers: 'Natural Earth / USGS',
+    rivers: RIVER_FLOW_SOURCE,
     canals: 'USBR / MWD',
     seaLevel: 'NOAA Sea Level Rise',
     wildfire: 'USFS Wildfire Risk to Communities',
@@ -4540,7 +4546,7 @@ export default function ClimateStudioView() {
                       </div>
                       {showSourceInfo && (
                         <p className="text-[11px] text-muted-foreground/80 truncate">
-                          Source: <span className="font-medium text-foreground">Natural Earth / USGS</span>
+                          Source: <span className="font-medium text-foreground">{RIVER_FLOW_SOURCE}</span>
                         </p>
                       )}
                     </div>
@@ -5074,6 +5080,9 @@ export default function ClimateStudioView() {
                               <span className="text-[11px] text-foreground/70">Natural - Unimpacted flow</span>
                             </div>
                           </div>
+                          <p className="mt-2 text-[10px] leading-snug text-muted-foreground" data-testid="river-flow-caveat">
+                            {RIVER_FLOW_CAVEAT}
+                          </p>
                         </>
                       )}
                     </div>
@@ -6143,6 +6152,9 @@ export default function ClimateStudioView() {
                                 <span className="text-[11px] text-foreground/70">Natural - Unimpacted flow</span>
                               </div>
                             </div>
+                            <p className="mt-2 text-[10px] leading-snug text-muted-foreground" data-testid="river-flow-caveat">
+                              {RIVER_FLOW_CAVEAT}
+                            </p>
                           </>
                         )}
                       </div>
