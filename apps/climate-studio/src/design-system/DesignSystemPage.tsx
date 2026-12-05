@@ -805,11 +805,11 @@ function GlobalControlsDemo() {
           </div>
 
           <ImpactGrid className="mt-3.5">
-            <ImpactMetric label="Sea Level Rise" value={`~${feet} ft`} tone="sky" />
+            <ImpactMetric label="Sea Level Rise" value={`~${feet.toFixed(1)} ft`} tone="sky" />
             <ImpactMetric label="Temp. Anomaly" value={`+${anomaly.toFixed(1)}°C`} tone="orange" />
           </ImpactGrid>
           <p className="mt-2 text-[10px] leading-snug text-[var(--cs-text-tertiary)]">
-            Sea level: {PROJECTION_SOURCES.seaLevel}. Temperature: {PROJECTION_SOURCES.temperature}.
+            Sea level vs 2000: {PROJECTION_SOURCES.seaLevel}. Temperature vs 1850–1900: {PROJECTION_SOURCES.temperature}.
           </p>
         </div>
       </div>

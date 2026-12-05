@@ -101,17 +101,17 @@ export function ClimateProjectionsWidget({ className = "" }: ClimateProjectionsW
         <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2.5 text-xs">
           <div className="flex flex-col space-y-1">
             <span className="text-muted-foreground">Sea Level Rise</span>
-            <span className="font-semibold text-sky-400">~{projected.seaLevelFeet}ft</span>
+            <span className="font-semibold text-sky-400">~{projected.seaLevelFeet.toFixed(1)}ft</span>
           </div>
           <div className="flex flex-col space-y-1">
-            <span className="text-muted-foreground">Temp. Anomaly</span>
+            <span className="text-muted-foreground" title="Global mean, vs 1850–1900">Temp. Anomaly</span>
             <span className="font-semibold text-orange-400">
               +{projected.tempAnomaly.toFixed(1)}°C
             </span>
           </div>
         </div>
         <p className="mt-2 text-[10px] leading-snug text-muted-foreground">
-          Sea level: {PROJECTION_SOURCES.seaLevel}. Temperature: {PROJECTION_SOURCES.temperature}.
+          Sea level vs 2000: {PROJECTION_SOURCES.seaLevel}. Temperature vs 1850–1900: {PROJECTION_SOURCES.temperature}.
           Central estimates.
         </p>
       </div>

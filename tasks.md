@@ -242,7 +242,7 @@ Same rules as above. Each item was checked against the code and data before it w
   scenario is selected.
   - Pass: each of those titles or sources says SSP5-8.5. Missing values show "—".
 
-- [ ] **Sea-level display.** `ClimateProjectionsWidget.tsx:104` prints the raw float
+- [x] **Sea-level display.** `ClimateProjectionsWidget.tsx:104` prints the raw float
   (for example "~1.2000000000000002ft"), and the widget's "Temp. Anomaly" doesn't say it is
   vs 1850-1900. Round to 0.1 ft and name the baseline.
   - Pass: the widget shows one decimal place across a year sweep, and states "vs 1850–1900".
