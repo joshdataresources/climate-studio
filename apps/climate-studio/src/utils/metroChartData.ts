@@ -191,12 +191,10 @@ export function buildMultiCityDaysOver100Series(
   metros: MetroChartInput[],
   scenario: SspScenario
 ): { data: ChartDataPoint[]; series: { key: string; label: string; color: string }[] } {
-  const years = unionProjectionYears(metros, scenario, true)
+  // Temperature file only: it has every scenario. The wet-bulb file's
+  // days_over_100F is SSP5-8.5 alone and used to be plotted under any scenario.
+  const years = unionProjectionYears(metros, scenario)
   return buildMultiCitySeries(metros, years, (metro, year) => {
-    if (metro.wetBulb?.projections?.[String(year)]) {
-      const row = metro.wetBulb.projections[String(year)] as Record<string, number>
-      return row.days_over_100F
-    }
     if (!metro.temperature) return undefined
     return rowAtYear(metro.temperature, scenario, year)?.days_over_100
   })
@@ -244,14 +242,6 @@ function wetBulbYears(wetBulb: WetBulbRecord): number[] {
   return Object.keys(wetBulb.projections ?? {})
     .map(Number)
     .sort((a, b) => a - b)
-}
-
-function wetBulbRowAt(
-  wetBulb: WetBulbRecord | null,
-  year: number
-): Record<string, number> | undefined {
-  if (!wetBulb?.projections) return undefined
-  return wetBulb.projections[String(nearestProjectionYear(year))] as Record<string, number> | undefined
 }
 
 function resolveSummerBaseline(baseline: Record<string, number>): number {
@@ -468,31 +458,22 @@ export function buildWinterTemperatureSeries(
   })
 }
 
-/** Per-city days >100°F — wet bulb dataset when available (Climate Suite source of truth). */
+/** Per-city days >100°F for the selected scenario, from the temperature file. */
 export function buildDaysOver100Series(
   temperature: MetroRecord | null,
   scenario: SspScenario,
-  wetBulb: WetBulbRecord | null = null
+  // Kept for call-site compatibility; the SSP5-8.5-only wet-bulb counts are no
+  // longer used here (they were plotted whatever scenario was selected).
+  _wetBulb: WetBulbRecord | null = null
 ): ChartDataPoint[] {
   const baseline = resolveDaysOver100Baseline(temperature)
   // No baseline key at all when there is none, so no dashed line is drawn.
   const withBaseline = baseline != null ? { baseline } : {}
 
-  if (wetBulb?.projections) {
-    return wetBulbYears(wetBulb).map(year => {
-      const row = wetBulb.projections![String(year)] as Record<string, number>
-      return {
-        year,
-        daysOver100: row.days_over_100F ?? 0,
-        ...withBaseline,
-      }
-    })
-  }
-
   if (!hasTemperatureScenario(temperature, scenario)) return []
 
-  return projectionYears(temperature, scenario).map(year => {
-    const row = rowAtYear(temperature, scenario, year)!
+  return projectionYears(temperature!, scenario).map(year => {
+    const row = rowAtYear(temperature!, scenario, year)!
     return {
       year,
       daysOver100: row.days_over_100 ?? 0,
@@ -545,17 +526,15 @@ export function getTemperatureStats(
 
   const currentData = rowAtYear(temperature, scenario, yearKey)
   const baseline = temperature.baseline_1995_2014
-  const wbCurrent = wetBulbRowAt(wetBulb, yearKey)
 
   if (currentData?.annual_avg == null || baseline.avg_annual == null) return null
 
   const summerBaseline = resolveSummerBaseline(baseline)
   const winterBaseline = resolveWinterBaseline(baseline)
   const days100Baseline = resolveDaysOver100Baseline(temperature)
-  const tempDays = currentData.days_over_100
-  const wbDays = wbCurrent?.days_over_100F as number | undefined
-  const days100Current =
-    tempDays != null && tempDays > 0 ? tempDays : (wbDays ?? tempDays ?? 0)
+  // The selected scenario's own count. This used to switch to the SSP5-8.5
+  // wet-bulb count whenever the scenario's value was 0.
+  const days100Current = currentData.days_over_100 ?? 0
 
   return {
     current: {

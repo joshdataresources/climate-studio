@@ -205,7 +205,7 @@ Same rules as above. Each item was checked against the code and data before it w
     metro names the historical source. A dashboard tile for San Francisco shows a winter Δ
     under 8 °F for 2055 SSP2-4.5.
 
-- [ ] **Days >100°F chart follows the selected scenario.** `buildDaysOver100Series` and
+- [x] **Days >100°F chart follows the selected scenario.** `buildDaysOver100Series` and
   `buildMultiCityDaysOver100Series` (`utils/metroChartData.ts`) prefer the SSP5-8.5-only
   wet-bulb file. Houston 2055 under SSP2-4.5 plots 44 days while the tile beside it shows 30.
   Use the temperature file's `days_over_100` for the selected scenario.
