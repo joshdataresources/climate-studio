@@ -98,7 +98,7 @@ function ResilienceLeaderboardCard({ year, ranked, topN, pinnedKeys, weights, se
   return (
     <>
     <div className="widget-container flex h-full flex-col">
-      <h4 className="widget-title shrink-0">Resilience leaderboard · {year}</h4>
+      <h4 className="widget-title shrink-0">Resilience leaderboard · {year} · SSP5-8.5</h4>
       <p className="mb-2 shrink-0 text-xs text-[var(--cs-text-tertiary)]">
         Composite of heat, water, fire, flood + adaptive capacity · 0–100, higher = more resilient
       </p>

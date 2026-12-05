@@ -247,13 +247,13 @@ export function LocationMultiCityCharts({
     <>
       {wetBulbBubbles.points.length > 0 && (
         <DashboardScatterChart
-          title="Wet-Bulb Risk Over Time"
+          title="Wet-Bulb Risk Over Time (SSP5-8.5)"
           subtitle={
             wetBulbBubbles.metric === 'wetbulb'
               ? 'Wet-bulb temp on the hottest summer days — how close each decade gets to the 88°F danger line'
               : 'Avg summer relative humidity by decade · bubble size = dangerous wet-bulb events/yr'
           }
-          source="NASA NEX-GDDP-CMIP6 · Stull wet-bulb"
+          source="NASA NEX-GDDP-CMIP6 SSP5-8.5 · Stull wet-bulb"
           points={wetBulbBubbles.points}
           series={wetBulbBubbles.series}
           xLabel="year"
@@ -367,7 +367,7 @@ export function LocationMultiCityCharts({
         {wetBulb.length > 0 && (
           <DashboardChart
             chartId={`${loc.metroKey}-wetbulb`}
-            title="Wet Bulb Events"
+            title="Wet Bulb Events (SSP5-8.5)"
             subtitle={
               wetBulb.some(row => (row.events as number) > 0)
                 ? 'Days/yr over 31°C wet-bulb vs baseline'
@@ -500,7 +500,7 @@ export function LocationMultiCityCharts({
       {hasWetBulbChart && (
         <DashboardChart
           chartId={`compare-wetbulb`}
-          title="Wet Bulb Events"
+          title="Wet Bulb Events (SSP5-8.5)"
           subtitle={compareSubtitle ?? 'Days/yr over 31°C wet-bulb'}
           yAxisLabel="events"
           data={wetBulbChart.data}

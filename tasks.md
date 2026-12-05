@@ -236,7 +236,7 @@ Same rules as above. Each item was checked against the code and data before it w
   - Pass: the card and legend say "illustrative model". A canal with no projection is
     not coloured low-risk.
 
-- [ ] **Dashboard wet-bulb figures say SSP5-8.5.** Peak humidity and wet-bulb events in
+- [x] **Dashboard wet-bulb figures say SSP5-8.5.** Peak humidity and wet-bulb events in
   `LocationCompareView.tsx` (where `?? 0` turns missing into "0%"), the Wet Bulb Events
   charts, the bubble chart and the resilience leaderboard are all SSP5-8.5 whatever
   scenario is selected.
