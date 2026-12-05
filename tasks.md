@@ -229,7 +229,7 @@ Same rules as above. Each item was checked against the code and data before it w
   - Pass: no live text cites USGS, BuRec, EPA or CMIP6 for river flow. The report, the
     leaderboard and the card say "illustrative river model".
 
-- [ ] **Canals & Aqueducts layer (on by default) is labelled as the model.** Canal risk
+- [x] **Canals & Aqueducts layer (on by default) is labelled as the model.** Canal risk
   colours come from the illustrative river model × 1.5, and missing data becomes
   'natural' / low. The card says "Source: USBR / MWD". Use the river model's label and caveat,
   and show missing data as missing.

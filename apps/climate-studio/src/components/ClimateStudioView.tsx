@@ -63,6 +63,32 @@ import riversData from '../data/rivers-with-projections.json'
 // The river colours come from a hand-built model (scripts/fetch-river-flow-projections.py:
 // regional decline rates chosen by hand), not from gauges or climate-model runs.
 const RIVER_FLOW_SOURCE = 'Natural Earth rivers; flow status: illustrative model'
+// Metro Weather cards draw on CMIP6 SSP5-8.5 wet-bulb and heat projections, FEMA NRI
+// and utility supply portfolios; it was labelled "NOAA / NASA".
+const METRO_WEATHER_SOURCE = 'NASA NEX-GDDP-CMIP6 (SSP5-8.5), FEMA NRI, utility portfolios'
+
+// Canal routes are real (USBR / MWD), but the risk colour comes from the illustrative
+// river model (see RIVER_FLOW_SOURCE). A canal with no projection for the year and
+// scenario is 'unknown' and drawn grey; it used to default to 100% flow, 'natural'
+// and low risk.
+const CANAL_SOURCE = 'Routes: USBR / MWD; risk: illustrative river model'
+function canalRiskProps(props: any, scenario: string, year: number) {
+  const pct = props.flow_projections?.[scenario]?.flow_percentage?.[String(year)]
+  const status = props.flow_projections?.[scenario]?.flow_status?.[String(year)]
+  if (pct == null && status == null) {
+    return { _risk_level: 'unknown', _flow_percentage: null, _flow_status: null }
+  }
+  const servesWaterPoor = props.serves_water_poor_cities || props.water_poor_cities_count > 0
+  let risk = 'low'
+  if (status === 'dry' || (pct != null && pct < 60)) risk = servesWaterPoor ? 'critical' : 'high'
+  else if (status === 'seasonal' || (pct != null && pct < 75)) risk = servesWaterPoor ? 'high' : 'moderate'
+  else if (status === 'reduced' || (pct != null && pct < 90)) risk = servesWaterPoor ? 'moderate' : 'low'
+  return { _risk_level: risk, _flow_percentage: pct ?? null, _flow_status: status ?? null }
+}
+const CANAL_LINE_COLOR: any = ['match', ['get', '_risk_level'],
+  'critical', '#dc2626', 'high', '#f97316', 'moderate', '#eab308', 'low', '#22c55e', '#94a3b8']
+const CANAL_CASING_COLOR: any = ['match', ['get', '_risk_level'],
+  'critical', '#7f1d1d', 'high', '#9a3412', 'moderate', '#854d0e', 'low', '#166534', '#64748b']
 const RIVER_FLOW_CAVEAT =
   'Illustrative model: flow status and projections use hand-set regional decline rates by basin, not stream-gauge readings or climate-model output.'
 // One point per named river (midpoint of its longest segment), generated from
@@ -955,7 +981,7 @@ export default function ClimateStudioView() {
     aiDataCenters: 'Public filings, DOE',
     dams: 'USGS / USBR',
     rivers: RIVER_FLOW_SOURCE,
-    canals: 'USBR / MWD',
+    canals: CANAL_SOURCE,
     seaLevel: 'NOAA Sea Level Rise',
     wildfire: 'USFS Wildfire Risk to Communities',
     femaFlood: 'FEMA National Flood Hazard Layer',
@@ -1344,37 +1370,7 @@ export default function ClimateStudioView() {
         features: (enhancedInfrastructureData as any).features
           .filter((f: any) => f.properties?.infrastructure_type === 'aqueduct')
           .map((f: any) => {
-            const props = f.properties
-            let riskLevel = 'low'
-            let flowPercentage = 100
-            let flowStatus = 'natural'
-
-            // Get flow projections for this canal
-            if (props.flow_projections && props.flow_projections[mappedScenario]) {
-              const scenarioData = props.flow_projections[mappedScenario]
-              flowPercentage = scenarioData.flow_percentage?.[String(closestYear)] || 100
-              flowStatus = scenarioData.flow_status?.[String(closestYear)] || 'natural'
-
-              const servesWaterPoor = props.serves_water_poor_cities || props.water_poor_cities_count > 0
-
-              if (flowStatus === 'dry' || flowPercentage < 60) {
-                riskLevel = servesWaterPoor ? 'critical' : 'high'
-              } else if (flowStatus === 'seasonal' || flowPercentage < 75) {
-                riskLevel = servesWaterPoor ? 'high' : 'moderate'
-              } else if (flowStatus === 'reduced' || flowPercentage < 90) {
-                riskLevel = servesWaterPoor ? 'moderate' : 'low'
-              }
-            }
-
-            return {
-              ...f,
-              properties: {
-                ...props,
-                _risk_level: riskLevel,
-                _flow_percentage: flowPercentage,
-                _flow_status: flowStatus
-              }
-            }
+            return { ...f, properties: { ...f.properties, ...canalRiskProps(f.properties, mappedScenario, closestYear) } }
           })
       }
 
@@ -1513,15 +1509,7 @@ export default function ClimateStudioView() {
           },
           paint: {
             // Casing color based on risk level (darker version)
-            'line-color': [
-              'match',
-              ['get', '_risk_level'],
-              'critical', '#7f1d1d',  // Dark red
-              'high', '#9a3412',      // Dark orange
-              'moderate', '#854d0e',  // Dark yellow
-              'low', '#166534',       // Dark green
-              '#0e7490'               // Default dark cyan
-            ],
+            'line-color': CANAL_CASING_COLOR,
             'line-width': 7,
             'line-opacity': 0.9
           }
@@ -1540,15 +1528,7 @@ export default function ClimateStudioView() {
           },
           paint: {
             // Solid color based on risk level - updates with year slider
-            'line-color': [
-              'match',
-              ['get', '_risk_level'],
-              'critical', '#dc2626',  // Red - critical risk (dry/< 60% flow)
-              'high', '#f97316',      // Orange - high risk (60-75% flow)
-              'moderate', '#eab308',  // Yellow - moderate risk (75-90% flow)
-              'low', '#22c55e',       // Green - low risk (> 90% flow)
-              '#06b6d4'               // Default cyan
-            ],
+            'line-color': CANAL_LINE_COLOR,
             'line-width': 4,
             'line-opacity': 1.0
           }
@@ -2889,37 +2869,11 @@ export default function ClimateStudioView() {
       type: 'FeatureCollection',
       features: canalFeatures.map((feature: any) => {
         const props = feature.properties
-        let riskLevel = 'low'
-        let flowPercentage = 100
-        let flowStatus = 'natural'
-
-        // Get flow projections for this canal's source river
-        if (props.flow_projections && props.flow_projections[mappedScenario]) {
-          const scenarioData = props.flow_projections[mappedScenario]
-          flowPercentage = scenarioData.flow_percentage?.[String(closestYear)] || 100
-          flowStatus = scenarioData.flow_status?.[String(closestYear)] || 'natural'
-
-          // Calculate risk level based on flow and whether it serves water-poor cities
-          const servesWaterPoor = props.serves_water_poor_cities || props.water_poor_cities_count > 0
-
-          if (flowStatus === 'dry' || flowPercentage < 60) {
-            riskLevel = servesWaterPoor ? 'critical' : 'high'
-          } else if (flowStatus === 'seasonal' || flowPercentage < 75) {
-            riskLevel = servesWaterPoor ? 'high' : 'moderate'
-          } else if (flowStatus === 'reduced' || flowPercentage < 90) {
-            riskLevel = servesWaterPoor ? 'moderate' : 'low'
-          } else {
-            riskLevel = 'low'
-          }
-        }
-
         return {
           ...feature,
           properties: {
             ...props,
-            _risk_level: riskLevel,
-            _flow_percentage: flowPercentage,
-            _flow_status: flowStatus,
+            ...canalRiskProps(props, mappedScenario, closestYear),
             _projected_year: closestYear,
             _projected_scenario: mappedScenario
           }
@@ -2932,27 +2886,13 @@ export default function ClimateStudioView() {
 
       // Update canal line colors based on risk level
       if (map.getLayer('canal-lines')) {
-        map.setPaintProperty('canal-lines', 'line-color', [
-          'match',
-          ['get', '_risk_level'],
-          'critical', '#dc2626',  // Red - critical risk
-          'high', '#f97316',      // Orange - high risk
-          'moderate', '#eab308',  // Yellow - moderate risk
-          '#22c55e'               // Green - low risk (default)
-        ])
+        map.setPaintProperty('canal-lines', 'line-color', CANAL_LINE_COLOR)
         // Remove gradient, use solid color
         map.setPaintProperty('canal-lines', 'line-width', 4)
       }
 
       if (map.getLayer('canal-lines-casing')) {
-        map.setPaintProperty('canal-lines-casing', 'line-color', [
-          'match',
-          ['get', '_risk_level'],
-          'critical', '#991b1b',  // Dark red
-          'high', '#c2410c',      // Dark orange
-          'moderate', '#a16207',  // Dark yellow
-          '#166534'               // Dark green (default)
-        ])
+        map.setPaintProperty('canal-lines-casing', 'line-color', CANAL_CASING_COLOR)
         map.setPaintProperty('canal-lines-casing', 'line-width', 6)
       }
 
@@ -4521,7 +4461,7 @@ export default function ClimateStudioView() {
                       </div>
                       {showSourceInfo && (
                         <p className="text-[11px] text-muted-foreground/80 truncate">
-                          Source: <span className="font-medium text-foreground">USBR / MWD</span>
+                          Source: <span className="font-medium text-foreground">{CANAL_SOURCE}</span>
                         </p>
                       )}
                     </div>
@@ -5064,24 +5004,7 @@ export default function ClimateStudioView() {
                             </p>
                           </div>
                           {/* Legend */}
-                          <div className="space-y-1.5">
-                            <div className="flex items-center gap-2">
-                              <div className="w-5 h-1 rounded" style={{ backgroundColor: '#dc2626' }}></div>
-                              <span className="text-[11px] text-foreground/70">Non-operational / Dry</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <div className="w-5 h-1 rounded" style={{ backgroundColor: '#f59e0b' }}></div>
-                              <span className="text-[11px] text-foreground/70">Limited capacity</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <div className="w-5 h-1 rounded" style={{ backgroundColor: '#fbbf24' }}></div>
-                              <span className="text-[11px] text-foreground/70">Reduced flow</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <div className="w-5 h-1 rounded" style={{ backgroundColor: '#3b82f6' }}></div>
-                              <span className="text-[11px] text-foreground/70">Full capacity / Operational</span>
-                            </div>
-                          </div>
+                          <CanalLegend />
                         </>
                       )}
                     </div>
@@ -6110,24 +6033,7 @@ export default function ClimateStudioView() {
                               </p>
                             </div>
                             {/* Legend */}
-                            <div className="space-y-1.5">
-                              <div className="flex items-center gap-2">
-                                <div className="w-5 h-1 rounded" style={{ backgroundColor: '#dc2626' }}></div>
-                                <span className="text-[11px] text-foreground/70">Non-operational / Dry</span>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <div className="w-5 h-1 rounded" style={{ backgroundColor: '#f59e0b' }}></div>
-                                <span className="text-[11px] text-foreground/70">Limited capacity</span>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <div className="w-5 h-1 rounded" style={{ backgroundColor: '#fbbf24' }}></div>
-                                <span className="text-[11px] text-foreground/70">Reduced flow</span>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <div className="w-5 h-1 rounded" style={{ backgroundColor: '#3b82f6' }}></div>
-                                <span className="text-[11px] text-foreground/70">Full capacity / Operational</span>
-                              </div>
-                            </div>
+                            <CanalLegend />
                           </>
                         )}
                       </div>
@@ -6761,6 +6667,30 @@ function MetroCityDots({
               // Same overlap-the-dot positioning as the full card list.
               transform: 'translate(-50%, calc(-100% + 2px))',
               pointerEvents: 'auto',
+
+/** Canal legend: the same colours as CANAL_LINE_COLOR, and what they are based on. */
+function CanalLegend() {
+  const rows: Array<[string, string]> = [
+    ['#dc2626', 'Critical: projected flow under 60% or dry, serves water-poor cities'],
+    ['#f97316', 'High'],
+    ['#eab308', 'Moderate'],
+    ['#22c55e', 'Low: projected flow 90% or more'],
+    ['#94a3b8', 'No projection for this year and scenario'],
+  ]
+  return (
+    <div className="space-y-1.5">
+      {rows.map(([c, label]) => (
+        <div key={c} className="flex items-center gap-2">
+          <div className="w-5 h-1 rounded" style={{ backgroundColor: c }}></div>
+          <span className="text-[11px] text-foreground/70">{label}</span>
+        </div>
+      ))}
+      <p className="mt-2 text-[10px] leading-snug text-muted-foreground" data-testid="canal-caveat">
+        Illustrative model: canal risk comes from the river model&apos;s hand-set regional decline rates, not measured canal flow.
+      </p>
+    </div>
+  )
+}
               // Matches the full card list's active z-index (850, tokens.css scale) —
               // safely under the side panels and bottom-center detail panels.
               zIndex: 850
