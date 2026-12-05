@@ -34,19 +34,24 @@ TEMPS = os.path.join(HERE, "..", "apps", "climate-studio", "src", "data",
                      "metro_temperature_projections.json")
 PROGRESS = os.path.join(HERE, "heatday_baselines_progress.json")
 EE_PROJECT = os.getenv("EARTHENGINE_PROJECT", "josh-geo-the-second")
-FIELDS = ("days_over_100", "days_over_110")
+HEAT_FIELDS = ("days_over_100", "days_over_110")
+# JJA / DJF means of daily mean temperature, °F. These replace the latitude-bucket
+# values generate_temp_estimates.py wrote (75/35, 85/55, 68/28) that the full regen
+# never overwrote. Opt in with --seasonal.
+SEASONAL_FIELDS = ("summer_avg", "winter_avg")
 SOURCE = ("NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, "
           "4-model mean, 50 km radius")
 
 
-def baseline(lat, lon):
+def baseline(lat, lon, fields):
     a = rmt.compute_extra(lat, lon, "historical", 1995)
     b = rmt.compute_extra(lat, lon, "historical", 2005)
     out = {}
-    for k in FIELDS:
+    for k in fields:
         if a.get(k) is None or b.get(k) is None:
             raise ValueError(f"Earth Engine returned no {k} (1995: {a.get(k)}, 2005: {b.get(k)})")
-        out[k] = round((a[k] + b[k]) / 2)
+        mean = (a[k] + b[k]) / 2
+        out[k] = round(mean, 1) if k in SEASONAL_FIELDS else round(mean)
     return out
 
 
@@ -54,15 +59,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--only", default=None, help="one metro key, e.g. Phoenix")
+    ap.add_argument("--seasonal", action="store_true", help="also write summer_avg / winter_avg")
     args = ap.parse_args()
+    fields = HEAT_FIELDS + (SEASONAL_FIELDS if args.seasonal else ())
+    progress = PROGRESS.replace(".json", "_seasonal.json") if args.seasonal else PROGRESS
 
     ee.Initialize(project=EE_PROJECT)
     log.info(f"Earth Engine ready ({EE_PROJECT})")
 
     data = json.load(open(TEMPS))
     done = set()
-    if os.path.exists(PROGRESS) and not args.dry_run and not args.only:
-        done = set(json.load(open(PROGRESS)))
+    if os.path.exists(progress) and not args.dry_run and not args.only:
+        done = set(json.load(open(progress)))
 
     names = [args.only] if args.only else list(data.keys())
     failed = []
@@ -72,13 +80,12 @@ def main():
         m = data[name]
         old = m.get("baseline_1995_2014", {})
         try:
-            new = baseline(m["lat"], m["lon"])
+            new = baseline(m["lat"], m["lon"], fields)
         except Exception as e:  # noqa: BLE001
             log.error(f"[{i}/{len(names)}] {name}: FAILED {type(e).__name__}: {e}")
             failed.append(name)
             continue
-        log.info(f"[{i}/{len(names)}] {name}: days>100F {old.get('days_over_100')} -> {new['days_over_100']}, "
-                 f"days>110F {old.get('days_over_110')} -> {new['days_over_110']}")
+        log.info(f"[{i}/{len(names)}] {name}: " + ", ".join(f"{k} {old.get(k)} -> {new[k]}" for k in fields))
         if args.dry_run:
             continue
         # Re-read before writing so a concurrent edit of another metro is not lost.
@@ -86,11 +93,13 @@ def main():
         # Source sits beside the block: baseline_1995_2014 stays numbers-only.
         data[name].setdefault("baseline_1995_2014", {}).update(new)
         data[name]["heat_days_baseline_source"] = SOURCE
+        if args.seasonal:
+            data[name]["seasonal_baseline_source"] = SOURCE
         with open(TEMPS, "w") as f:
             json.dump(data, f, indent=2)
         done.add(name)
         if not args.only:
-            with open(PROGRESS, "w") as f:
+            with open(progress, "w") as f:
                 json.dump(sorted(done), f)
 
     if failed:

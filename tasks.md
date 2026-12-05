@@ -193,7 +193,7 @@ with `qgis-processing/`, `scripts/` or `tests/`.
 
 Same rules as above. Each item was checked against the code and data before it was added.
 
-- [ ] **Seasonal baselines are latitude buckets.** 46 of 52 metros in
+- [x] **Seasonal baselines are latitude buckets.** 46 of 52 metros in
   `data/metro_temperature_projections.json` carry one of three `baseline_1995_2014`
   summer/winter pairs from `qgis-processing/generate_temp_estimates.py` (75/35 ×26,
   85/55 ×14, 68/28 ×6). Four have none. This gives San Francisco a winter Δ of
