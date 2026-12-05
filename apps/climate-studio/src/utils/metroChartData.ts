@@ -18,8 +18,9 @@ export interface ProjectionRow {
 
 export interface TemperatureBaseline {
   avg_annual: number
-  summer_avg: number
-  winter_avg: number
+  /** null when the metro has no computed 1995-2014 seasonal baseline. */
+  summer_avg: number | null
+  winter_avg: number | null
   /** null when the metro has no computed 1995-2014 heat-day baseline. */
   days_over_100: number | null
   days_over_110: number | null
@@ -169,9 +170,8 @@ export function buildMultiCitySummerSeries(
 ): { data: ChartDataPoint[]; series: { key: string; label: string; color: string }[] } {
   const years = unionProjectionYears(metros, scenario)
   return buildMultiCitySeries(metros, years, (metro, year) => {
-    if (!metro.temperature?.baseline_1995_2014) return undefined
-    const baseline = resolveSummerBaseline(metro.temperature.baseline_1995_2014)
-    return rowAtYear(metro.temperature, scenario, year)?.summer_avg ?? baseline
+    if (!metro.temperature) return undefined
+    return rowAtYear(metro.temperature, scenario, year)?.summer_avg
   })
 }
 
@@ -181,9 +181,8 @@ export function buildMultiCityWinterSeries(
 ): { data: ChartDataPoint[]; series: { key: string; label: string; color: string }[] } {
   const years = unionProjectionYears(metros, scenario)
   return buildMultiCitySeries(metros, years, (metro, year) => {
-    if (!metro.temperature?.baseline_1995_2014) return undefined
-    const baseline = resolveWinterBaseline(metro.temperature.baseline_1995_2014)
-    return rowAtYear(metro.temperature, scenario, year)?.winter_avg ?? baseline
+    if (!metro.temperature) return undefined
+    return rowAtYear(metro.temperature, scenario, year)?.winter_avg
   })
 }
 
@@ -244,12 +243,17 @@ function wetBulbYears(wetBulb: WetBulbRecord): number[] {
     .sort((a, b) => a - b)
 }
 
-function resolveSummerBaseline(baseline: Record<string, number>): number {
-  return (baseline.summer_avg as number) ?? (baseline.avg_summer_max as number) ?? 0
+/**
+ * The 1995-2014 JJA mean, or null. This used to fall back to avg_summer_max (an
+ * all-year mean of daily max, mislabelled) and then to 0.
+ */
+function resolveSummerBaseline(baseline: Record<string, number>): number | null {
+  return baseline.summer_avg != null ? (baseline.summer_avg as number) : null
 }
 
-function resolveWinterBaseline(baseline: Record<string, number>): number {
-  return (baseline.winter_avg as number) ?? (baseline.avg_winter_min as number) ?? 0
+/** The 1995-2014 DJF mean, or null (it used to fall back to the all-year min, then 0). */
+function resolveWinterBaseline(baseline: Record<string, number>): number | null {
+  return baseline.winter_avg != null ? (baseline.winter_avg as number) : null
 }
 
 /**
@@ -261,11 +265,13 @@ function resolveWinterBaseline(baseline: Record<string, number>): number {
 const LOW_SCENARIO_WARMING_RATIO = 1.8 / 2.7
 
 function scaleLowScenarioValue(
-  baseline: number | undefined,
+  baseline: number | null | undefined,
   moderate: number | undefined,
   roundInt = false
 ): number | undefined {
-  if (baseline == null || moderate == null) return moderate
+  // Without a baseline there is nothing to scale from; returning the SSP2-4.5 value
+  // here (as this used to) labelled it RCP 2.6.
+  if (baseline == null || moderate == null) return undefined
   const scaled = baseline + (moderate - baseline) * LOW_SCENARIO_WARMING_RATIO
   return roundInt ? Math.round(scaled) : Math.round(scaled * 10) / 10
 }
@@ -416,10 +422,10 @@ export function buildSeasonalTemperatureSeries(
     const row = rowAtYear(temperature, scenario, year)!
     return {
       year,
-      summer: row.summer_avg ?? summerBaseline,
-      winter: row.winter_avg ?? winterBaseline,
-      summerBaseline,
-      winterBaseline,
+      ...(row.summer_avg != null ? { summer: row.summer_avg } : {}),
+      ...(row.winter_avg != null ? { winter: row.winter_avg } : {}),
+      ...(summerBaseline != null ? { summerBaseline } : {}),
+      ...(winterBaseline != null ? { winterBaseline } : {}),
     }
   })
 }
@@ -435,8 +441,8 @@ export function buildSummerTemperatureSeries(
     const row = rowAtYear(temperature, scenario, year)!
     return {
       year,
-      summer: row.summer_avg ?? summerBaseline,
-      baseline: summerBaseline,
+      ...(row.summer_avg != null ? { summer: row.summer_avg } : {}),
+      ...(summerBaseline != null ? { baseline: summerBaseline } : {}),
     }
   })
 }
@@ -452,8 +458,8 @@ export function buildWinterTemperatureSeries(
     const row = rowAtYear(temperature, scenario, year)!
     return {
       year,
-      winter: row.winter_avg ?? winterBaseline,
-      baseline: winterBaseline,
+      ...(row.winter_avg != null ? { winter: row.winter_avg } : {}),
+      ...(winterBaseline != null ? { baseline: winterBaseline } : {}),
     }
   })
 }
@@ -528,6 +534,7 @@ export function getTemperatureStats(
   const baseline = temperature.baseline_1995_2014
 
   if (currentData?.annual_avg == null || baseline.avg_annual == null) return null
+  if (currentData.summer_avg == null || currentData.winter_avg == null) return null
 
   const summerBaseline = resolveSummerBaseline(baseline)
   const winterBaseline = resolveWinterBaseline(baseline)
@@ -540,8 +547,8 @@ export function getTemperatureStats(
     current: {
       ...currentData,
       annual_avg: currentData.annual_avg,
-      summer_avg: currentData.summer_avg ?? summerBaseline,
-      winter_avg: currentData.winter_avg ?? winterBaseline,
+      summer_avg: currentData.summer_avg,
+      winter_avg: currentData.winter_avg,
       days_over_100: days100Current,
       days_over_110: currentData.days_over_110 ?? 0,
     },

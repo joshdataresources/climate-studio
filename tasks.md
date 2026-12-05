@@ -212,7 +212,7 @@ Same rules as above. Each item was checked against the code and data before it w
   - Pass: for Houston 2055 SSP2-4.5, the chart point equals the tile value. Under SSP5-8.5 the
     chart uses SSP5-8.5 values.
 
-- [ ] **One baseline model set.** The baseline `avg_annual` / `avg_summer_max` /
+- [x] **One baseline model set.** The baseline `avg_annual` / `avg_summer_max` /
   `avg_winter_min` come from ACCESS-CM2 alone (`services/metro_temperature_projections.py`
   `get_baseline_temperatures`), but the projections average 4 models. Also,
   `avg_summer_max` / `avg_winter_min` are all-year means of daily max/min, mislabelled as

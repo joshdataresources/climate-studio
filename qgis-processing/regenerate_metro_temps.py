@@ -4,7 +4,7 @@ regenerate_metro_temps.py — replace the latitude-bucket ESTIMATES in
 metro_temperature_projections.json with REAL NASA NEX-GDDP-CMIP6 values from
 Earth Engine. Now computes the FULL field set for real:
 
-  • summer_max / winter_min / annual_avg   (decade-mean daily max / min / midpoint)
+  • annual_tmax / annual_tmin / annual_avg (decade-mean daily max / min / midpoint, all year)
   • summer_avg / winter_avg                (JJA / DJF mean of daily-mean temp 'tas')
   • days_over_100 / days_over_110          (avg days/yr above 100°F / 110°F)
 
@@ -42,8 +42,8 @@ PROGRESS_FILE = os.path.join(HERE, "metro_regen_progress.json")
 EE_PROJECT = os.getenv("EARTHENGINE_PROJECT", "josh-geo-the-second")
 
 MODELS = ["ACCESS-CM2", "CMCC-ESM2", "MIROC6", "MRI-ESM2-0"]
-REAL_FIELDS = ("summer_max", "winter_min", "annual_avg", "models_used")
-BASELINE_FIELDS = ("avg_summer_max", "avg_winter_min", "avg_annual")
+REAL_FIELDS = ("annual_tmax", "annual_tmin", "annual_avg", "models_used")
+BASELINE_FIELDS = ("avg_annual_tmax", "avg_annual_tmin", "avg_annual")
 
 THRESH_100_K = (100 - 32) * 5 / 9 + 273.15
 THRESH_110_K = (110 - 32) * 5 / 9 + 273.15

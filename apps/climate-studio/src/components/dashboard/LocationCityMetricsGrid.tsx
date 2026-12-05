@@ -78,8 +78,8 @@ export function LocationCityMetricsGrid({
   className,
 }: LocationCityMetricsGridProps) {
   const { current, baseline } = stats
-  const summerDelta = current.summer_avg - baseline.summer_avg
-  const winterDelta = current.winter_avg - baseline.winter_avg
+  const summerDelta = baseline.summer_avg != null ? current.summer_avg - baseline.summer_avg : null
+  const winterDelta = baseline.winter_avg != null ? current.winter_avg - baseline.winter_avg : null
   const days110Delta = baseline.days_over_110 != null ? current.days_over_110 - baseline.days_over_110 : null
 
   return (
@@ -93,13 +93,13 @@ export function LocationCityMetricsGrid({
       <MetricTile
         label="Summer avg"
         value={`${current.summer_avg.toFixed(1)}°F`}
-        caption={`Baseline ${baseline.summer_avg.toFixed(1)}°F`}
+        caption={baseline.summer_avg != null ? `Baseline ${baseline.summer_avg.toFixed(1)}°F` : 'No baseline'}
         tone="orange"
       />
       <MetricTile
         label="Winter avg"
         value={`${current.winter_avg.toFixed(1)}°F`}
-        caption={`Baseline ${baseline.winter_avg.toFixed(1)}°F`}
+        caption={baseline.winter_avg != null ? `Baseline ${baseline.winter_avg.toFixed(1)}°F` : 'No baseline'}
         tone="blue"
       />
       <MetricTile
@@ -122,13 +122,13 @@ export function LocationCityMetricsGrid({
       />
       <MetricTile
         label="Summer Δ"
-        value={formatDelta(summerDelta)}
+        value={summerDelta != null ? formatDelta(summerDelta) : '—'}
         caption="vs 1995–2014 baseline"
         tone="orange"
       />
       <MetricTile
         label="Winter Δ"
-        value={formatDelta(winterDelta)}
+        value={winterDelta != null ? formatDelta(winterDelta) : '—'}
         caption="vs 1995–2014 baseline"
         tone="blue"
       />

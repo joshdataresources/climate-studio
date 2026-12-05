@@ -9,7 +9,7 @@ latitude-bucket estimate from generate_temp_estimates.py. This rebuilds a single
 entry, by key, from the coordinates already in the file:
 
   - projections: MetroTemperatureService.generate_metro_projections (4-model
-    summer_max / winter_min / annual_avg) plus compute_extra (heat days,
+    annual_tmax / annual_tmin / annual_avg) plus compute_extra (heat days,
     seasonal means) for every scenario and decade, as regenerate_metro_temps does
   - baseline_1995_2014: the service's baseline, plus summer_avg / winter_avg /
     days_over_100 / days_over_110 from the historical runs (mean of 1995-2004
@@ -81,7 +81,7 @@ def main():
              "heat_days_baseline_source": "NASA NEX-GDDP-CMIP6 historical, mean of 1995-2004 and 2005-2014, 4-model mean, 50 km radius"}
     for sc in entry["projections"]:
         for dec, v in sorted(entry["projections"][sc].items()):
-            log.info(f"  {sc} {dec}: annual {v['annual_avg']}°F, summer_max {v['summer_max']}, "
+            log.info(f"  {sc} {dec}: annual {v['annual_avg']}°F, annual_tmax {v['annual_tmax']}, "
                      f">100F {v['days_over_100']}, models {v['models_used']}")
     log.info(f"  baseline: {entry['baseline_1995_2014']}")
     if args.dry_run:

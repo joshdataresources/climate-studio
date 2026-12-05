@@ -58,60 +58,29 @@ class MetroTemperatureService:
         radius_km: float = 50
     ) -> Optional[Dict]:
         """
-        Get 1995-2014 baseline temperatures for comparison
+        1995-2014 baseline from the CMIP6 historical runs of the same 4 models the
+        projections average, computed the same way (get_decadal_projections on the
+        1995-2004 and 2005-2014 decades, then the mean).
 
-        Args:
-            lat: Latitude of metro center
-            lon: Longitude of metro center
-            radius_km: Buffer radius around center point
+        This used to use ACCESS-CM2 alone while the projections used 4 models, and
+        named the all-year mean daily max/min 'avg_summer_max' / 'avg_winter_min'.
 
         Returns:
-            Dict with avg_summer_max, avg_winter_min, avg_annual (in Fahrenheit)
+            Dict with avg_annual_tmax, avg_annual_tmin, avg_annual (°F), models_used,
+            or None if either decade is missing a model.
         """
-        try:
-            # Create region geometry
-            point = ee.Geometry.Point([lon, lat])
-            region = point.buffer(radius_km * 1000)  # km to meters
-
-            # Use historical scenario data from CMIP6
-            dataset = ee.ImageCollection('NASA/GDDP-CMIP6') \
-                .filter(ee.Filter.date(self.BASELINE_START, self.BASELINE_END)) \
-                .filter(ee.Filter.eq('scenario', 'historical')) \
-                .filter(ee.Filter.eq('model', 'ACCESS-CM2')) \
-                .select(['tasmax', 'tasmin'])
-
-            # Calculate mean temperatures over baseline period
-            mean_image = dataset.mean()
-
-            # Extract values for region
-            stats = mean_image.reduceRegion(
-                reducer=ee.Reducer.mean(),
-                geometry=region,
-                scale=25000,  # 25km (matches NEX-GDDP resolution)
-                maxPixels=1e9
-            ).getInfo()
-
-            if not stats or 'tasmax' not in stats or 'tasmin' not in stats:
-                logger.warning(f"Missing baseline data at ({lat}, {lon})")
-                return None
-
-            # Convert Kelvin to Fahrenheit
-            tasmax_k = stats['tasmax']
-            tasmin_k = stats['tasmin']
-
-            tasmax_f = self._kelvin_to_fahrenheit(tasmax_k)
-            tasmin_f = self._kelvin_to_fahrenheit(tasmin_k)
-            avg_annual = (tasmax_f + tasmin_f) / 2
-
-            return {
-                'avg_summer_max': round(tasmax_f, 1),
-                'avg_winter_min': round(tasmin_f, 1),
-                'avg_annual': round(avg_annual, 1)
-            }
-
-        except Exception as e:
-            logger.error(f"Error getting baseline for ({lat}, {lon}): {e}")
+        a = self.get_decadal_projections(lat, lon, 'historical', 1995, radius_km)
+        b = self.get_decadal_projections(lat, lon, 'historical', 2005, radius_km)
+        if not a or not b or a['models_used'] != len(self.MODELS) or b['models_used'] != len(self.MODELS):
+            logger.warning(f"Incomplete historical baseline at ({lat}, {lon}): {a} {b}")
             return None
+        mean = lambda k: round((a[k] + b[k]) / 2, 1)
+        return {
+            'avg_annual_tmax': mean('annual_tmax'),
+            'avg_annual_tmin': mean('annual_tmin'),
+            'avg_annual': mean('annual_avg'),
+            'models_used': len(self.MODELS),
+        }
 
     def get_decadal_projections(
         self,
@@ -132,7 +101,8 @@ class MetroTemperatureService:
             radius_km: Buffer radius around center point
 
         Returns:
-            Dict with summer_max, winter_min, annual_avg (in Fahrenheit)
+            Dict with annual_tmax, annual_tmin (all-year mean daily max / min),
+            annual_avg (their midpoint), in Fahrenheit, and models_used
         """
         try:
             # Create region geometry
@@ -200,8 +170,8 @@ class MetroTemperatureService:
             annual_avg = (tasmax_f + tasmin_f) / 2
 
             return {
-                'summer_max': round(tasmax_f, 1),
-                'winter_min': round(tasmin_f, 1),
+                'annual_tmax': round(tasmax_f, 1),
+                'annual_tmin': round(tasmin_f, 1),
                 'annual_avg': round(annual_avg, 1),
                 'models_used': len(model_results)
             }
