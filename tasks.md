@@ -247,7 +247,7 @@ Same rules as above. Each item was checked against the code and data before it w
   vs 1850-1900. Round to 0.1 ft and name the baseline.
   - Pass: the widget shows one decimal place across a year sweep, and states "vs 1850–1900".
 
-- [ ] **Small mislabels.** Topographic relief says "USGS National Elevation Dataset" (and
+- [x] **Small mislabels.** Topographic relief says "USGS National Elevation Dataset" (and
   links Copernicus) but uses SRTM `USGS/SRTMGL1_003`. Metro Weather says "NOAA / NASA"
   but is NEX-GDDP-CMIP6 SSP5-8.5, FEMA NRI and utility portfolios. The design-system
   page hard-codes "+4.8°C" (IPCC SSP5-8.5 long-term is 4.4). The factory "Climate Risk

@@ -444,7 +444,7 @@ export const layerDefinitions: LayerDefinition[] = [
     category: 'environment',
     icon: Mountain,
     sourceUrl: 'USGS',
-    sourceAttribution: 'USGS National Elevation Dataset',
+    sourceAttribution: 'NASA SRTM (USGS/SRTMGL1_003) via Earth Engine',
     enabled: false,
     visible: true,
     opacity: 0.6,

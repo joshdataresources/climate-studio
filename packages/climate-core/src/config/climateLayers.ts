@@ -344,11 +344,11 @@ export const climateLayers: ClimateLayerDefinition[] = [
   {
     id: 'topographic_relief',
     title: 'Topographic Relief',
-    description: 'Hillshade terrain visualization from SRTM/Copernicus DEM showing 3D relief with customizable lighting styles.',
+    description: 'Hillshade terrain visualization from the NASA SRTM 30 m DEM (USGS/SRTMGL1_003) showing 3D relief with customizable lighting styles.',
     category: 'topography',
     source: {
-      name: 'Google Earth Engine (SRTM/Copernicus DEM)',
-      url: 'https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_DEM_GLO30'
+      name: 'NASA SRTM (USGS/SRTMGL1_003) via Earth Engine',
+      url: 'https://developers.google.com/earth-engine/datasets/catalog/USGS_SRTMGL1_003'
     },
     defaultActive: true,
     controls: ['reliefStyle', 'reliefOpacity'],

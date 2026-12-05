@@ -976,7 +976,7 @@ export default function ClimateStudioView() {
   /** Source line per layer for the tablet list's Sources toggle. Mirrors the
    * "Source:" lines on the desktop layer cards. */
   const layerSourceName: Partial<Record<keyof LayersInWidgetState, string | undefined>> = {
-    metroWeather: 'NOAA / NASA',
+    metroWeather: METRO_WEATHER_SOURCE,
     factories: 'CHIPS Act, DOE',
     aiDataCenters: 'Public filings, DOE',
     dams: 'USGS / USBR',
@@ -989,7 +989,7 @@ export default function ClimateStudioView() {
     precipitation: climateLayers.find(l => l.id === 'precipitation_drought')?.source.name,
     wetBulb: climateLayers.find(l => l.id === 'wet_bulb')?.source.name,
     temperature: climateLayers.find(l => l.id === 'temperature_projection')?.source.name,
-    topographic: 'USGS National Elevation Dataset',
+    topographic: 'NASA SRTM (USGS/SRTMGL1_003) via Earth Engine',
   }
   const [aquiferOpacity, setAquiferOpacity] = useState(0.25)
   const [riverOpacity, setRiverOpacity] = useState(1.0) // Default full opacity for rivers
@@ -4327,7 +4327,7 @@ export default function ClimateStudioView() {
                       </div>
                       {showSourceInfo && (
                         <p className="text-[11px] text-muted-foreground/80 truncate">
-                          Source: <span className="font-medium text-foreground">NOAA / NASA</span>
+                          Source: <span className="font-medium text-foreground">{METRO_WEATHER_SOURCE}</span>
                         </p>
                       )}
                     </div>
@@ -4721,7 +4721,7 @@ export default function ClimateStudioView() {
                       </div>
                       {showSourceInfo && (
                         <p className="text-[11px] text-muted-foreground/80 truncate">
-                          Source: <span className="font-medium text-foreground">USGS National Elevation Dataset</span>
+                          Source: <span className="font-medium text-foreground">NASA SRTM (USGS/SRTMGL1_003) via Earth Engine</span>
                         </p>
                       )}
                     </div>
@@ -4884,27 +4884,6 @@ export default function ClimateStudioView() {
                             </div>
                           </div>
 
-                          {/* Climate Risk Filters */}
-                          <div>
-                            <h4 className="text-xs font-semibold mb-2 text-muted-foreground">Climate Risk</h4>
-                            <div className="space-y-2">
-                              <label className="flex items-center gap-2">
-                                <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                                <input type="checkbox" className="accent-blue-500" defaultChecked />
-                                <span className="text-sm">Low (0-3)</span>
-                              </label>
-                              <label className="flex items-center gap-2">
-                                <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                                <input type="checkbox" className="accent-blue-500" defaultChecked />
-                                <span className="text-sm">Medium (4-6)</span>
-                              </label>
-                              <label className="flex items-center gap-2">
-                                <div className="w-3 h-3 rounded-full bg-orange-500"></div>
-                                <input type="checkbox" className="accent-blue-500" defaultChecked />
-                                <span className="text-sm">High (7-10)</span>
-                              </label>
-                            </div>
-                          </div>
                         </>
                       )}
                     </div>
@@ -5914,27 +5893,6 @@ export default function ClimateStudioView() {
                               </div>
                             </div>
 
-                            {/* Climate Risk Filters */}
-                            <div>
-                              <h4 className="text-xs font-semibold mb-2 text-muted-foreground">Climate Risk</h4>
-                              <div className="space-y-2">
-                                <label className="flex items-center gap-2">
-                                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                                  <input type="checkbox" className="accent-blue-500" defaultChecked />
-                                  <span className="text-sm">Low (0-3)</span>
-                                </label>
-                                <label className="flex items-center gap-2">
-                                  <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                                  <input type="checkbox" className="accent-blue-500" defaultChecked />
-                                  <span className="text-sm">Medium (4-6)</span>
-                                </label>
-                                <label className="flex items-center gap-2">
-                                  <div className="w-3 h-3 rounded-full bg-orange-500"></div>
-                                  <input type="checkbox" className="accent-blue-500" defaultChecked />
-                                  <span className="text-sm">High (7-10)</span>
-                                </label>
-                              </div>
-                            </div>
                           </>
                         )}
                       </div>
@@ -6667,30 +6625,6 @@ function MetroCityDots({
               // Same overlap-the-dot positioning as the full card list.
               transform: 'translate(-50%, calc(-100% + 2px))',
               pointerEvents: 'auto',
-
-/** Canal legend: the same colours as CANAL_LINE_COLOR, and what they are based on. */
-function CanalLegend() {
-  const rows: Array<[string, string]> = [
-    ['#dc2626', 'Critical: projected flow under 60% or dry, serves water-poor cities'],
-    ['#f97316', 'High'],
-    ['#eab308', 'Moderate'],
-    ['#22c55e', 'Low: projected flow 90% or more'],
-    ['#94a3b8', 'No projection for this year and scenario'],
-  ]
-  return (
-    <div className="space-y-1.5">
-      {rows.map(([c, label]) => (
-        <div key={c} className="flex items-center gap-2">
-          <div className="w-5 h-1 rounded" style={{ backgroundColor: c }}></div>
-          <span className="text-[11px] text-foreground/70">{label}</span>
-        </div>
-      ))}
-      <p className="mt-2 text-[10px] leading-snug text-muted-foreground" data-testid="canal-caveat">
-        Illustrative model: canal risk comes from the river model&apos;s hand-set regional decline rates, not measured canal flow.
-      </p>
-    </div>
-  )
-}
               // Matches the full card list's active z-index (850, tokens.css scale) —
               // safely under the side panels and bottom-center detail panels.
               zIndex: 850
@@ -6730,6 +6664,30 @@ function TemperatureLegend({ mode }: { mode: string }) {
           vs 1995–2014, same model (ACCESS-CM2) historical run · NASA NEX-GDDP-CMIP6
         </p>
       )}
+    </div>
+  )
+}
+
+/** Canal legend: the same colours as CANAL_LINE_COLOR, and what they are based on. */
+function CanalLegend() {
+  const rows: Array<[string, string]> = [
+    ['#dc2626', 'Critical: projected flow under 60% or dry, serves water-poor cities'],
+    ['#f97316', 'High'],
+    ['#eab308', 'Moderate'],
+    ['#22c55e', 'Low: projected flow 90% or more'],
+    ['#94a3b8', 'No projection for this year and scenario'],
+  ]
+  return (
+    <div className="space-y-1.5">
+      {rows.map(([c, label]) => (
+        <div key={c} className="flex items-center gap-2">
+          <div className="w-5 h-1 rounded" style={{ backgroundColor: c }}></div>
+          <span className="text-[11px] text-foreground/70">{label}</span>
+        </div>
+      ))}
+      <p className="mt-2 text-[10px] leading-snug text-muted-foreground" data-testid="canal-caveat">
+        Illustrative model: canal risk comes from the river model&apos;s hand-set regional decline rates, not measured canal flow.
+      </p>
     </div>
   )
 }

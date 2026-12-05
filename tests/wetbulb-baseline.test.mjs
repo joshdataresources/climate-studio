@@ -38,7 +38,7 @@ await page.waitForTimeout(500)
 const text = await card.innerText()
 const p = wb.Miami.projections['2025'].days_over_95F, b = wb.Miami.baseline_1995_2014.days_over_95F
 const expected = p - b
-const shown = (text.match(/\(([+-]?\d+) vs 1995\)/) || [])[1]
+const shown = (text.match(/\(([+-]?\d+) vs 1995–2014\)/) || [])[1]
 report.ok(`Miami card delta equals file values (${p} - ${b} = ${expected})`,
   expected === 0 ? shown === undefined : Number(shown) === expected, `shown: ${shown ?? 'none'}`)
 await browser.close()

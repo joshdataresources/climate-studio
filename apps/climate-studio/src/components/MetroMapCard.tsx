@@ -215,7 +215,7 @@ export function MetroMapCard({ metroName, year, onClose, scenario }: MetroMapCar
             <Fact
               k="days over 95°F"
               v={p.days_over_95F ?? '—'}
-              note={heatDaysDelta != null && heatDaysDelta !== 0 ? `(${heatDaysDelta > 0 ? '+' : ''}${heatDaysDelta} vs 1995)` : undefined}
+              note={heatDaysDelta != null && heatDaysDelta !== 0 ? `(${heatDaysDelta > 0 ? '+' : ''}${heatDaysDelta} vs 1995–2014)` : undefined}
             />
             <Fact k="summer humidity" v={p.avg_summer_humidity != null ? `${p.avg_summer_humidity}%` : '—'} />
             <Fact k="wet-bulb events" v={p.wet_bulb_events ?? '—'} />

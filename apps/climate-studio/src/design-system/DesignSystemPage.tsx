@@ -448,8 +448,8 @@ function Cards() {
             <CardDescription>Global Anomaly Projection</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-[var(--cs-tone-orange-text)]">+4.8°C</div>
-            <p className="text-xs mt-1 text-[var(--cs-text-tertiary)]">Above pre-industrial baseline</p>
+            <div className="text-3xl font-bold text-[var(--cs-tone-orange-text)]">+{temperatureAnomalyC(2090, 'rcp85').toFixed(1)}°C</div>
+            <p className="text-xs mt-1 text-[var(--cs-text-tertiary)]">SSP5-8.5, 2081–2100, vs 1850–1900 · {PROJECTION_SOURCES.temperature}</p>
           </CardContent>
         </Card>
 
