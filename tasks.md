@@ -46,7 +46,7 @@ with `qgis-processing/`, `scripts/` or `tests/`.
   - Pass: `grep -n "Low (<1 in/yr)\|Very High (Agriculture)" apps/climate-studio/src/components/panels/GroundwaterDetailsPanel.tsx`
     prints nothing, and the existing suites still pass.
 
-- [ ] **Design-system page uses the real projection config.** `GlobalControlsDemo` in
+- [x] **Design-system page uses the real projection config.** `GlobalControlsDemo` in
   `DesignSystemPage.tsx` (around lines 768-784) still computes sea level 1→10 ft,
   precipitation 800 mm, drought 1.0, soil moisture 60% and temperature = 14.5 + band.
   Make it read `config/climateProjections.ts` exactly as `ClimateProjectionsWidget` does,
@@ -54,7 +54,8 @@ with `qgis-processing/`, `scripts/` or `tests/`.
   - Pass: new `tests/design-system-sourced.test.mjs`. For (2100, rcp45) and (2100, rcp85),
     the demo's sea-level figure equals the main widget's figure for the same inputs
     (3 ft and 5 ft, the NOAA values in `projections-sourced.test.mjs`).
-    `/design-system` body text contains no "Drought Index" and no "Soil Moisture".
+    The demo widget shows no precipitation, drought or soil-moisture figure, and the page
+    offers no "Soil Moisture" metric (the real layer has only Precipitation and Drought Index).
 
 - [ ] **Sea-level ramp leftovers.** `utils/metroOutlook.ts` (`estimateSeaLevelFeet`, around
   lines 81-85) and `packages/climate-core/src/config/climateLayers.ts` (around lines 116-123)

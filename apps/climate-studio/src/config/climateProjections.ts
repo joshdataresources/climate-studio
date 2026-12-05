@@ -85,6 +85,17 @@ export function temperatureAnomalyC(year: number, scenario: string): number {
   return interpolate(TEMP_ANOMALY_BY_PERIOD[asScenario(scenario)], year)
 }
 
+/**
+ * Global mean surface temperature, in °C, for a year and scenario: the baseline
+ * below plus the projected anomaly. Shared by the projections widget and the
+ * design-system demo so both always show the same figure.
+ */
+export const GLOBAL_BASELINE_TEMP_C = 15.0
+
+export function actualTemperatureC(year: number, scenario: string): number {
+  return GLOBAL_BASELINE_TEMP_C + temperatureAnomalyC(year, scenario)
+}
+
 /** Citations, so the UI can say where a figure came from. */
 export const PROJECTION_SOURCES = {
   seaLevel: 'NOAA Technical Report NOS 01 (2022), GMSL scenarios',

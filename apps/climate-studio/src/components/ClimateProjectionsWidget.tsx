@@ -4,7 +4,7 @@ import React from "react"
 import { useClimate } from "@climate-studio/core"
 import { Slider } from "./ui/slider"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select"
-import { seaLevelRiseFeet, temperatureAnomalyC, PROJECTION_SOURCES } from '../config/climateProjections'
+import { seaLevelRiseFeet, temperatureAnomalyC, actualTemperatureC, PROJECTION_SOURCES } from '../config/climateProjections'
 
 const scenarioOptions = [
   { value: "rcp26", label: "RCP 2.6 (Low)" },
@@ -30,9 +30,7 @@ export function ClimateProjectionsWidget({ className = "" }: ClimateProjectionsW
     // and the inundation actually drawn are the same projection.
     const seaLevelFeet = seaLevelRiseFeet(year, scenario)
 
-    // Global average baseline temperature (approximate)
-    const baselineTemp = 15.0 // °C (global average)
-    const actualTemp = baselineTemp + tempAnomaly
+    const actualTemp = actualTemperatureC(year, scenario)
 
     // Precipitation, drought index and soil moisture used to be shown here as
     // single global figures built from invented constants — 800 mm baseline, a
