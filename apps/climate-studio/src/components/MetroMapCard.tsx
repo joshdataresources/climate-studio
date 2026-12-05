@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'
+import { scenarioToSsp } from '../utils/scenarioMapping'
 import { ChevronDown, ChevronUp, FileText, X } from 'lucide-react'
 import { CityReportModal } from './CityReportModal'
 import {
@@ -113,9 +114,19 @@ export interface MetroMapCardProps {
    *  every city's card is already showing and the layer toggle is the dismiss
    *  action, so this stays undefined and no close button renders. */
   onClose?: () => void
+  /** The map's selected scenario. The card's figures exist only for SSP5-8.5, so
+   *  when another scenario is selected the card says so instead of quietly showing
+   *  SSP5-8.5 numbers under it. */
+  scenario?: string
 }
 
-export function MetroMapCard({ metroName, year, onClose }: MetroMapCardProps) {
+// Everything on the card (wet-bulb and heat days, resilience composite) is computed
+// from SSP5-8.5 data. See RESILIENCE_SCENARIO in utils/resilienceScore.ts.
+const CARD_SSP = 'ssp585'
+const CARD_SSP_LABEL = 'SSP5-8.5'
+
+export function MetroMapCard({ metroName, year, onClose, scenario }: MetroMapCardProps) {
+  const scenarioMismatch = scenario != null && scenarioToSsp(scenario) !== CARD_SSP
   const [open, setOpen] = useState(false)
   const [showReport, setShowReport] = useState(false)
   const [expanded, setExpanded] = useState<string | null>(null) // all dimensions collapsed by default
@@ -161,8 +172,13 @@ export function MetroMapCard({ metroName, year, onClose }: MetroMapCardProps) {
             {open ? <ChevronUp className="h-3.5 w-3.5 shrink-0 opacity-50" /> : <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-50" />}
           </p>
           <p className="truncate text-[11px] text-[var(--cs-text-tertiary)]">
-            {rankInfo ? `rank ${rankInfo.rank} of ${rankInfo.total} · ` : ''}{r.year}
+            {rankInfo ? `rank ${rankInfo.rank} of ${rankInfo.total} · ` : ''}{r.year} · {CARD_SSP_LABEL}
           </p>
+          {scenarioMismatch && (
+            <p className="text-[10px] leading-snug text-[var(--cs-tone-orange-text)]" data-testid="metro-card-scenario-note">
+              Not available for this scenario · showing {CARD_SSP_LABEL}
+            </p>
+          )}
         </div>
         <div className="flex shrink-0 items-center gap-1">
           <span

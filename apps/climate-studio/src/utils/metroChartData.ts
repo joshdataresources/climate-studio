@@ -261,8 +261,13 @@ function resolveWinterBaseline(baseline: Record<string, number>): number {
   return (baseline.winter_avg as number) ?? (baseline.avg_winter_min as number) ?? 0
 }
 
-/** Approximate SSP1-2.6 warming as a fraction of SSP2-4.5 (~1.5°C vs ~2.7°C). */
-const LOW_SCENARIO_WARMING_RATIO = 1.5 / 2.7
+/**
+ * SSP1-2.6 warming as a fraction of SSP2-4.5, from IPCC AR6 WG1 Table SPM.1
+ * long-term (2081-2100) best estimates: 1.8 °C and 2.7 °C. The same figures as
+ * config/climateProjections.ts. The metro data has no SSP1-2.6 runs, so the low
+ * scenario is this scaled estimate and is labelled as one (SSP_LABELS).
+ */
+const LOW_SCENARIO_WARMING_RATIO = 1.8 / 2.7
 
 function scaleLowScenarioValue(
   baseline: number | undefined,

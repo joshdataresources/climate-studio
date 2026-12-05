@@ -6635,80 +6635,7 @@ export default function ClimateStudioView() {
             }}
           >
             {(metroHumidityData as any).features.map((feature: any, index: number) => {
-              const { city, lat, lng, humidity_projections } = feature.properties
-
-              // Helper function to get humidity data for year with interpolation
-              const getHumidityDataForYear = (projections: any, year: number) => {
-                const yearStr = year.toString()
-                if (projections[yearStr]) return projections[yearStr]
-
-                const years = Object.keys(projections).map(Number).sort((a, b) => a - b)
-                let lowerYear = years[0]
-                let upperYear = years[years.length - 1]
-
-                for (let i = 0; i < years.length - 1; i++) {
-                  if (years[i] <= year && years[i + 1] >= year) {
-                    lowerYear = years[i]
-                    upperYear = years[i + 1]
-                    break
-                  }
-                }
-
-                if (year <= lowerYear) return projections[lowerYear.toString()]
-                if (year >= upperYear) return projections[upperYear.toString()]
-
-                const ratio = (year - lowerYear) / (upperYear - lowerYear)
-                const lower = projections[lowerYear.toString()]
-                const upper = projections[upperYear.toString()]
-
-                return {
-                  peak_humidity: Math.round(lower.peak_humidity + (upper.peak_humidity - lower.peak_humidity) * ratio),
-                  wet_bulb_events: Math.round(lower.wet_bulb_events + (upper.wet_bulb_events - lower.wet_bulb_events) * ratio),
-                  days_over_95F: Math.round((lower.days_over_95F || 0) + ((upper.days_over_95F || 0) - (lower.days_over_95F || 0)) * ratio),
-                  days_over_100F: Math.round((lower.days_over_100F || 0) + ((upper.days_over_100F || 0) - (lower.days_over_100F || 0)) * ratio)
-                }
-              }
-
-              const humidityData = getHumidityDataForYear(humidity_projections, projectionYear)
-
-              // Get temperature data for this city
-              const getTempDataForCity = (cityName: string, year: number) => {
-                const normalizedCity = cityName.toLowerCase().trim()
-
-                const tempCity = Object.values(metroTemperatureData).find((city: any) => {
-                  const tempCityName = city.name.toLowerCase().trim()
-                  if (tempCityName === normalizedCity) return true
-
-                  const cityBase = normalizedCity.split(',')[0].trim()
-                  const tempCityBase = tempCityName.split(',')[0].trim()
-                  if (cityBase === tempCityBase) return true
-                  if (tempCityName.includes(cityBase) || cityBase.includes(tempCityBase)) return true
-
-                  return false
-                }) as any
-
-                if (!tempCity?.projections) return null
-
-                let mappedScenario = controls.scenario
-                if (controls.scenario === 'rcp26') mappedScenario = 'ssp126'
-                else if (controls.scenario === 'rcp45') mappedScenario = 'ssp245'
-                else if (controls.scenario === 'rcp60') mappedScenario = 'ssp370'
-                else if (controls.scenario === 'rcp85') mappedScenario = 'ssp585'
-
-                const scenarioData = tempCity.projections[mappedScenario] || tempCity.projections['ssp245']
-                if (!scenarioData) return null
-
-                const decades = Object.keys(scenarioData).map(Number).sort((a, b) => a - b)
-                if (decades.length === 0) return null
-
-                const closestDecade = decades.reduce((prev, curr) =>
-                  Math.abs(curr - year) < Math.abs(prev - year) ? curr : prev
-                )
-
-                return scenarioData[closestDecade]
-              }
-
-              const tempData = getTempDataForCity(city, projectionYear)
+              const { city, lat, lng } = feature.properties
 
               // Convert lat/lng to screen coordinates
               const point = mapRef.current!.project([lng, lat])
@@ -6738,7 +6665,7 @@ export default function ClimateStudioView() {
                       Replaces MetroHumidityBubble; old humidityData/tempData feeds above are
                       superseded — the card reads the same source JSONs itself. */}
                   <div onClick={() => setActiveBubbleIndex(index)}>
-                    <MetroMapCard metroName={city} year={projectionYear} />
+                    <MetroMapCard metroName={city} year={projectionYear} scenario={controls.scenario} />
                   </div>
                 </div>
               )
@@ -6754,6 +6681,7 @@ export default function ClimateStudioView() {
           mapRef={mapRef}
           theme={theme}
           projectionYear={projectionYear}
+          scenario={controls.scenario}
           showMetroHumidityLayer={showMetroHumidityLayer}
         />
       )}
@@ -6786,11 +6714,13 @@ function MetroCityDots({
   mapRef,
   theme,
   projectionYear,
+  scenario,
   showMetroHumidityLayer
 }: {
   mapRef: MutableRefObject<mapboxgl.Map | null>
   theme: string
   projectionYear: number
+  scenario: string
   showMetroHumidityLayer: boolean
 }) {
   const [, forceDotsUpdate] = useState(0)
@@ -6928,7 +6858,7 @@ function MetroCityDots({
               zIndex: 850
             }}
           >
-            <MetroMapCard metroName={city} year={projectionYear} onClose={() => setSelectedCity(null)} />
+            <MetroMapCard metroName={city} year={projectionYear} scenario={scenario} onClose={() => setSelectedCity(null)} />
           </div>
         )
       })()}

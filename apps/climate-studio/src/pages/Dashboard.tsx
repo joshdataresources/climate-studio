@@ -25,6 +25,7 @@ import {
   scenarioToSsp,
   sspToRcp,
   SSP_LABELS,
+  LOW_SCENARIO_NOTE,
   type SspScenario,
 } from '../utils/scenarioMapping'
 import { cn } from '../lib/utils'
@@ -202,6 +203,11 @@ const Dashboard: React.FC = () => {
               ))}
             </SelectContent>
           </Select>
+          {scenario === 'ssp126' && (
+            <p className="mt-1 text-[11px] leading-snug text-[var(--cs-text-tertiary)]" data-testid="low-scenario-note">
+              {LOW_SCENARIO_NOTE}
+            </p>
+          )}
         </div>
 
         <div className="min-w-0">

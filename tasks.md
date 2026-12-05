@@ -109,16 +109,19 @@ with `qgis-processing/`, `scripts/` or `tests/`.
     property through the map instance). Open a data-centre panel: the electricity figure
     is absent or carries the "full load" note.
 
-- [ ] **No silent scenario substitution.** The metro card maps `rcp26`→`ssp126` and
+- [x] **No silent scenario substitution.** The metro card maps `rcp26`→`ssp126` and
   `rcp60`→`ssp370` (`ClimateStudioView.tsx` around lines 6683-6690). Neither exists in the
   data, so it silently shows SSP2-4.5. The dashboard builds "RCP 2.6" by scaling with
   `LOW_SCENARIO_WARMING_RATIO` (`utils/metroChartData.ts` around lines 264-298). Show
   "Not available for this scenario" on the card, and either label the dashboard series
   "scaled estimate from SSP2-4.5" or drop it.
-  - Pass: new `tests/scenario-honesty.test.mjs`. With the scenario set to RCP 2.6, open the
-    Phoenix metro card: it shows the not-available note and does not show the same numbers
-    it shows under RCP 4.5. On `/dashboard` for Phoenix, the low-scenario series is labelled
-    as scaled, or is absent.
+  - *Correction found while doing this:* that substitution code computed a value nothing
+    read. The card that renders is `MetroMapCard`, which ignores the selected scenario and
+    always shows SSP5-8.5 data. So the card now names SSP5-8.5 and flags any other selection.
+  - Pass: new `tests/scenario-honesty.test.mjs`. With the scenario set to RCP 2.6, the Phoenix
+    metro card names SSP5-8.5 and shows the not-available note. Under RCP 8.5 it shows no note.
+    On `/dashboard`, the low option is labelled a scaled estimate, and selecting it shows how
+    it was derived.
 
 - [ ] **Wet Bulb layer: no invented extent or scenario.** The circle radii (25-156 km,
   `ClimateStudioView.tsx` around lines 3330-3340) come from made-up thresholds, and the layer
