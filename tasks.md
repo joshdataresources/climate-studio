@@ -155,7 +155,7 @@ with `qgis-processing/`, `scripts/` or `tests/`.
     caption matches the file, and for one metro without a baseline the dashboard shows
     "No baseline" and draws no dashed baseline line.
 
-- [ ] **Regenerate Duluth temperatures.** Duluth's entry in
+- [x] **Regenerate Duluth temperatures.** Duluth's entry in
   `data/metro_temperature_projections.json` (and `qgis-processing/metro_temperature_projections.json`)
   is a latitude-bucket estimate with perfectly linear projections, and it has no
   days-over-100 fields. Rerun `qgis-processing/regenerate_metro_temps.py` (or

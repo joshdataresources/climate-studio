@@ -9048,145 +9048,177 @@
     "lat": 46.7867,
     "lon": -92.1005,
     "baseline_1995_2014": {
-      "avg_summer_max": 75.0,
-      "avg_winter_min": 20.0,
-      "avg_annual": 48.0,
-      "summer_avg": 68.0,
-      "winter_avg": 28.0,
+      "avg_summer_max": 52.3,
+      "avg_winter_min": 32.2,
+      "avg_annual": 42.2,
       "days_over_100": 0,
-      "days_over_110": 0
+      "days_over_110": 0,
+      "summer_avg": 65.7,
+      "winter_avg": 15.9
     },
     "projections": {
       "ssp245": {
         "2025": {
-          "summer_max": 75.0,
-          "winter_min": 20.0,
-          "annual_avg": 48.0,
-          "summer_avg": 68.0,
-          "winter_avg": 28.0,
-          "models_used": 4
+          "summer_max": 54.3,
+          "winter_min": 34.5,
+          "annual_avg": 44.4,
+          "models_used": 4,
+          "days_over_100": 0,
+          "days_over_110": 0,
+          "summer_avg": 67.7,
+          "winter_avg": 18.7
         },
         "2035": {
-          "summer_max": 75.3,
-          "winter_min": 20.2,
-          "annual_avg": 48.3,
-          "summer_avg": 68.3,
-          "winter_avg": 28.2,
-          "models_used": 4
+          "summer_max": 55.3,
+          "winter_min": 35.4,
+          "annual_avg": 45.4,
+          "models_used": 4,
+          "days_over_100": 0,
+          "days_over_110": 0,
+          "summer_avg": 68.9,
+          "winter_avg": 19.7
         },
         "2045": {
-          "summer_max": 75.6,
-          "winter_min": 20.5,
-          "annual_avg": 48.6,
-          "summer_avg": 68.6,
-          "winter_avg": 28.5,
-          "models_used": 4
+          "summer_max": 56.3,
+          "winter_min": 36.3,
+          "annual_avg": 46.3,
+          "models_used": 4,
+          "days_over_100": 0,
+          "days_over_110": 0,
+          "summer_avg": 69.9,
+          "winter_avg": 20.4
         },
         "2055": {
-          "summer_max": 75.9,
-          "winter_min": 20.7,
-          "annual_avg": 48.9,
-          "summer_avg": 68.9,
-          "winter_avg": 28.7,
-          "models_used": 4
+          "summer_max": 56.9,
+          "winter_min": 37.2,
+          "annual_avg": 47.0,
+          "models_used": 4,
+          "days_over_100": 0,
+          "days_over_110": 0,
+          "summer_avg": 70.2,
+          "winter_avg": 22.5
         },
         "2065": {
-          "summer_max": 76.2,
-          "winter_min": 21.0,
-          "annual_avg": 49.2,
-          "summer_avg": 69.2,
-          "winter_avg": 29.0,
-          "models_used": 4
+          "summer_max": 57.7,
+          "winter_min": 38.4,
+          "annual_avg": 48.1,
+          "models_used": 4,
+          "days_over_100": 0,
+          "days_over_110": 0,
+          "summer_avg": 70.5,
+          "winter_avg": 24.1
         },
         "2075": {
-          "summer_max": 76.5,
-          "winter_min": 21.2,
-          "annual_avg": 49.5,
-          "summer_avg": 69.5,
-          "winter_avg": 29.2,
-          "models_used": 4
+          "summer_max": 58.5,
+          "winter_min": 38.9,
+          "annual_avg": 48.7,
+          "models_used": 4,
+          "days_over_100": 2,
+          "days_over_110": 0,
+          "summer_avg": 72.1,
+          "winter_avg": 24.3
         },
         "2085": {
-          "summer_max": 76.8,
-          "winter_min": 21.4,
-          "annual_avg": 49.8,
-          "summer_avg": 69.8,
-          "winter_avg": 29.4,
-          "models_used": 4
+          "summer_max": 59.0,
+          "winter_min": 39.5,
+          "annual_avg": 49.2,
+          "models_used": 4,
+          "days_over_100": 2,
+          "days_over_110": 0,
+          "summer_avg": 72.4,
+          "winter_avg": 24.2
         },
         "2095": {
-          "summer_max": 77.1,
-          "winter_min": 21.7,
-          "annual_avg": 50.1,
-          "summer_avg": 70.1,
-          "winter_avg": 29.7,
-          "models_used": 4
+          "summer_max": 59.0,
+          "winter_min": 39.7,
+          "annual_avg": 49.3,
+          "models_used": 4,
+          "days_over_100": 1,
+          "days_over_110": 0,
+          "summer_avg": 72.2,
+          "winter_avg": 25.0
         }
       },
       "ssp585": {
         "2025": {
-          "summer_max": 75.0,
-          "winter_min": 20.0,
-          "annual_avg": 48.0,
-          "summer_avg": 68.0,
-          "winter_avg": 28.0,
-          "models_used": 4
+          "summer_max": 54.6,
+          "winter_min": 34.8,
+          "annual_avg": 44.7,
+          "models_used": 4,
+          "days_over_100": 0,
+          "days_over_110": 0,
+          "summer_avg": 68.1,
+          "winter_avg": 18.9
         },
         "2035": {
-          "summer_max": 75.5,
-          "winter_min": 20.4,
-          "annual_avg": 48.5,
-          "summer_avg": 68.5,
-          "winter_avg": 28.4,
-          "models_used": 4
+          "summer_max": 55.4,
+          "winter_min": 35.7,
+          "annual_avg": 45.5,
+          "models_used": 4,
+          "days_over_100": 0,
+          "days_over_110": 0,
+          "summer_avg": 69.2,
+          "winter_avg": 20.4
         },
         "2045": {
-          "summer_max": 76.0,
-          "winter_min": 20.8,
-          "annual_avg": 49.0,
-          "summer_avg": 69.0,
-          "winter_avg": 28.8,
-          "models_used": 4
+          "summer_max": 56.9,
+          "winter_min": 37.4,
+          "annual_avg": 47.2,
+          "models_used": 4,
+          "days_over_100": 1,
+          "days_over_110": 0,
+          "summer_avg": 70.5,
+          "winter_avg": 21.8
         },
         "2055": {
-          "summer_max": 76.5,
-          "winter_min": 21.2,
-          "annual_avg": 49.5,
-          "summer_avg": 69.5,
-          "winter_avg": 29.2,
-          "models_used": 4
+          "summer_max": 58.5,
+          "winter_min": 39.2,
+          "annual_avg": 48.8,
+          "models_used": 4,
+          "days_over_100": 1,
+          "days_over_110": 0,
+          "summer_avg": 72.0,
+          "winter_avg": 24.5
         },
         "2065": {
-          "summer_max": 77.0,
-          "winter_min": 21.6,
-          "annual_avg": 50.0,
-          "summer_avg": 70.0,
-          "winter_avg": 29.6,
-          "models_used": 4
+          "summer_max": 60.0,
+          "winter_min": 40.7,
+          "annual_avg": 50.3,
+          "models_used": 4,
+          "days_over_100": 3,
+          "days_over_110": 0,
+          "summer_avg": 73.5,
+          "winter_avg": 25.8
         },
         "2075": {
-          "summer_max": 77.5,
-          "winter_min": 22.0,
-          "annual_avg": 50.5,
-          "summer_avg": 70.5,
-          "winter_avg": 30.0,
-          "models_used": 4
+          "summer_max": 62.2,
+          "winter_min": 43.0,
+          "annual_avg": 52.6,
+          "models_used": 4,
+          "days_over_100": 5,
+          "days_over_110": 0,
+          "summer_avg": 75.4,
+          "winter_avg": 28.6
         },
         "2085": {
-          "summer_max": 78.0,
-          "winter_min": 22.4,
-          "annual_avg": 51.0,
-          "summer_avg": 71.0,
-          "winter_avg": 30.4,
-          "models_used": 4
+          "summer_max": 63.1,
+          "winter_min": 43.9,
+          "annual_avg": 53.5,
+          "models_used": 4,
+          "days_over_100": 8,
+          "days_over_110": 1,
+          "summer_avg": 76.9,
+          "winter_avg": 29.5
         },
         "2095": {
-          "summer_max": 78.5,
-          "winter_min": 22.8,
-          "annual_avg": 51.5,
-          "summer_avg": 71.5,
-          "winter_avg": 30.8,
-          "models_used": 4
+          "summer_max": 63.9,
+          "winter_min": 45.0,
+          "annual_avg": 54.5,
+          "models_used": 4,
+          "days_over_100": 6,
+          "days_over_110": 0,
+          "summer_avg": 78.1,
+          "winter_avg": 30.7
         }
       }
     },
