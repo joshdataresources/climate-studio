@@ -1,4 +1,5 @@
 import { getAquiferStoragePercentAt } from './metroAquiferData'
+import { seaLevelRiseFeet } from '../config/climateProjections'
 import { loadMetroBundle } from './metroResolver'
 import {
   getDroughtStats,
@@ -77,11 +78,9 @@ export function outlookLevelLabel(level: OutlookLevel): string {
   return LEVEL_LABELS[level]
 }
 
-/** NOAA intermediate SLR heuristic — matches map layer scaling. */
-export function estimateSeaLevelFeet(year: number): number {
-  if (year >= 2100) return 10
-  if (year <= 2025) return 1
-  return Math.round((1 + ((year - 2025) / (2100 - 2025)) * 9) * 10) / 10
+/** Projected sea level rise in feet: NOAA 2022 GMSL scenarios, shared with the map. */
+export function estimateSeaLevelFeet(year: number, scenario: string): number {
+  return Math.round(seaLevelRiseFeet(year, scenario) * 10) / 10
 }
 
 function isCoastalMetro(metroName: string): boolean {
@@ -212,8 +211,8 @@ export function getMetroOutlook(input: MetroOutlookInput): MetroOutlook | null {
   const futureAquifer = getAquiferStoragePercentAt(input.lat, input.lon, futureYear)
 
   const coastal = isCoastalMetro(input.metroName)
-  const presentSlr = coastal ? estimateSeaLevelFeet(presentYear) : null
-  const futureSlr = coastal ? estimateSeaLevelFeet(futureYear) : null
+  const presentSlr = coastal ? estimateSeaLevelFeet(presentYear, input.scenario) : null
+  const futureSlr = coastal ? estimateSeaLevelFeet(futureYear, input.scenario) : null
 
   const domains: DomainOutlook[] = []
 

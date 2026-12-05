@@ -1,4 +1,5 @@
 import { LatLngBoundsLiteral } from '../types/geography';
+import { noaaInundationFeet } from './climateProjections';
 
 export type ClimateLayerId =
   | 'sea_level_rise'
@@ -112,20 +113,10 @@ export const climateLayers: ClimateLayerDefinition[] = [
     fetch: {
       method: 'GET',
       route: '/api/tiles/noaa-slr-metadata',
-      query: ({ projectionYear }) => {
-        // Convert projection year to sea level feet using NOAA projections
-        // 2025: 1ft, 2050: 3ft, 2075: 6ft, 2100: 10ft (intermediate scenario)
-        const yearToFeet = (year: number): number => {
-          if (year <= 2025) return 1;
-          if (year >= 2100) return 10;
-          // Linear interpolation between milestones
-          return Math.round(1 + ((year - 2025) / (2100 - 2025)) * 9);
-        };
-
-        return {
-          feet: yearToFeet(projectionYear ?? 2050)
-        };
-      }
+      // NOAA 2022 GMSL scenario for the year, rounded to a published inundation layer.
+      query: ({ projectionYear, scenario }) => ({
+        feet: noaaInundationFeet(projectionYear ?? 2050, scenario)
+      })
     },
     style: {
       color: '#38bdf8',

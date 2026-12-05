@@ -57,7 +57,7 @@ with `qgis-processing/`, `scripts/` or `tests/`.
     The demo widget shows no precipitation, drought or soil-moisture figure, and the page
     offers no "Soil Moisture" metric (the real layer has only Precipitation and Drought Index).
 
-- [ ] **Sea-level ramp leftovers.** `utils/metroOutlook.ts` (`estimateSeaLevelFeet`, around
+- [x] **Sea-level ramp leftovers.** `utils/metroOutlook.ts` (`estimateSeaLevelFeet`, around
   lines 81-85) and `packages/climate-core/src/config/climateLayers.ts` (around lines 116-123)
   still use a linear 1→10 ft ramp labelled "NOAA intermediate". Replace both with
   `seaLevelRiseFeet` / `noaaInundationFeet` from `config/climateProjections.ts`.
