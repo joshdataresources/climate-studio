@@ -10,6 +10,8 @@ interface SvgLinePlotFixedProps {
   yDomain?: [number | string, number | string]
   fitYDomain?: boolean
   yClamp?: [number, number]
+  /** Start the y axis at 0 (counts, shares, amounts), so a change is drawn to scale. */
+  zeroBased?: boolean
 }
 
 export function SvgLinePlotFixed({
@@ -19,6 +21,7 @@ export function SvgLinePlotFixed({
   yDomain,
   fitYDomain,
   yClamp,
+  zeroBased,
 }: SvgLinePlotFixedProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(320)
@@ -59,10 +62,13 @@ export function SvgLinePlotFixed({
     yMax = 10
   }
 
-  // Add padding
+  // Add padding, but never push an axis of non-negative values below zero.
+  const dataMin = yMin
   const yPadding = (yMax - yMin) * 0.1 || 1
   yMin -= yPadding
   yMax += yPadding
+  if (dataMin >= 0) yMin = Math.max(0, yMin)
+  if (zeroBased) yMin = Math.min(0, dataMin)
 
   if (yDomain && typeof yDomain[0] === 'number' && typeof yDomain[1] === 'number') {
     yMin = yDomain[0]
@@ -98,7 +104,7 @@ export function SvgLinePlotFixed({
 
   return (
     <div ref={containerRef} className="w-full" style={{ height }}>
-      <svg width={width} height={height} role="img" aria-hidden>
+      <svg width={width} height={height} role="img" aria-hidden data-y-min={yMin} data-y-max={yMax}>
         <g transform={`translate(${MARGIN.left},${MARGIN.top})`}>
           {/* Y axis grid lines and labels */}
           {yTicks.map(tick => (

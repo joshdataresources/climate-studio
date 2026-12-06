@@ -275,7 +275,7 @@ Same rules as above. Each item was checked against the code and data before it w
   - Pass: switching scenario/year changes the leaderboard and report, or each fixed part
     names its scenario; the report opens on the dashboard's scenario and year.
 
-- [ ] **Honest axes.** Days Over 100°F goes to −12; several charts start far above zero.
+- [x] **Honest axes.** Days Over 100°F goes to −12; several charts start far above zero.
   - Pass: no count axis goes below 0, and the trajectory chart shows the compared cities.
 
 - [ ] **Remove repeated charts.** Two aquifer charts of the same model, Precipitation plus a

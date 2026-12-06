@@ -9,6 +9,7 @@ import {
   RESILIENCE_DECADES,
   DEFAULT_WEIGHTS,
   snapDecade,
+  trajectoryDomain,
   decadeRangeLabel,
   toResilienceScenario,
   RESILIENCE_SCENARIOS,
@@ -239,11 +240,10 @@ function ResilienceTrajectoryCard({ ranked, scenario, weights, trajectoryKeys }:
     <DashboardChart
       className="h-full"
       title="Composite resilience trajectory"
-      subtitle="Top metros · 0–100 · to 2095"
+      subtitle={`${trajectoryKeys?.length ? 'Compared metros' : 'Top 5 metros'} · 0–100, same scale as the city reports · to 2095`}
       data={data}
       series={series}
-      fitYDomain
-      yClamp={[0, 100]}
+      yDomain={trajectoryDomain(weights)}
       source={`Climate Studio · NEX-GDDP-CMIP6 (${shortName(scenario)}${scenario === 'ssp585' ? '' : ', heat scaled from SSP5-8.5 wet-bulb'}) + illustrative river model + FEMA NRI`}
       chartId="resilience-trajectory"
     />

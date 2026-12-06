@@ -316,6 +316,7 @@ export function LocationMultiCityCharts({
           <DashboardChart
             chartId={`${loc.metroKey}-anomaly`}
             title="Temperature Anomaly"
+            zeroBased
             subtitle="Warming vs the metro's own 1995–2014 average"
             yAxisLabel="Δ°F"
             data={anomaly}
@@ -355,6 +356,7 @@ export function LocationMultiCityCharts({
           <DashboardChart
             chartId={`${loc.metroKey}-days100`}
             title="Days Over 100°F"
+            zeroBased
             subtitle="Extreme heat days vs baseline"
             yAxisLabel="days"
             data={days100}
@@ -368,6 +370,7 @@ export function LocationMultiCityCharts({
           <DashboardChart
             chartId={`${loc.metroKey}-wetbulb`}
             title="Wet Bulb Events (SSP5-8.5)"
+            zeroBased
             subtitle={
               wetBulb.some(row => (row.events as number) > 0)
                 ? 'Days/yr over 31°C wet-bulb vs baseline'
@@ -386,6 +389,7 @@ export function LocationMultiCityCharts({
           <DashboardChart
             chartId={`${loc.metroKey}-precip`}
             title="Precipitation"
+            zeroBased
             subtitle="Mean daily precipitation (mm/day)"
             yAxisLabel="mm/day"
             source={PRECIP_DROUGHT_SOURCE}
@@ -400,6 +404,7 @@ export function LocationMultiCityCharts({
           <DashboardChart
             chartId={`${loc.metroKey}-drought`}
             title="Drought Index"
+            zeroBased
             subtitle="Higher = drier · derived from precipitation"
             yAxisLabel="index (0–10)"
             source={PRECIP_DROUGHT_SOURCE}
@@ -425,6 +430,7 @@ export function LocationMultiCityCharts({
           <DashboardChart
             chartId={`${loc.metroKey}-aquifer`}
             title="Aquifer Storage"
+            zeroBased
             subtitle={singleAquifer.match.name}
             yAxisLabel="% of 2025 storage"
             source={AQUIFER_SOURCE}
@@ -461,6 +467,7 @@ export function LocationMultiCityCharts({
         <DashboardChart
           chartId={`compare-anomaly`}
           title="Temperature Anomaly"
+          zeroBased
           subtitle={compareSubtitle ?? "Warming vs each metro's own 1995–2014 average"}
           yAxisLabel="Δ°F"
           data={anomalyChart.data}
@@ -491,6 +498,7 @@ export function LocationMultiCityCharts({
         <DashboardChart
           chartId={`compare-days100`}
           title="Days Over 100°F"
+          zeroBased
           subtitle={compareSubtitle ?? 'Extreme heat days per metro'}
           yAxisLabel="days"
           data={daysOver100Chart.data}
@@ -501,6 +509,7 @@ export function LocationMultiCityCharts({
         <DashboardChart
           chartId={`compare-wetbulb`}
           title="Wet Bulb Events (SSP5-8.5)"
+          zeroBased
           subtitle={compareSubtitle ?? 'Days/yr over 31°C wet-bulb'}
           yAxisLabel="events"
           data={wetBulbChart.data}
@@ -512,6 +521,7 @@ export function LocationMultiCityCharts({
         <DashboardChart
           chartId={`compare-precip`}
           title="Precipitation"
+          zeroBased
           subtitle={compareMode ? 'mm/day' : `${cityLabels} · mm/day`}
           yAxisLabel="mm/day"
           source={PRECIP_DROUGHT_SOURCE}
@@ -523,6 +533,7 @@ export function LocationMultiCityCharts({
         <DashboardChart
           chartId={`compare-drought`}
           title="Drought Index"
+          zeroBased
           subtitle={compareMode ? 'Higher = drier' : `${cityLabels} · higher = drier`}
           yAxisLabel="index (0–10)"
           source={PRECIP_DROUGHT_SOURCE}
@@ -536,6 +547,7 @@ export function LocationMultiCityCharts({
         <DashboardChart
           chartId={`compare-aquifer`}
           title="Aquifer Storage"
+          zeroBased
           subtitle={compareMode ? '% of 2025 volume' : `${cityLabels} · % of 2025 volume at city coordinates`}
           yAxisLabel="% of 2025 storage"
           source={AQUIFER_SOURCE}

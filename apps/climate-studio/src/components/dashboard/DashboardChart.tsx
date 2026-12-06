@@ -16,6 +16,8 @@ interface DashboardChartProps {
   yDomain?: [number | string, number | string]
   fitYDomain?: boolean
   yClamp?: [number, number]
+  /** Start the y axis at 0: use for counts, shares and amounts. */
+  zeroBased?: boolean
   className?: string
   chartId?: string
 }
@@ -33,6 +35,7 @@ export function DashboardChart({
   yDomain,
   fitYDomain = false,
   yClamp,
+  zeroBased = false,
   className,
   chartId,
 }: DashboardChartProps) {
@@ -101,6 +104,7 @@ export function DashboardChart({
           yDomain={yDomain}
           fitYDomain={fitYDomain}
           yClamp={yClamp}
+          zeroBased={zeroBased}
         />
       </div>
       <ChartLegend
