@@ -103,6 +103,15 @@ export interface WaterResult {
    * The remainder (unmapped rivers/reservoirs, groundwater, Great Lakes,
    * desal/recycled) is held at a present-day value, so it does not trend. */
   projectedShare: number
+  /** Portfolio metros only: share (0–1) of total supply by source type, split into
+   *  the part that follows a projected river flow and the part held at a present-day
+   *  value. All values together sum to 1. */
+  supplySplit?: SupplySplit
+}
+
+export interface SupplySplit {
+  projected: Record<string, number>
+  held: Record<string, number>
 }
 
 export interface MetroResilience {
@@ -124,6 +133,8 @@ export interface MetroResilience {
   waterCoverage: 'portfolio' | 'river' | 'fallback'
   /** See WaterResult.projectedShare. */
   waterProjectedShare: number
+  /** See WaterResult.supplySplit. */
+  waterSupplySplit?: SupplySplit
   scenario: ResilienceScenario
   /** 'nri' when FEMA county data backs fire/flood/capacity. */
   nriCoverage: 'nri' | 'none'
@@ -313,8 +324,10 @@ function portfolioWaterScore(metroKey: string, dec: number, scenario: Resilience
   if (!acc?.portfolio?.length) return null
   let score = 0
   let projectedShare = 0
+  const split: SupplySplit = { projected: {}, held: {} }
   for (const item of acc.portfolio) {
     const name = String(item.name ?? '')
+    let projected = false
     let h: number
     if (item.type === 'desalination') h = 92
     else if (item.type === 'recycled') h = 90
@@ -326,6 +339,7 @@ function portfolioWaterScore(metroKey: string, dec: number, scenario: Resilience
       const rk = riverKeyFromName(name)
       const pct = rk ? flowPct(rk, dec, scenario) : null
       if (pct != null) {
+        projected = true
         projectedShare += item.share ?? 0
         // reservoirs buffer variability slightly; long conveyance adds risk
         h = pct + (item.type === 'reservoir' ? 4 : item.type === 'imported' ? -5 : 0)
@@ -334,6 +348,12 @@ function portfolioWaterScore(metroKey: string, dec: number, scenario: Resilience
       }
     }
     score += (item.share ?? 0) * h
+    const side = projected ? split.projected : split.held
+    side[item.type] = (side[item.type] ?? 0) + (item.share ?? 0)
+  }
+  const total = [...Object.values(split.projected), ...Object.values(split.held)].reduce((a, b) => a + b, 0)
+  if (total > 0) {
+    for (const side of [split.projected, split.held]) for (const k of Object.keys(side)) side[k] /= total
   }
   const byType: Record<string, number> = {}
   for (const i of acc.portfolio) byType[i.type] = (byType[i.type] ?? 0) + (i.share ?? 0)
@@ -347,6 +367,7 @@ function portfolioWaterScore(metroKey: string, dec: number, scenario: Resilience
     source: `Supply: ${top}`,
     coverage: 'portfolio',
     projectedShare: Math.min(1, projectedShare),
+    supplySplit: split,
   }
 }
 
@@ -496,6 +517,7 @@ export function metroResilience(
     waterSource: water.source,
     waterCoverage: water.coverage,
     waterProjectedShare: water.projectedShare,
+    waterSupplySplit: water.supplySplit,
     scenario,
     nriCoverage: nri[metroKey] ? 'nri' : 'none',
     county: nri[metroKey]?.county,

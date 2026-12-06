@@ -289,14 +289,52 @@ function femaSection(r: MetroResilience): string {
     ${table}${fireCaveat}`
 }
 
+/** Whole-number percents that add up to exactly 100 (largest remainder). */
+export function roundShares(shares: number[]): number[] {
+  const raw = shares.map(v => v * 100)
+  const out = raw.map(Math.floor)
+  let left = 100 - out.reduce((a, b) => a + b, 0)
+  const order = raw.map((v, i) => [v - Math.floor(v), i] as const).sort((a, b) => b[0] - a[0])
+  for (const [, i] of order) { if (left <= 0) break; out[i] += 1; left -= 1 }
+  return out
+}
+
+/** "40% imported + 5% groundwater": parts of total supply, with their rounded sum. */
+function supplyParts(r: MetroResilience): { projected: string; held: string; p: number; h: number } | null {
+  const split = r.waterSupplySplit
+  if (!split) return null
+  const entries = [
+    ...Object.entries(split.projected).map(([t, v]) => ({ side: 'p', t, v })),
+    ...Object.entries(split.held).map(([t, v]) => ({ side: 'h', t, v })),
+  ].filter(e => e.v > 0)
+  const pct = roundShares(entries.map(e => e.v))
+  const list = (side: string) => entries
+    .map((e, i) => ({ ...e, pct: pct[i] }))
+    .filter(e => e.side === side && e.pct > 0)
+    .sort((a, b) => b.pct - a.pct)
+  const fmt = (xs: { pct: number; t: string }[]) => xs.map(x => `${x.pct}% ${x.t}`).join(' + ')
+  const sum = (xs: { pct: number }[]) => xs.reduce((a, x) => a + x.pct, 0)
+  return { projected: fmt(list('p')), held: fmt(list('h')), p: sum(list('p')), h: sum(list('h')) }
+}
+
 function waterNote(r: MetroResilience): string {
+  const parts = supplyParts(r)
+  if (parts) {
+    if (parts.p === 0) {
+      return `<strong>Water is held flat for this metro.</strong> None of its supply (${esc(parts.held)}) has a river-flow projection yet, so water keeps its present-day value in every decade.`
+    }
+    if (parts.h === 0) {
+      return `Water follows projected river flow for the whole supply (${esc(parts.projected)}).`
+    }
+    return `<strong>Water is partly projected.</strong> ${parts.p}% of supply (${esc(parts.projected)}) follows projected river flow. The other ${parts.h}% (${esc(parts.held)}) is held at a present-day value.`
+  }
   const share = Math.round(r.waterProjectedShare * 100)
   const src = esc(r.waterSource.replace(/^(Supply|River):\s*/, ''))
   if (share === 0) {
     return `<strong>Water is held flat for this metro.</strong> None of its supply sources (${src}) have a river-flow projection yet, so water keeps its present-day value in every decade.`
   }
   if (share < 100) {
-    return `<strong>Water is partly projected.</strong> ${share}% of supply follows projected river flow. The rest (${src}) is held at a present-day value.`
+    return `<strong>Water is partly projected.</strong> ${share}% of supply follows projected river flow. The rest is held at a present-day value.`
   }
   return `Water follows projected river flow for the whole supply (${src}).`
 }

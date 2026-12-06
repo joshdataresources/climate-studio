@@ -282,7 +282,7 @@ Same rules as above. Each item was checked against the code and data before it w
   Drought Index derived from it, and three wet-bulb views (one all zeros).
   - Pass: one chart per dataset, asserted in a test.
 
-- [ ] **Report water wording.** "40% follows river flow. The rest (55% reservoir + 40%
+- [x] **Report water wording.** "40% follows river flow. The rest (55% reservoir + 40%
   imported + 5% groundwater)" reads as 140%.
   - Pass: the shares in the sentence sum to 100% of total supply for every metro.
 
