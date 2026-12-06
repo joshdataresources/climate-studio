@@ -89,11 +89,12 @@
           "annual_avg": 76.7,
           "summer_avg": 95.1,
           "winter_avg": 58.7,
-          "days_over_100": 81,
-          "days_over_110": 31,
+          "days_over_100": 136,
+          "days_over_110": 51,
           "models_used": 4,
           "annual_tmax": 91.2,
-          "annual_tmin": 62.1
+          "annual_tmin": 62.1,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -171,11 +172,12 @@
           "annual_avg": 81.4,
           "summer_avg": 99.9,
           "winter_avg": 62.6,
-          "days_over_100": 99,
-          "days_over_110": 55,
+          "days_over_100": 165,
+          "days_over_110": 92,
           "models_used": 4,
           "annual_tmax": 95.5,
-          "annual_tmin": 67.4
+          "annual_tmin": 67.4,
+          "day_count_years": 6
         }
       }
     },
@@ -274,10 +276,11 @@
           "models_used": 4,
           "summer_avg": 80.2,
           "winter_avg": 41.6,
-          "days_over_100": 2,
+          "days_over_100": 3,
           "days_over_110": 0,
           "annual_tmax": 69.9,
-          "annual_tmin": 52.0
+          "annual_tmin": 52.0,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -356,10 +359,11 @@
           "models_used": 4,
           "summer_avg": 85.4,
           "winter_avg": 44.6,
-          "days_over_100": 11,
-          "days_over_110": 0,
+          "days_over_100": 18,
+          "days_over_110": 1,
           "annual_tmax": 73.8,
-          "annual_tmin": 56.4
+          "annual_tmin": 56.4,
+          "day_count_years": 6
         }
       }
     },
@@ -458,10 +462,11 @@
           "models_used": 4,
           "summer_avg": 73.6,
           "winter_avg": 37.1,
-          "days_over_100": 4,
+          "days_over_100": 6,
           "days_over_110": 0,
           "annual_tmax": 69.7,
-          "annual_tmin": 39.9
+          "annual_tmin": 39.9,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -540,10 +545,11 @@
           "models_used": 4,
           "summer_avg": 79.0,
           "winter_avg": 41.0,
-          "days_over_100": 17,
-          "days_over_110": 1,
+          "days_over_100": 29,
+          "days_over_110": 2,
           "annual_tmax": 74.6,
-          "annual_tmin": 44.1
+          "annual_tmin": 44.1,
+          "day_count_years": 6
         }
       }
     },
@@ -642,10 +648,11 @@
           "summer_avg": 80.7,
           "winter_avg": 41.5,
           "models_used": 4,
-          "days_over_100": 4,
+          "days_over_100": 7,
           "days_over_110": 0,
           "annual_tmax": 71.4,
-          "annual_tmin": 51.1
+          "annual_tmin": 51.1,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -724,10 +731,11 @@
           "summer_avg": 86.1,
           "winter_avg": 44.3,
           "models_used": 4,
-          "days_over_100": 17,
-          "days_over_110": 1,
+          "days_over_100": 29,
+          "days_over_110": 2,
           "annual_tmax": 75.4,
-          "annual_tmin": 55.5
+          "annual_tmin": 55.5,
+          "day_count_years": 6
         }
       }
     },
@@ -829,7 +837,8 @@
           "days_over_100": 1,
           "days_over_110": 0,
           "annual_tmax": 67.1,
-          "annual_tmin": 47.7
+          "annual_tmin": 47.7,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -908,10 +917,11 @@
           "summer_avg": 82.6,
           "winter_avg": 41.5,
           "models_used": 4,
-          "days_over_100": 6,
+          "days_over_100": 10,
           "days_over_110": 0,
           "annual_tmax": 71.4,
-          "annual_tmin": 52.6
+          "annual_tmin": 52.6,
+          "day_count_years": 6
         }
       }
     },
@@ -1010,10 +1020,11 @@
           "summer_avg": 83.1,
           "winter_avg": 44.6,
           "models_used": 4,
-          "days_over_100": 8,
+          "days_over_100": 13,
           "days_over_110": 1,
           "annual_tmax": 74.5,
-          "annual_tmin": 53.7
+          "annual_tmin": 53.7,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -1092,10 +1103,11 @@
           "summer_avg": 88.6,
           "winter_avg": 47.0,
           "models_used": 4,
-          "days_over_100": 27,
-          "days_over_110": 3,
+          "days_over_100": 45,
+          "days_over_110": 5,
           "annual_tmax": 78.5,
-          "annual_tmin": 58.0
+          "annual_tmin": 58.0,
+          "day_count_years": 6
         }
       }
     },
@@ -1194,10 +1206,11 @@
           "summer_avg": 81.9,
           "winter_avg": 43.1,
           "models_used": 4,
-          "days_over_100": 7,
+          "days_over_100": 11,
           "days_over_110": 1,
           "annual_tmax": 73.5,
-          "annual_tmin": 52.2
+          "annual_tmin": 52.2,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -1276,10 +1289,11 @@
           "summer_avg": 87.5,
           "winter_avg": 45.7,
           "models_used": 4,
-          "days_over_100": 24,
-          "days_over_110": 3,
+          "days_over_100": 40,
+          "days_over_110": 5,
           "annual_tmax": 77.5,
-          "annual_tmin": 56.5
+          "annual_tmin": 56.5,
+          "day_count_years": 6
         }
       }
     },
@@ -1378,10 +1392,11 @@
           "summer_avg": 77.8,
           "winter_avg": 34.7,
           "models_used": 4,
-          "days_over_100": 3,
+          "days_over_100": 6,
           "days_over_110": 0,
           "annual_tmax": 67.1,
-          "annual_tmin": 46.9
+          "annual_tmin": 46.9,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -1460,10 +1475,11 @@
           "summer_avg": 83.3,
           "winter_avg": 38.3,
           "models_used": 4,
-          "days_over_100": 12,
+          "days_over_100": 20,
           "days_over_110": 1,
           "annual_tmax": 71.2,
-          "annual_tmin": 51.3
+          "annual_tmin": 51.3,
+          "day_count_years": 6
         }
       }
     },
@@ -1562,10 +1578,11 @@
           "summer_avg": 77.2,
           "winter_avg": 35.6,
           "models_used": 4,
-          "days_over_100": 3,
+          "days_over_100": 5,
           "days_over_110": 0,
           "annual_tmax": 65.9,
-          "annual_tmin": 47.5
+          "annual_tmin": 47.5,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -1644,10 +1661,11 @@
           "summer_avg": 82.9,
           "winter_avg": 39.3,
           "models_used": 4,
-          "days_over_100": 10,
-          "days_over_110": 1,
+          "days_over_100": 16,
+          "days_over_110": 2,
           "annual_tmax": 70.0,
-          "annual_tmin": 52.2
+          "annual_tmin": 52.2,
+          "day_count_years": 6
         }
       }
     },
@@ -1746,10 +1764,11 @@
           "summer_avg": 76.7,
           "winter_avg": 36.5,
           "models_used": 4,
-          "days_over_100": 2,
+          "days_over_100": 4,
           "days_over_110": 0,
           "annual_tmax": 67.0,
-          "annual_tmin": 47.1
+          "annual_tmin": 47.1,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -1828,10 +1847,11 @@
           "summer_avg": 82.2,
           "winter_avg": 39.7,
           "models_used": 4,
-          "days_over_100": 9,
+          "days_over_100": 15,
           "days_over_110": 1,
           "annual_tmax": 70.9,
-          "annual_tmin": 51.7
+          "annual_tmin": 51.7,
+          "day_count_years": 6
         }
       }
     },
@@ -1930,10 +1950,11 @@
           "summer_avg": 77.1,
           "winter_avg": 38.4,
           "models_used": 4,
-          "days_over_100": 3,
+          "days_over_100": 4,
           "days_over_110": 0,
           "annual_tmax": 69.0,
-          "annual_tmin": 47.4
+          "annual_tmin": 47.4,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -2012,10 +2033,11 @@
           "summer_avg": 82.7,
           "winter_avg": 41.0,
           "models_used": 4,
-          "days_over_100": 11,
-          "days_over_110": 1,
+          "days_over_100": 18,
+          "days_over_110": 2,
           "annual_tmax": 72.9,
-          "annual_tmin": 51.8
+          "annual_tmin": 51.8,
+          "day_count_years": 6
         }
       }
     },
@@ -2112,12 +2134,13 @@
         "2095": {
           "annual_avg": 55.5,
           "models_used": 4,
-          "days_over_100": 1,
+          "days_over_100": 2,
           "days_over_110": 0,
           "summer_avg": 75.4,
           "winter_avg": 35.7,
           "annual_tmax": 64.3,
-          "annual_tmin": 46.7
+          "annual_tmin": 46.7,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -2194,12 +2217,13 @@
         "2095": {
           "annual_avg": 60.0,
           "models_used": 4,
-          "days_over_100": 5,
-          "days_over_110": 0,
+          "days_over_100": 9,
+          "days_over_110": 1,
           "summer_avg": 80.8,
           "winter_avg": 39.3,
           "annual_tmax": 68.6,
-          "annual_tmin": 51.5
+          "annual_tmin": 51.5,
+          "day_count_years": 6
         }
       }
     },
@@ -2298,10 +2322,11 @@
           "summer_avg": 76.5,
           "winter_avg": 33.0,
           "models_used": 4,
-          "days_over_100": 2,
+          "days_over_100": 4,
           "days_over_110": 0,
           "annual_tmax": 65.0,
-          "annual_tmin": 45.7
+          "annual_tmin": 45.7,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -2380,10 +2405,11 @@
           "summer_avg": 82.0,
           "winter_avg": 37.1,
           "models_used": 4,
-          "days_over_100": 9,
-          "days_over_110": 0,
+          "days_over_100": 15,
+          "days_over_110": 1,
           "annual_tmax": 69.2,
-          "annual_tmin": 50.3
+          "annual_tmin": 50.3,
+          "day_count_years": 6
         }
       }
     },
@@ -2482,10 +2508,11 @@
           "summer_avg": 77.6,
           "winter_avg": 27.7,
           "models_used": 4,
-          "days_over_100": 6,
+          "days_over_100": 10,
           "days_over_110": 0,
           "annual_tmax": 64.4,
-          "annual_tmin": 42.9
+          "annual_tmin": 42.9,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -2564,10 +2591,11 @@
           "summer_avg": 83.8,
           "winter_avg": 32.5,
           "models_used": 4,
-          "days_over_100": 19,
-          "days_over_110": 3,
+          "days_over_100": 31,
+          "days_over_110": 5,
           "annual_tmax": 69.0,
-          "annual_tmin": 47.9
+          "annual_tmin": 47.9,
+          "day_count_years": 6
         }
       }
     },
@@ -2666,10 +2694,11 @@
           "summer_avg": 83.4,
           "winter_avg": 51.1,
           "models_used": 4,
-          "days_over_100": 6,
+          "days_over_100": 10,
           "days_over_110": 0,
           "annual_tmax": 79.0,
-          "annual_tmin": 56.9
+          "annual_tmin": 56.9,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -2748,10 +2777,11 @@
           "summer_avg": 88.3,
           "winter_avg": 53.2,
           "models_used": 4,
-          "days_over_100": 23,
-          "days_over_110": 3,
+          "days_over_100": 38,
+          "days_over_110": 5,
           "annual_tmax": 82.5,
-          "annual_tmin": 61.0
+          "annual_tmin": 61.0,
+          "day_count_years": 6
         }
       }
     },
@@ -2850,10 +2880,11 @@
           "summer_avg": 84.0,
           "winter_avg": 50.1,
           "models_used": 4,
-          "days_over_100": 8,
-          "days_over_110": 0,
+          "days_over_100": 13,
+          "days_over_110": 1,
           "annual_tmax": 78.8,
-          "annual_tmin": 56.2
+          "annual_tmin": 56.2,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -2932,10 +2963,11 @@
           "summer_avg": 89.3,
           "winter_avg": 52.2,
           "models_used": 4,
-          "days_over_100": 28,
-          "days_over_110": 4,
+          "days_over_100": 46,
+          "days_over_110": 6,
           "annual_tmax": 82.5,
-          "annual_tmin": 60.6
+          "annual_tmin": 60.6,
+          "day_count_years": 6
         }
       }
     },
@@ -3034,10 +3066,11 @@
           "summer_avg": 83.7,
           "winter_avg": 49.2,
           "models_used": 4,
-          "days_over_100": 10,
+          "days_over_100": 17,
           "days_over_110": 1,
           "annual_tmax": 78.6,
-          "annual_tmin": 55.0
+          "annual_tmin": 55.0,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -3116,10 +3149,11 @@
           "summer_avg": 88.8,
           "winter_avg": 51.0,
           "models_used": 4,
-          "days_over_100": 28,
-          "days_over_110": 4,
+          "days_over_100": 47,
+          "days_over_110": 7,
           "annual_tmax": 82.2,
-          "annual_tmin": 58.8
+          "annual_tmin": 58.8,
+          "day_count_years": 6
         }
       }
     },
@@ -3218,10 +3252,11 @@
           "summer_avg": 82.3,
           "winter_avg": 47.7,
           "models_used": 4,
-          "days_over_100": 6,
-          "days_over_110": 0,
+          "days_over_100": 10,
+          "days_over_110": 1,
           "annual_tmax": 76.8,
-          "annual_tmin": 54.1
+          "annual_tmin": 54.1,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -3300,10 +3335,11 @@
           "summer_avg": 87.9,
           "winter_avg": 49.6,
           "models_used": 4,
-          "days_over_100": 23,
-          "days_over_110": 3,
+          "days_over_100": 38,
+          "days_over_110": 5,
           "annual_tmax": 80.6,
-          "annual_tmin": 58.5
+          "annual_tmin": 58.5,
+          "day_count_years": 6
         }
       }
     },
@@ -3402,10 +3438,11 @@
           "summer_avg": 82.5,
           "winter_avg": 49.7,
           "models_used": 4,
-          "days_over_100": 6,
-          "days_over_110": 0,
+          "days_over_100": 10,
+          "days_over_110": 1,
           "annual_tmax": 78.3,
-          "annual_tmin": 54.9
+          "annual_tmin": 54.9,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -3484,10 +3521,11 @@
           "summer_avg": 87.6,
           "winter_avg": 51.8,
           "models_used": 4,
-          "days_over_100": 23,
-          "days_over_110": 3,
+          "days_over_100": 39,
+          "days_over_110": 5,
           "annual_tmax": 81.9,
-          "annual_tmin": 59.1
+          "annual_tmin": 59.1,
+          "day_count_years": 6
         }
       }
     },
@@ -3586,10 +3624,11 @@
           "summer_avg": 90.8,
           "winter_avg": 53.7,
           "models_used": 4,
-          "days_over_100": 45,
-          "days_over_110": 7,
+          "days_over_100": 75,
+          "days_over_110": 12,
           "annual_tmax": 84.7,
-          "annual_tmin": 61.4
+          "annual_tmin": 61.4,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -3668,10 +3707,11 @@
           "summer_avg": 95.0,
           "winter_avg": 56.2,
           "models_used": 4,
-          "days_over_100": 62,
-          "days_over_110": 22,
+          "days_over_100": 103,
+          "days_over_110": 37,
           "annual_tmax": 88.0,
-          "annual_tmin": 65.1
+          "annual_tmin": 65.1,
+          "day_count_years": 6
         }
       }
     },
@@ -3770,10 +3810,11 @@
           "summer_avg": 88.8,
           "winter_avg": 60.8,
           "models_used": 4,
-          "days_over_100": 28,
+          "days_over_100": 46,
           "days_over_110": 1,
           "annual_tmax": 85.8,
-          "annual_tmin": 65.7
+          "annual_tmin": 65.7,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -3852,10 +3893,11 @@
           "summer_avg": 93.1,
           "winter_avg": 63.6,
           "models_used": 4,
-          "days_over_100": 53,
-          "days_over_110": 5,
+          "days_over_100": 89,
+          "days_over_110": 8,
           "annual_tmax": 89.3,
-          "annual_tmin": 69.3
+          "annual_tmin": 69.3,
+          "day_count_years": 6
         }
       }
     },
@@ -3954,10 +3996,11 @@
           "summer_avg": 89.6,
           "winter_avg": 58.1,
           "models_used": 4,
-          "days_over_100": 46,
-          "days_over_110": 5,
+          "days_over_100": 77,
+          "days_over_110": 8,
           "annual_tmax": 87.0,
-          "annual_tmin": 63.0
+          "annual_tmin": 63.0,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -4036,10 +4079,11 @@
           "summer_avg": 94.1,
           "winter_avg": 61.0,
           "models_used": 4,
-          "days_over_100": 68,
-          "days_over_110": 19,
+          "days_over_100": 113,
+          "days_over_110": 31,
           "annual_tmax": 90.5,
-          "annual_tmin": 66.9
+          "annual_tmin": 66.9,
+          "day_count_years": 6
         }
       }
     },
@@ -4138,10 +4182,11 @@
           "summer_avg": 89.9,
           "winter_avg": 59.8,
           "models_used": 4,
-          "days_over_100": 50,
-          "days_over_110": 4,
+          "days_over_100": 83,
+          "days_over_110": 7,
           "annual_tmax": 88.1,
-          "annual_tmin": 63.9
+          "annual_tmin": 63.9,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -4220,10 +4265,11 @@
           "summer_avg": 94.3,
           "winter_avg": 63.0,
           "models_used": 4,
-          "days_over_100": 72,
-          "days_over_110": 18,
+          "days_over_100": 119,
+          "days_over_110": 31,
           "annual_tmax": 91.6,
-          "annual_tmin": 68.1
+          "annual_tmin": 68.1,
+          "day_count_years": 6
         }
       }
     },
@@ -4325,7 +4371,8 @@
           "days_over_100": 0,
           "days_over_110": 0,
           "annual_tmax": 77.4,
-          "annual_tmin": 56.3
+          "annual_tmin": 56.3,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -4404,10 +4451,11 @@
           "summer_avg": 78.9,
           "winter_avg": 62.9,
           "models_used": 4,
-          "days_over_100": 2,
+          "days_over_100": 4,
           "days_over_110": 0,
           "annual_tmax": 81.7,
-          "annual_tmin": 60.5
+          "annual_tmin": 60.5,
+          "day_count_years": 6
         }
       }
     },
@@ -4509,7 +4557,8 @@
           "days_over_100": 0,
           "days_over_110": 0,
           "annual_tmax": 78.2,
-          "annual_tmin": 57.5
+          "annual_tmin": 57.5,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -4588,10 +4637,11 @@
           "summer_avg": 79.7,
           "winter_avg": 63.9,
           "models_used": 4,
-          "days_over_100": 2,
+          "days_over_100": 3,
           "days_over_110": 0,
           "annual_tmax": 82.3,
-          "annual_tmin": 61.9
+          "annual_tmin": 61.9,
+          "day_count_years": 6
         }
       }
     },
@@ -4690,10 +4740,11 @@
           "summer_avg": 71.9,
           "winter_avg": 47.9,
           "models_used": 4,
-          "days_over_100": 1,
+          "days_over_100": 2,
           "days_over_110": 0,
           "annual_tmax": 67.5,
-          "annual_tmin": 50.9
+          "annual_tmin": 50.9,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -4772,10 +4823,11 @@
           "summer_avg": 77.3,
           "winter_avg": 50.6,
           "models_used": 4,
-          "days_over_100": 7,
+          "days_over_100": 12,
           "days_over_110": 1,
           "annual_tmax": 71.6,
-          "annual_tmin": 54.9
+          "annual_tmin": 54.9,
+          "day_count_years": 6
         }
       }
     },
@@ -4874,10 +4926,11 @@
           "summer_avg": 72.3,
           "winter_avg": 46.7,
           "models_used": 4,
-          "days_over_100": 2,
+          "days_over_100": 3,
           "days_over_110": 0,
           "annual_tmax": 68.9,
-          "annual_tmin": 49.0
+          "annual_tmin": 49.0,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -4956,10 +5009,11 @@
           "summer_avg": 77.8,
           "winter_avg": 49.5,
           "models_used": 4,
-          "days_over_100": 10,
-          "days_over_110": 1,
+          "days_over_100": 17,
+          "days_over_110": 2,
           "annual_tmax": 73.2,
-          "annual_tmin": 53.0
+          "annual_tmin": 53.0,
+          "day_count_years": 6
         }
       }
     },
@@ -5058,10 +5112,11 @@
           "summer_avg": 72.7,
           "winter_avg": 35.9,
           "models_used": 4,
-          "days_over_100": 4,
+          "days_over_100": 7,
           "days_over_110": 0,
           "annual_tmax": 69.0,
-          "annual_tmin": 38.6
+          "annual_tmin": 38.6,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -5140,10 +5195,11 @@
           "summer_avg": 77.9,
           "winter_avg": 39.9,
           "models_used": 4,
-          "days_over_100": 14,
-          "days_over_110": 1,
+          "days_over_100": 24,
+          "days_over_110": 2,
           "annual_tmax": 74.0,
-          "annual_tmin": 42.8
+          "annual_tmin": 42.8,
+          "day_count_years": 6
         }
       }
     },
@@ -5245,7 +5301,8 @@
           "days_over_100": 1,
           "days_over_110": 0,
           "annual_tmax": 88.9,
-          "annual_tmin": 74.2
+          "annual_tmin": 74.2,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -5324,10 +5381,11 @@
           "summer_avg": 91.3,
           "winter_avg": 77.1,
           "models_used": 4,
-          "days_over_100": 23,
+          "days_over_100": 39,
           "days_over_110": 0,
           "annual_tmax": 92.4,
-          "annual_tmin": 77.5
+          "annual_tmin": 77.5,
+          "day_count_years": 6
         }
       }
     },
@@ -5426,10 +5484,11 @@
           "summer_avg": 87.4,
           "winter_avg": 68.8,
           "models_used": 4,
-          "days_over_100": 16,
-          "days_over_110": 2,
+          "days_over_100": 27,
+          "days_over_110": 3,
           "annual_tmax": 88.7,
-          "annual_tmin": 69.1
+          "annual_tmin": 69.1,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -5508,10 +5567,11 @@
           "summer_avg": 92.0,
           "winter_avg": 71.3,
           "models_used": 4,
-          "days_over_100": 49,
-          "days_over_110": 6,
+          "days_over_100": 82,
+          "days_over_110": 10,
           "annual_tmax": 92.3,
-          "annual_tmin": 72.9
+          "annual_tmin": 72.9,
+          "day_count_years": 6
         }
       }
     },
@@ -5610,10 +5670,11 @@
           "summer_avg": 87.1,
           "winter_avg": 67.7,
           "models_used": 4,
-          "days_over_100": 20,
-          "days_over_110": 3,
+          "days_over_100": 33,
+          "days_over_110": 5,
           "annual_tmax": 89.0,
-          "annual_tmin": 67.2
+          "annual_tmin": 67.2,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -5692,10 +5753,11 @@
           "summer_avg": 91.7,
           "winter_avg": 70.2,
           "models_used": 4,
-          "days_over_100": 53,
-          "days_over_110": 8,
+          "days_over_100": 88,
+          "days_over_110": 13,
           "annual_tmax": 92.5,
-          "annual_tmin": 71.1
+          "annual_tmin": 71.1,
+          "day_count_years": 6
         }
       }
     },
@@ -5794,10 +5856,11 @@
           "summer_avg": 87.7,
           "winter_avg": 61.0,
           "models_used": 4,
-          "days_over_100": 9,
+          "days_over_100": 15,
           "days_over_110": 0,
           "annual_tmax": 84.3,
-          "annual_tmin": 66.1
+          "annual_tmin": 66.1,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -5876,10 +5939,11 @@
           "summer_avg": 91.7,
           "winter_avg": 63.8,
           "models_used": 4,
-          "days_over_100": 29,
+          "days_over_100": 48,
           "days_over_110": 1,
           "annual_tmax": 87.5,
-          "annual_tmin": 69.8
+          "annual_tmin": 69.8,
+          "day_count_years": 6
         }
       }
     },
@@ -5978,10 +6042,11 @@
           "summer_avg": 90.5,
           "winter_avg": 57.2,
           "models_used": 4,
-          "days_over_100": 64,
-          "days_over_110": 10,
+          "days_over_100": 107,
+          "days_over_110": 16,
           "annual_tmax": 88.8,
-          "annual_tmin": 58.7
+          "annual_tmin": 58.7,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -6060,10 +6125,11 @@
           "summer_avg": 94.8,
           "winter_avg": 61.3,
           "models_used": 4,
-          "days_over_100": 84,
-          "days_over_110": 28,
+          "days_over_100": 141,
+          "days_over_110": 47,
           "annual_tmax": 92.8,
-          "annual_tmin": 63.9
+          "annual_tmin": 63.9,
+          "day_count_years": 6
         }
       }
     },
@@ -6165,7 +6231,8 @@
           "days_over_100": 0,
           "days_over_110": 0,
           "annual_tmax": 73.4,
-          "annual_tmin": 53.9
+          "annual_tmin": 53.9,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -6244,10 +6311,11 @@
           "summer_avg": 74.5,
           "winter_avg": 59.4,
           "models_used": 4,
-          "days_over_100": 1,
+          "days_over_100": 2,
           "days_over_110": 0,
           "annual_tmax": 77.5,
-          "annual_tmin": 58.0
+          "annual_tmin": 58.0,
+          "day_count_years": 6
         }
       }
     },
@@ -6346,10 +6414,11 @@
           "summer_avg": 88.8,
           "winter_avg": 50.4,
           "models_used": 4,
-          "days_over_100": 51,
-          "days_over_110": 14,
+          "days_over_100": 85,
+          "days_over_110": 23,
           "annual_tmax": 83.4,
-          "annual_tmin": 54.7
+          "annual_tmin": 54.7,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -6428,10 +6497,11 @@
           "summer_avg": 94.6,
           "winter_avg": 53.9,
           "models_used": 4,
-          "days_over_100": 73,
-          "days_over_110": 33,
+          "days_over_100": 122,
+          "days_over_110": 55,
           "annual_tmax": 88.2,
-          "annual_tmin": 60.1
+          "annual_tmin": 60.1,
+          "day_count_years": 6
         }
       }
     },
@@ -6530,10 +6600,11 @@
           "summer_avg": 83.2,
           "winter_avg": 46.6,
           "models_used": 4,
-          "days_over_100": 9,
-          "days_over_110": 0,
+          "days_over_100": 15,
+          "days_over_110": 1,
           "annual_tmax": 76.9,
-          "annual_tmin": 54.5
+          "annual_tmin": 54.5,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -6612,10 +6683,11 @@
           "summer_avg": 88.1,
           "winter_avg": 48.5,
           "models_used": 4,
-          "days_over_100": 26,
-          "days_over_110": 3,
+          "days_over_100": 43,
+          "days_over_110": 6,
           "annual_tmax": 80.4,
-          "annual_tmin": 58.1
+          "annual_tmin": 58.1,
+          "day_count_years": 6
         }
       }
     },
@@ -6714,10 +6786,11 @@
           "summer_avg": 79.3,
           "winter_avg": 37.9,
           "models_used": 4,
-          "days_over_100": 5,
+          "days_over_100": 9,
           "days_over_110": 0,
           "annual_tmax": 70.7,
-          "annual_tmin": 48.5
+          "annual_tmin": 48.5,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -6796,10 +6869,11 @@
           "summer_avg": 84.9,
           "winter_avg": 40.8,
           "models_used": 4,
-          "days_over_100": 16,
-          "days_over_110": 2,
+          "days_over_100": 27,
+          "days_over_110": 3,
           "annual_tmax": 74.6,
-          "annual_tmin": 52.7
+          "annual_tmin": 52.7,
+          "day_count_years": 6
         }
       }
     },
@@ -6898,10 +6972,11 @@
           "summer_avg": 78.0,
           "winter_avg": 38.1,
           "models_used": 4,
-          "days_over_100": 4,
+          "days_over_100": 6,
           "days_over_110": 0,
           "annual_tmax": 69.7,
-          "annual_tmin": 47.7
+          "annual_tmin": 47.7,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -6980,10 +7055,11 @@
           "summer_avg": 83.9,
           "winter_avg": 40.8,
           "models_used": 4,
-          "days_over_100": 12,
-          "days_over_110": 2,
+          "days_over_100": 20,
+          "days_over_110": 3,
           "annual_tmax": 73.5,
-          "annual_tmin": 52.3
+          "annual_tmin": 52.3,
+          "day_count_years": 6
         }
       }
     },
@@ -7082,10 +7158,11 @@
           "summer_avg": 79.5,
           "winter_avg": 40.2,
           "models_used": 4,
-          "days_over_100": 5,
+          "days_over_100": 9,
           "days_over_110": 0,
           "annual_tmax": 72.0,
-          "annual_tmin": 49.5
+          "annual_tmin": 49.5,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -7164,10 +7241,11 @@
           "summer_avg": 85.5,
           "winter_avg": 42.8,
           "models_used": 4,
-          "days_over_100": 16,
-          "days_over_110": 2,
+          "days_over_100": 27,
+          "days_over_110": 4,
           "annual_tmax": 75.7,
-          "annual_tmin": 54.1
+          "annual_tmin": 54.1,
+          "day_count_years": 6
         }
       }
     },
@@ -7266,10 +7344,11 @@
           "summer_avg": 83.8,
           "winter_avg": 39.6,
           "models_used": 4,
-          "days_over_100": 17,
+          "days_over_100": 28,
           "days_over_110": 1,
           "annual_tmax": 74.3,
-          "annual_tmin": 51.5
+          "annual_tmin": 51.5,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -7348,10 +7427,11 @@
           "summer_avg": 89.4,
           "winter_avg": 42.1,
           "models_used": 4,
-          "days_over_100": 38,
-          "days_over_110": 8,
+          "days_over_100": 63,
+          "days_over_110": 14,
           "annual_tmax": 78.4,
-          "annual_tmin": 55.1
+          "annual_tmin": 55.1,
+          "day_count_years": 6
         }
       }
     },
@@ -7450,10 +7530,11 @@
           "summer_avg": 83.3,
           "winter_avg": 41.8,
           "models_used": 4,
-          "days_over_100": 13,
-          "days_over_110": 1,
+          "days_over_100": 21,
+          "days_over_110": 2,
           "annual_tmax": 74.7,
-          "annual_tmin": 52.7
+          "annual_tmin": 52.7,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -7532,10 +7613,11 @@
           "summer_avg": 88.7,
           "winter_avg": 44.5,
           "models_used": 4,
-          "days_over_100": 32,
-          "days_over_110": 4,
+          "days_over_100": 53,
+          "days_over_110": 6,
           "annual_tmax": 78.4,
-          "annual_tmin": 56.5
+          "annual_tmin": 56.5,
+          "day_count_years": 6
         }
       }
     },
@@ -7634,10 +7716,11 @@
           "summer_avg": 75.1,
           "winter_avg": 35.3,
           "models_used": 4,
-          "days_over_100": 6,
+          "days_over_100": 11,
           "days_over_110": 0,
           "annual_tmax": 67.0,
-          "annual_tmin": 41.4
+          "annual_tmin": 41.4,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -7716,10 +7799,11 @@
           "summer_avg": 81.0,
           "winter_avg": 39.5,
           "models_used": 4,
-          "days_over_100": 21,
-          "days_over_110": 2,
+          "days_over_100": 35,
+          "days_over_110": 3,
           "annual_tmax": 72.1,
-          "annual_tmin": 46.2
+          "annual_tmin": 46.2,
+          "day_count_years": 6
         }
       }
     },
@@ -7821,7 +7905,8 @@
           "days_over_100": 0,
           "days_over_110": 0,
           "annual_tmax": 72.4,
-          "annual_tmin": 52.7
+          "annual_tmin": 52.7,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -7900,10 +7985,11 @@
           "summer_avg": 74.8,
           "winter_avg": 57.6,
           "models_used": 4,
-          "days_over_100": 1,
+          "days_over_100": 2,
           "days_over_110": 0,
           "annual_tmax": 76.7,
-          "annual_tmin": 56.9
+          "annual_tmin": 56.9,
+          "day_count_years": 6
         }
       }
     },
@@ -8002,10 +8088,11 @@
           "summer_avg": 80.6,
           "winter_avg": 53.5,
           "models_used": 4,
-          "days_over_100": 28,
-          "days_over_110": 3,
+          "days_over_100": 47,
+          "days_over_110": 6,
           "annual_tmax": 80.8,
-          "annual_tmin": 53.4
+          "annual_tmin": 53.4,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -8084,10 +8171,11 @@
           "summer_avg": 86.3,
           "winter_avg": 56.6,
           "models_used": 4,
-          "days_over_100": 55,
-          "days_over_110": 14,
+          "days_over_100": 91,
+          "days_over_110": 23,
           "annual_tmax": 85.5,
-          "annual_tmin": 57.9
+          "annual_tmin": 57.9,
+          "day_count_years": 6
         }
       }
     },
@@ -8186,10 +8274,11 @@
           "summer_avg": 83.6,
           "winter_avg": 47.0,
           "models_used": 4,
-          "days_over_100": 9,
+          "days_over_100": 15,
           "days_over_110": 1,
           "annual_tmax": 76.8,
-          "annual_tmin": 54.6
+          "annual_tmin": 54.6,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -8268,10 +8357,11 @@
           "summer_avg": 88.9,
           "winter_avg": 49.1,
           "models_used": 4,
-          "days_over_100": 29,
-          "days_over_110": 3,
+          "days_over_100": 48,
+          "days_over_110": 5,
           "annual_tmax": 80.6,
-          "annual_tmin": 58.7
+          "annual_tmin": 58.7,
+          "day_count_years": 6
         }
       }
     },
@@ -8370,10 +8460,11 @@
           "summer_avg": 86.5,
           "winter_avg": 62.7,
           "models_used": 4,
-          "days_over_100": 13,
+          "days_over_100": 22,
           "days_over_110": 1,
           "annual_tmax": 85.9,
-          "annual_tmin": 64.6
+          "annual_tmin": 64.6,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -8452,10 +8543,11 @@
           "summer_avg": 90.9,
           "winter_avg": 65.1,
           "models_used": 4,
-          "days_over_100": 39,
-          "days_over_110": 3,
+          "days_over_100": 65,
+          "days_over_110": 5,
           "annual_tmax": 89.3,
-          "annual_tmin": 68.4
+          "annual_tmin": 68.4,
+          "day_count_years": 6
         }
       }
     },
@@ -8554,10 +8646,11 @@
           "summer_avg": 85.8,
           "winter_avg": 49.0,
           "models_used": 4,
-          "days_over_100": 17,
-          "days_over_110": 1,
+          "days_over_100": 28,
+          "days_over_110": 2,
           "annual_tmax": 79.1,
-          "annual_tmin": 57.3
+          "annual_tmin": 57.3,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -8636,10 +8729,11 @@
           "summer_avg": 90.6,
           "winter_avg": 51.1,
           "models_used": 4,
-          "days_over_100": 34,
-          "days_over_110": 5,
+          "days_over_100": 57,
+          "days_over_110": 9,
           "annual_tmax": 82.2,
-          "annual_tmin": 61.4
+          "annual_tmin": 61.4,
+          "day_count_years": 6
         }
       }
     },
@@ -8738,10 +8832,11 @@
           "summer_avg": 81.1,
           "winter_avg": 42.1,
           "models_used": 4,
-          "days_over_100": 7,
-          "days_over_110": 0,
+          "days_over_100": 11,
+          "days_over_110": 1,
           "annual_tmax": 73.8,
-          "annual_tmin": 51.4
+          "annual_tmin": 51.4,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -8820,10 +8915,11 @@
           "summer_avg": 86.5,
           "winter_avg": 44.5,
           "models_used": 4,
-          "days_over_100": 19,
-          "days_over_110": 2,
+          "days_over_100": 32,
+          "days_over_110": 4,
           "annual_tmax": 77.4,
-          "annual_tmin": 55.4
+          "annual_tmin": 55.4,
+          "day_count_years": 6
         }
       }
     },
@@ -8922,10 +9018,11 @@
           "summer_avg": 89.5,
           "winter_avg": 48.1,
           "models_used": 4,
-          "days_over_100": 44,
-          "days_over_110": 7,
+          "days_over_100": 74,
+          "days_over_110": 11,
           "annual_tmax": 82.3,
-          "annual_tmin": 57.1
+          "annual_tmin": 57.1,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -9004,10 +9101,11 @@
           "summer_avg": 94.1,
           "winter_avg": 50.4,
           "models_used": 4,
-          "days_over_100": 62,
-          "days_over_110": 24,
+          "days_over_100": 104,
+          "days_over_110": 40,
           "annual_tmax": 86.0,
-          "annual_tmin": 60.5
+          "annual_tmin": 60.5,
+          "day_count_years": 6
         }
       }
     },
@@ -9106,10 +9204,11 @@
           "summer_avg": 75.6,
           "winter_avg": 39.9,
           "models_used": 4,
-          "days_over_100": 8,
+          "days_over_100": 13,
           "days_over_110": 0,
           "annual_tmax": 75.9,
-          "annual_tmin": 39.4
+          "annual_tmin": 39.4,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -9188,10 +9287,11 @@
           "summer_avg": 80.0,
           "winter_avg": 44.0,
           "models_used": 4,
-          "days_over_100": 24,
-          "days_over_110": 2,
+          "days_over_100": 41,
+          "days_over_110": 3,
           "annual_tmax": 80.5,
-          "annual_tmin": 44.1
+          "annual_tmin": 44.1,
+          "day_count_years": 6
         }
       }
     },
@@ -9288,12 +9388,13 @@
         "2095": {
           "annual_avg": 49.3,
           "models_used": 4,
-          "days_over_100": 1,
+          "days_over_100": 2,
           "days_over_110": 0,
           "summer_avg": 72.2,
           "winter_avg": 25.0,
           "annual_tmax": 59.0,
-          "annual_tmin": 39.7
+          "annual_tmin": 39.7,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -9370,12 +9471,13 @@
         "2095": {
           "annual_avg": 54.5,
           "models_used": 4,
-          "days_over_100": 6,
-          "days_over_110": 0,
+          "days_over_100": 10,
+          "days_over_110": 1,
           "summer_avg": 78.1,
           "winter_avg": 30.7,
           "annual_tmax": 63.9,
-          "annual_tmin": 45.0
+          "annual_tmin": 45.0,
+          "day_count_years": 6
         }
       }
     },
@@ -9472,12 +9574,13 @@
         "2095": {
           "annual_avg": 61.2,
           "models_used": 4,
-          "days_over_100": 1,
+          "days_over_100": 2,
           "days_over_110": 0,
           "summer_avg": 79.9,
           "winter_avg": 42.4,
           "annual_tmax": 69.7,
-          "annual_tmin": 52.6
+          "annual_tmin": 52.6,
+          "day_count_years": 6
         }
       },
       "ssp585": {
@@ -9554,12 +9657,13 @@
         "2095": {
           "annual_avg": 65.2,
           "models_used": 4,
-          "days_over_100": 7,
+          "days_over_100": 12,
           "days_over_110": 0,
           "summer_avg": 84.9,
           "winter_avg": 45.3,
           "annual_tmax": 73.5,
-          "annual_tmin": 56.8
+          "annual_tmin": 56.8,
+          "day_count_years": 6
         }
       }
     },

@@ -31,6 +31,7 @@ log = logging.getLogger("heatdays")
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_FILE = os.path.join(HERE, "..", "apps", "climate-studio", "src", "data", "metro_temperature_projections.json")
 EE_PROJECT = os.getenv("EARTHENGINE_PROJECT", "josh-geo-the-second")
+DATA_END_YEAR = 2100  # NEX-GDDP-CMIP6 daily data stops here
 MODELS = ["ACCESS-CM2", "CMCC-ESM2", "MIROC6", "MRI-ESM2-0"]
 
 THRESH_100_K = (100 - 32) * 5 / 9 + 273.15
@@ -45,7 +46,10 @@ def compute_extra(lat, lon, scenario, decade, radius_km=50):
     """Real heat-day counts + seasonal means for one decade, model-averaged
     server-side → ONE getInfo. Returns only the fields EE could compute."""
     region = ee.Geometry.Point([lon, lat]).buffer(radius_km * 1000)
-    start, end = f"{decade}-01-01", f"{decade + 9}-12-31"
+    # NEX-GDDP-CMIP6 daily data ends in 2100, so the 2095 decade has 6 years, not 10.
+    end_year = min(decade + 9, DATA_END_YEAR)
+    nyears = end_year - decade + 1
+    start, end = f"{decade}-01-01", f"{end_year}-12-31"
     base = (ee.ImageCollection("NASA/GDDP-CMIP6")
             .filter(ee.Filter.date(start, end))
             .filter(ee.Filter.eq("scenario", scenario)))
@@ -73,9 +77,9 @@ def compute_extra(lat, lon, scenario, decade, radius_km=50):
 
     out = {}
     if stats.get("d100") is not None:
-        out["days_over_100"] = round(stats["d100"] / 10)
+        out["days_over_100"] = round(stats["d100"] / nyears)
     if stats.get("d110") is not None:
-        out["days_over_110"] = round(stats["d110"] / 10)
+        out["days_over_110"] = round(stats["d110"] / nyears)
     if stats.get("su") is not None:
         out["summer_avg"] = round(_k_to_f(stats["su"]), 1)
     if stats.get("wi") is not None:

@@ -255,6 +255,33 @@ Same rules as above. Each item was checked against the code and data before it w
   "vs 1995" instead of "vs 1995–2014".
   - Pass: each corrected string is asserted in one new test, and the factory risk filter is gone.
 
+### 6. Charts page and report (review of 2026-12-05)
+
+- [x] **2095 decade undercount.** The 2095 decade (2095–2104) runs past the end of
+  NEX-GDDP-CMIP6 (2100), but day counts are averaged as if 10 years existed, so every
+  day-count metric drops ~40% in 2095 (Phoenix days >100°F: 163 in 2085, 99 in 2095).
+  Average over the years that exist and recompute the 2095 values from CMIP6.
+  - Pass: for every metro, scenario and day-count metric, 2095 is computed over the
+    available years (recorded in the file), and the Charts page no longer drops at 2095.
+
+- [ ] **One scenario and year for the whole page.** The selector says RCP 4.5, but the
+  leaderboard, trajectory and humidity/wet-bulb columns use SSP5-8.5, and the report opens
+  at 2025 while the page is set to 2030. Make them follow the selector, or label what
+  can't (wet-bulb exists only for SSP5-8.5). Use SSP names throughout.
+  - Pass: switching scenario/year changes the leaderboard and report, or each fixed part
+    names its scenario; the report opens on the dashboard's scenario and year.
+
+- [ ] **Honest axes.** Days Over 100°F goes to −12; several charts start far above zero.
+  - Pass: no count axis goes below 0, and the trajectory chart shows the compared cities.
+
+- [ ] **Remove repeated charts.** Two aquifer charts of the same model, Precipitation plus a
+  Drought Index derived from it, and three wet-bulb views (one all zeros).
+  - Pass: one chart per dataset, asserted in a test.
+
+- [ ] **Report water wording.** "40% follows river flow. The rest (55% reservoir + 40%
+  imported + 5% groundwater)" reads as 140%.
+  - Pass: the shares in the sentence sum to 100% of total supply for every metro.
+
 ---
 
 ### Not in this list (deliberately)
@@ -272,6 +299,8 @@ Added after the close-out audit (each needs a product or method decision, not a 
 - Drought index: three different arbitrary formulas
   (`useDashboardPrecipitationCharts.ts`, `services/precipitation_drought.py`). The UI
   already says it is derived from precipitation. Unifying them is a design decision.
+- Heat score uses only wet-bulb, so dry heat (Phoenix, 105+ days >100°F) barely counts;
+  wildfire uses FEMA's exposure-driven risk percentile rather than the loss rate.
 - Resilience-score heuristics (`utils/resilienceScore.ts`, `utils/cityReport.ts`): these
   are documented weighting constants rather than fake measurements. They need a product
   call before changing.

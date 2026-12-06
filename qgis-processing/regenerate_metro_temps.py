@@ -41,6 +41,7 @@ OUT_FILE = os.path.join(HERE, "..", "apps", "climate-studio", "src", "data", "me
 PROGRESS_FILE = os.path.join(HERE, "metro_regen_progress.json")
 EE_PROJECT = os.getenv("EARTHENGINE_PROJECT", "josh-geo-the-second")
 
+DATA_END_YEAR = 2100  # NEX-GDDP-CMIP6 daily data stops here
 MODELS = ["ACCESS-CM2", "CMCC-ESM2", "MIROC6", "MRI-ESM2-0"]
 REAL_FIELDS = ("annual_tmax", "annual_tmin", "annual_avg", "models_used")
 BASELINE_FIELDS = ("avg_annual_tmax", "avg_annual_tmin", "avg_annual")
@@ -58,7 +59,10 @@ def compute_extra(lat, lon, scenario, decade, radius_km=50):
     SERVER-SIDE and each metric renamed before combining (this avoids the band
     collision that silently zeroed these fields before) → one getInfo."""
     region = ee.Geometry.Point([lon, lat]).buffer(radius_km * 1000)
-    start, end = f"{decade}-01-01", f"{decade + 9}-12-31"
+    # NEX-GDDP-CMIP6 daily data ends in 2100, so the 2095 decade has 6 years, not 10.
+    end_year = min(decade + 9, DATA_END_YEAR)
+    nyears = end_year - decade + 1
+    start, end = f"{decade}-01-01", f"{end_year}-12-31"
     base = (ee.ImageCollection("NASA/GDDP-CMIP6")
             .filter(ee.Filter.date(start, end))
             .filter(ee.Filter.eq("scenario", scenario)))
@@ -85,9 +89,9 @@ def compute_extra(lat, lon, scenario, decade, radius_km=50):
 
     out = {}
     if stats.get("d100") is not None:
-        out["days_over_100"] = round(stats["d100"] / 10)
+        out["days_over_100"] = round(stats["d100"] / nyears)
     if stats.get("d110") is not None:
-        out["days_over_110"] = round(stats["d110"] / 10)
+        out["days_over_110"] = round(stats["d110"] / nyears)
     if stats.get("su") is not None:
         out["summer_avg"] = round(_k_to_f(stats["su"]), 1)
     if stats.get("wi") is not None:

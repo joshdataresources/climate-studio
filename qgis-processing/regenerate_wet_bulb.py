@@ -39,6 +39,7 @@ OUT_FILE = os.path.join(HERE, "..", "apps", "climate-studio", "src", "data", "ex
 PROGRESS_FILE = os.path.join(HERE, "wet_bulb_progress.json")
 EE_PROJECT = os.getenv("EARTHENGINE_PROJECT", "josh-geo-the-second")
 
+DATA_END_YEAR = 2100  # NEX-GDDP-CMIP6 daily data stops here
 MODELS = ["ACCESS-CM2", "CMCC-ESM2", "MIROC6", "MRI-ESM2-0"]
 SCENARIO = "ssp585"  # high-emissions, matches the "danger zone" framing
 WB_THRESH_C = 31.0   # dangerous heat-stress wet-bulb threshold (°C)
@@ -65,7 +66,10 @@ def compute_decade(lat, lon, decade, scenario=SCENARIO, radius_km=50):
     """Real humidity + heat-day + wet-bulb-event metrics for one decade.
     Models averaged server-side → one getInfo. Returns only fields EE returned."""
     region = ee.Geometry.Point([lon, lat]).buffer(radius_km * 1000)
-    start, end = f"{decade}-01-01", f"{decade + 9}-12-31"
+    # NEX-GDDP-CMIP6 daily data ends in 2100, so the 2095 decade has 6 years, not 10.
+    end_year = min(decade + 9, DATA_END_YEAR)
+    nyears = end_year - decade + 1
+    start, end = f"{decade}-01-01", f"{end_year}-12-31"
     base = (ee.ImageCollection("NASA/GDDP-CMIP6")
             .filter(ee.Filter.date(start, end))
             .filter(ee.Filter.eq("scenario", scenario)))
@@ -102,11 +106,11 @@ def compute_decade(lat, lon, decade, scenario=SCENARIO, radius_km=50):
     if stats.get("ph") is not None:
         out["peak_humidity"] = round(stats["ph"])
     if stats.get("d95") is not None:
-        out["days_over_95F"] = round(stats["d95"] / 10)
+        out["days_over_95F"] = round(stats["d95"] / nyears)
     if stats.get("d100") is not None:
-        out["days_over_100F"] = round(stats["d100"] / 10)
+        out["days_over_100F"] = round(stats["d100"] / nyears)
     if stats.get("wb") is not None:
-        out["wet_bulb_events"] = round(stats["wb"] / 10)
+        out["wet_bulb_events"] = round(stats["wb"] / nyears)
     return out
 
 
