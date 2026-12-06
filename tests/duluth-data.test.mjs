@@ -36,7 +36,7 @@ await page.getByRole('tab', { name: /Duluth/ }).first().click()
 await page.waitForTimeout(1500)
 const header = await page.locator('h2', { hasText: 'Duluth' }).locator('xpath=..').innerText()
 const year = Number((header.match(/· (\d{4}) ·/) || [])[1])
-const scenario = /RCP 8\.5/.test(header) ? 'ssp585' : 'ssp245'
+const scenario = /SSP5-8\.5/.test(header) ? 'ssp585' : 'ssp245'
 const tile = await page.evaluate(() => {
   const s = [...document.querySelectorAll('span')].find(el => el.textContent.trim() === 'Annual avg')
   return s ? s.parentElement.innerText.replace(/\s+/g, ' ') : ''

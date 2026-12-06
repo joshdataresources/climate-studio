@@ -2,8 +2,8 @@ import { launchBrowser, createReporter, BASE_URL } from './lib/browser.mjs'
 import { readFileSync } from 'node:fs'
 
 /**
- * The dashboard's wet-bulb figures, peak humidity and resilience leaderboard are
- * SSP5-8.5 whatever scenario is selected, and the compare table turned a missing
+ * The dashboard's wet-bulb figures and peak humidity are SSP5-8.5 whatever scenario
+ * is selected (the leaderboard follows the scenario: dashboard-scenario-year.test.mjs), and the compare table turned a missing
  * value into "0" / "0%". Each must say SSP5-8.5, and a missing value must read "—".
  */
 const report = createReporter('Dashboard SSP5-8.5 figures say so')
@@ -20,7 +20,7 @@ report.ok('no chart is titled plain "Wet Bulb Events"', !/Wet Bulb Events(?! \(S
 const hasScatter = /Wet-Bulb Risk Over Time/.test(body)
 report.ok('wet-bulb scatter (if shown) says SSP5-8.5', !hasScatter || /Wet-Bulb Risk Over Time \(SSP5-8\.5\)/.test(body))
 const hasBoard = /Resilience leaderboard/.test(body)
-report.ok('resilience leaderboard (if shown) says SSP5-8.5', !hasBoard || /Resilience leaderboard · \d{4} · SSP5-8\.5/.test(body))
+report.ok('resilience leaderboard (if shown) names its scenario, SSP5-8.5 by default', !hasBoard || /Resilience leaderboard · \d{4}–\d{4} · SSP5-8\.5/.test(body))
 
 // Code path: a missing value is "—", not 0.
 const src = readFileSync(new URL('../apps/climate-studio/src/components/dashboard/LocationCompareView.tsx', import.meta.url), 'utf8')

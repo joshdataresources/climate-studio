@@ -37,7 +37,7 @@ export const LOW_SCENARIO_NOTE =
   'Scaled from SSP2-4.5 by the IPCC AR6 long-term warming ratio (1.8 °C / 2.7 °C); no SSP1-2.6 model runs for metros'
 
 export const SSP_LABELS: Record<SspScenario, string> = {
-  ssp126: 'RCP 2.6 (Low, scaled estimate)',
-  ssp245: 'RCP 4.5 (Moderate)',
-  ssp585: 'RCP 8.5 (High)',
+  ssp126: 'SSP1-2.6 (Low, scaled estimate)',
+  ssp245: 'SSP2-4.5 (Moderate)',
+  ssp585: 'SSP5-8.5 (High)',
 }

@@ -268,7 +268,7 @@ Same rules as above. Each item was checked against the code and data before it w
   RCP 4.5 while the leaderboard, trajectory, wet-bulb data and report use SSP5-8.5 only.
   - Pass: the map and dashboard open on RCP 8.5 / SSP5-8.5; a scenario in a shared link still wins.
 
-- [ ] **One scenario and year for the whole page.** The selector says RCP 4.5, but the
+- [x] **One scenario and year for the whole page.** The selector says RCP 4.5, but the
   leaderboard, trajectory and humidity/wet-bulb columns use SSP5-8.5, and the report opens
   at 2025 while the page is set to 2030. Make them follow the selector, or label what
   can't (wet-bulb exists only for SSP5-8.5). Use SSP names throughout.

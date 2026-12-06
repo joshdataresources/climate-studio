@@ -35,9 +35,9 @@ await page.locator('button[role="combobox"]').first().waitFor({ timeout: 30000 }
 const options = []
 await page.locator('button[role="combobox"]').first().click()
 for (const o of await page.getByRole('option').all()) options.push(await o.innerText())
-report.ok('the low option is labelled a scaled estimate', options.some(o => /RCP 2\.6.*scaled estimate/.test(o)), options.join(' | '))
+report.ok('the low option is labelled a scaled estimate', options.some(o => /SSP1-2\.6.*scaled estimate/.test(o)), options.join(' | '))
 report.ok('no option is labelled plain "RCP 2.6 (Low)"', !options.includes('RCP 2.6 (Low)'))
-await page.getByRole('option', { name: /RCP 2\.6/ }).click()
+await page.getByRole('option', { name: /SSP1-2\.6/ }).click()
 await page.waitForTimeout(1500)
 const note = page.locator('[data-testid="low-scenario-note"]').first()
 const noteText = (await note.count()) ? await note.innerText() : ''

@@ -277,7 +277,7 @@ const Dashboard: React.FC = () => {
             <div className="widget-container shrink-0 flex flex-col gap-4">
               {locationAnalysisControls}
             </div>
-            <ResilienceSection year={projectionYear} pinnedKeys={existingMetroKeys} />
+            <ResilienceSection year={projectionYear} scenario={scenario} pinnedKeys={existingMetroKeys} />
             <div className="widget-container py-12 text-center text-sm text-[var(--cs-text-tertiary)]">
               Choose a supported metro above to add it to the dashboard.
             </div>
@@ -293,7 +293,7 @@ const Dashboard: React.FC = () => {
               )}
             </div>
 
-            <ResilienceSection year={projectionYear} pinnedKeys={existingMetroKeys} />
+            <ResilienceSection year={projectionYear} scenario={scenario} pinnedKeys={existingMetroKeys} />
 
             {/* Only mount the active panel — hidden Radix tabs kept stale Recharts line layers alive */}
             {showCompare && activeTab === COMPARE_TAB && (

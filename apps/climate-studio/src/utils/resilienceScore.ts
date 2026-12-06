@@ -133,8 +133,21 @@ export interface MetroResilience {
 const round1 = (x: number) => Math.round(x * 10) / 10
 const cityKey = (name: string) => (name || '').split(',')[0].trim().toLowerCase()
 
-function snapDecade(year: number): number {
-  return RESILIENCE_DECADES.reduce((a, b) => (Math.abs(b - year) < Math.abs(a - year) ? b : a))
+/** The decade (2025 = 2025-2034, ...) that contains the year, clamped to the data. */
+export function snapDecade(year: number): number {
+  const first = RESILIENCE_DECADES[0], last = RESILIENCE_DECADES[RESILIENCE_DECADES.length - 1]
+  return Math.min(last, Math.max(first, first + Math.floor((year - first) / 10) * 10))
+}
+
+/** NEX-GDDP-CMIP6 daily data ends in 2100, so the last decade is 2095-2100. */
+export function decadeRangeLabel(decade: number): string {
+  return `${decade}–${Math.min(decade + 9, 2100)}`
+}
+
+/** The index has SSP2-4.5 and SSP5-8.5 heat sources only. The dashboard's low
+ *  scenario (SSP1-2.6) has no index, so it is shown under SSP2-4.5 and labelled. */
+export function toResilienceScenario(scenario: string): ResilienceScenario {
+  return scenario === 'ssp585' ? 'ssp585' : 'ssp245'
 }
 
 function norm(x: number, lo: number, hi: number): number {

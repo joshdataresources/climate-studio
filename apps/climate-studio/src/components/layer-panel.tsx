@@ -13,9 +13,9 @@ import { WaveIcon, HeatIcon, MountainIcon, WeatherIcon, DropIcon, PopulationIcon
 import { useTheme } from "../contexts/ThemeContext"
 
 const scenarioOptions = [
-  { value: "rcp26", label: "RCP 2.6 (Low)" },
-  { value: "rcp45", label: "RCP 4.5 (Moderate)" },
-  { value: "rcp85", label: "RCP 8.5 (High)" },
+  { value: "rcp26", label: "SSP1-2.6 (Low)" },
+  { value: "rcp45", label: "SSP2-4.5 (Moderate)" },
+  { value: "rcp85", label: "SSP5-8.5 (High)" },
 ]
 
 const resolutionOptions = [

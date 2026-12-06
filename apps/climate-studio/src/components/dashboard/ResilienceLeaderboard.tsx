@@ -8,6 +8,11 @@ import {
   metroTrajectory,
   RESILIENCE_DECADES,
   DEFAULT_WEIGHTS,
+  snapDecade,
+  decadeRangeLabel,
+  toResilienceScenario,
+  RESILIENCE_SCENARIOS,
+  type ResilienceScenario,
   type ResilienceWeights,
   type MetroResilience,
 } from '../../utils/resilienceScore'
@@ -19,6 +24,8 @@ const SERIES_COLORS = ['#437efc', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444']
 // Score bands are semantic (good / moderate / exposed) → tone tokens.
 const barColor = (s: number) =>
   s >= 66 ? 'var(--cs-tone-emerald-text)' : s >= 40 ? 'var(--cs-tone-amber-text)' : 'var(--cs-tone-red-text)'
+
+const shortName = (s: ResilienceScenario) => RESILIENCE_SCENARIOS.find(x => x.id === s)?.short ?? s
 
 interface DimSlider {
   key: 'heat' | 'water' | 'fire' | 'flood'
@@ -39,6 +46,9 @@ interface LeaderboardRow {
 
 interface LeaderboardCardProps {
   year: number
+  scenario: ResilienceScenario
+  /** Set when the page's scenario has no index and SSP2-4.5 is shown instead. */
+  substituted: boolean
   ranked: MetroResilience[]
   topN: number
   /** Metro keys that must appear even when ranked below topN (with their true rank). */
@@ -47,7 +57,7 @@ interface LeaderboardCardProps {
   setWeights: React.Dispatch<React.SetStateAction<ResilienceWeights>>
 }
 
-function ResilienceLeaderboardCard({ year, ranked, topN, pinnedKeys, weights, setWeights }: LeaderboardCardProps) {
+function ResilienceLeaderboardCard({ year, scenario, substituted, ranked, topN, pinnedKeys, weights, setWeights }: LeaderboardCardProps) {
   const [reportKey, setReportKey] = useState<string | null>(null)
   // topN is the TOTAL row budget: pinned metros ranked below the cutoff take
   // their seats from the top of the list (e.g. 3 pinned below → top 7 + 3).
@@ -98,10 +108,17 @@ function ResilienceLeaderboardCard({ year, ranked, topN, pinnedKeys, weights, se
   return (
     <>
     <div className="widget-container flex h-full flex-col">
-      <h4 className="widget-title shrink-0">Resilience leaderboard · {year} · SSP5-8.5</h4>
+      <h4 className="widget-title shrink-0" data-testid="leaderboard-title">
+        Resilience leaderboard · {decadeRangeLabel(snapDecade(year))} · {shortName(scenario)}
+      </h4>
       <p className="mb-2 shrink-0 text-xs text-[var(--cs-text-tertiary)]">
         Composite of heat, water, fire, flood + adaptive capacity · 0–100, higher = more resilient
       </p>
+      {substituted && (
+        <p className="mb-2 shrink-0 text-[11px] leading-snug text-[var(--cs-text-tertiary)]" data-testid="leaderboard-scenario-note">
+          No resilience index for SSP1-2.6 (there are no SSP1-2.6 heat projections); shown under SSP2-4.5.
+        </p>
+      )}
 
       <div className="grid flex-1 gap-4 md:grid-cols-2">
         <div className="space-y-2">
@@ -177,7 +194,7 @@ function ResilienceLeaderboardCard({ year, ranked, topN, pinnedKeys, weights, se
       </div>
     </div>
     {reportKey && (
-      <CityReportModal metroKey={reportKey} year={year} weights={weights} onClose={() => setReportKey(null)} />
+      <CityReportModal metroKey={reportKey} year={year} scenario={scenario} weights={weights} onClose={() => setReportKey(null)} />
     )}
     </>
   )
@@ -185,12 +202,13 @@ function ResilienceLeaderboardCard({ year, ranked, topN, pinnedKeys, weights, se
 
 interface TrajectoryCardProps {
   ranked: MetroResilience[]
+  scenario: ResilienceScenario
   weights: ResilienceWeights
   /** Metro keys to plot. Defaults to the current top 5. */
   trajectoryKeys?: string[]
 }
 
-function ResilienceTrajectoryCard({ ranked, weights, trajectoryKeys }: TrajectoryCardProps) {
+function ResilienceTrajectoryCard({ ranked, scenario, weights, trajectoryKeys }: TrajectoryCardProps) {
   const { data, series } = useMemo(() => {
     const picks = trajectoryKeys?.length
       ? ranked.filter(m => trajectoryKeys.includes(m.metroKey))
@@ -205,7 +223,7 @@ function ResilienceTrajectoryCard({ ranked, weights, trajectoryKeys }: Trajector
     const traj: Record<string, Record<number, number>> = {}
     for (const m of picks) {
       if (!traj[m.metroKey]) traj[m.metroKey] = {}
-      for (const t of metroTrajectory(m.metroKey, weights)) traj[m.metroKey][t.year] = t.composite
+      for (const t of metroTrajectory(m.metroKey, weights, scenario)) traj[m.metroKey][t.year] = t.composite
     }
 
     const data: ChartDataPoint[] = RESILIENCE_DECADES.map(y => {
@@ -215,7 +233,7 @@ function ResilienceTrajectoryCard({ ranked, weights, trajectoryKeys }: Trajector
     })
 
     return { data, series }
-  }, [ranked, trajectoryKeys, weights])
+  }, [ranked, scenario, trajectoryKeys, weights])
 
   return (
     <DashboardChart
@@ -226,7 +244,7 @@ function ResilienceTrajectoryCard({ ranked, weights, trajectoryKeys }: Trajector
       series={series}
       fitYDomain
       yClamp={[0, 100]}
-      source="Climate Studio · NEX-GDDP-CMIP6 (SSP5-8.5) + illustrative river model + FEMA NRI"
+      source={`Climate Studio · NEX-GDDP-CMIP6 (${shortName(scenario)}${scenario === 'ssp585' ? '' : ', heat scaled from SSP5-8.5 wet-bulb'}) + illustrative river model + FEMA NRI`}
       chartId="resilience-trajectory"
     />
   )
@@ -234,6 +252,8 @@ function ResilienceTrajectoryCard({ ranked, weights, trajectoryKeys }: Trajector
 
 export interface ResilienceSectionProps {
   year?: number
+  /** The page's scenario (ssp126 | ssp245 | ssp585). */
+  scenario?: string
   topN?: number
   /** Metro keys that must appear in the list even below topN (true rank shown). */
   pinnedKeys?: string[]
@@ -247,21 +267,25 @@ export interface ResilienceSectionProps {
  * state, so slider changes re-rank the leaderboard and redraw the trajectory
  * together. DashboardChart supplies its own widget-container — don't wrap it.
  */
-export function ResilienceSection({ year = 2055, topN = 10, pinnedKeys, trajectoryKeys }: ResilienceSectionProps) {
+export function ResilienceSection({ year = 2055, scenario: pageScenario = 'ssp585', topN = 10, pinnedKeys, trajectoryKeys }: ResilienceSectionProps) {
   const [weights, setWeights] = useState<ResilienceWeights>({ ...DEFAULT_WEIGHTS })
-  const ranked = useMemo(() => rankMetros(year, weights), [year, weights])
+  const scenario = toResilienceScenario(pageScenario)
+  const substituted = pageScenario !== scenario
+  const ranked = useMemo(() => rankMetros(year, weights, scenario), [year, weights, scenario])
 
   return (
     <div className="grid items-stretch gap-4 lg:grid-cols-2">
       <ResilienceLeaderboardCard
         year={year}
+        scenario={scenario}
+        substituted={substituted}
         ranked={ranked}
         topN={topN}
         pinnedKeys={pinnedKeys}
         weights={weights}
         setWeights={setWeights}
       />
-      <ResilienceTrajectoryCard ranked={ranked} weights={weights} trajectoryKeys={trajectoryKeys} />
+      <ResilienceTrajectoryCard ranked={ranked} scenario={scenario} weights={weights} trajectoryKeys={trajectoryKeys} />
     </div>
   )
 }

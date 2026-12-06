@@ -18,6 +18,7 @@ import {
   compositeEnvelope,
   scenarioHeatFactor,
   scenarioLabel,
+  decadeRangeLabel,
   RESILIENCE_DECADES,
   RESILIENCE_SCENARIO,
   RESILIENCE_SCENARIOS,
@@ -318,6 +319,7 @@ export function buildCityReportHtml(
   const rec = nri[metroKey] || {}
   const b = bandOf(r.composite)
   const ranked = rankMetros(r.year, weights, scenario)
+  const period = decadeRangeLabel(r.year)
   const rank = ranked.findIndex(m => m.metroKey === metroKey) + 1
   const total = ranked.length
   const scen = RESILIENCE_SCENARIOS.find(s => s.id === scenario)
@@ -330,10 +332,10 @@ export function buildCityReportHtml(
   const medianNow = compositeEnvelope(weights, scenario).find(e => e.year === r.year)?.median ?? null
   const narrative =
     b.key === 'good'
-      ? `holds up well across the modeled hazards in ${r.year}.`
+      ? `holds up well across the modeled hazards in ${period}.`
       : b.key === 'mod'
-        ? `carries moderate exposure in ${r.year}. Some dimensions are strong, others strained.`
-        : `is heavily exposed across multiple hazards in ${r.year}.`
+        ? `carries moderate exposure in ${period}. Some dimensions are strong, others strained.`
+        : `is heavily exposed across multiple hazards in ${period}.`
   const wNote = `heat ${weights.heat} · water ${weights.water} · fire ${weights.fire} · flood ${weights.flood} · ` +
     `${Math.round((1 - weights.capacityShare) * 100)}:${Math.round(weights.capacityShare * 100)} exposure:capacity`
   const heatMethod = scenario === 'ssp585'
@@ -343,7 +345,7 @@ export function buildCityReportHtml(
     ? `Composite goes from <strong>${Math.round(first.composite)}</strong> in ${first.year} to <strong>${Math.round(last.composite)}</strong> in ${last.year} (${signed(last.composite - first.composite)}). ` +
       `Heat goes from ${fmt(first.heat)} to ${fmt(last.heat)} and water from ${fmt(first.water)} to ${fmt(last.water)}.` +
       (medianNow != null
-        ? ` In ${r.year} it sits ${Math.abs(Math.round(r.composite - medianNow)) < 1 ? 'right at' : `${Math.abs(Math.round(r.composite - medianNow))} points ${r.composite > medianNow ? 'above' : 'below'}`} the median metro (${Math.round(medianNow)}).`
+        ? ` In ${period} it sits ${Math.abs(Math.round(r.composite - medianNow)) < 1 ? 'right at' : `${Math.abs(Math.round(r.composite - medianNow))} points ${r.composite > medianNow ? 'above' : 'below'}`} the median metro (${Math.round(medianNow)}).`
         : '')
     : ''
 
@@ -352,7 +354,7 @@ export function buildCityReportHtml(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Resilience report: ${esc(r.name)} (${r.year}, ${esc(scenShort)})</title>
+<title>Resilience report: ${esc(r.name)} (${period}, ${esc(scenShort)})</title>
 <style>
   :root{--ink:#101728;--muted:#6b7280;--faint:#9aa1ac;--line:#e9eaed;--bg:#f4f5f7}
   *{box-sizing:border-box}
@@ -422,7 +424,7 @@ export function buildCityReportHtml(
   <div class="title">${esc(r.name)}</div>
   <div class="subtitle">
     ${r.county ? `<span class="item">${ICON_PIN}${esc(r.county)} County${rec.state ? ', ' + esc(rec.state) : ''}</span>` : ''}
-    <span class="item">${ICON_CAL}Projection year ${r.year} · ${esc(scenarioLabel(scenario))}</span>
+    <span class="item">${ICON_CAL}Projection decade ${period} · ${esc(scenarioLabel(scenario))}</span>
   </div>
 
   <div class="pills">
@@ -465,7 +467,7 @@ export function buildCityReportHtml(
 
   <div class="chips">
     <span class="chip"><div class="lab">Scenario</div><div class="val">${esc(scenShort)}</div></span>
-    <span class="chip"><div class="lab">Projection year</div><div class="val">${r.year}</div></span>
+    <span class="chip"><div class="lab">Projection decade</div><div class="val">${period}</div></span>
     <span class="chip"><div class="lab">Metros compared</div><div class="val">${total}</div></span>
     <span class="chip"><div class="lab">Generated</div><div class="val">${generated}</div></span>
   </div>
