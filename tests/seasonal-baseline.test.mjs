@@ -46,9 +46,10 @@ const tile = await page.evaluate(() => {
   const s = [...document.querySelectorAll('span')].find(el => el.textContent.trim() === 'Winter Δ')
   return s ? s.parentElement.innerText.replace(/\s+/g, ' ') : ''
 })
-const decades = Object.keys(sf.projections.ssp245).map(Number)
+// The dashboard opens on SSP5-8.5 (see default-scenario.test.mjs).
+const decades = Object.keys(sf.projections.ssp585).map(Number)
 const nearest = decades.reduce((a, b) => (Math.abs(b - year) < Math.abs(a - year) ? b : a))
-const want = sf.projections.ssp245[String(nearest)].winter_avg - sf.baseline_1995_2014.winter_avg
+const want = sf.projections.ssp585[String(nearest)].winter_avg - sf.baseline_1995_2014.winter_avg
 const shown = Number((tile.match(/([+-]?\d+\.\d)°F/) || [])[1])
 report.ok(`San Francisco Winter Δ tile for ${year} matches the file (${want.toFixed(1)} °F)`, Math.abs(shown - want) < 0.06, tile)
 await browser.close()

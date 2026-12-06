@@ -264,6 +264,10 @@ Same rules as above. Each item was checked against the code and data before it w
   - Pass: for every metro, scenario and day-count metric, 2095 is computed over the
     available years (recorded in the file), and the Charts page no longer drops at 2095.
 
+- [x] **Default scenario SSP5-8.5.** (Asked for on 2026-12-05.) The app opened on
+  RCP 4.5 while the leaderboard, trajectory, wet-bulb data and report use SSP5-8.5 only.
+  - Pass: the map and dashboard open on RCP 8.5 / SSP5-8.5; a scenario in a shared link still wins.
+
 - [ ] **One scenario and year for the whole page.** The selector says RCP 4.5, but the
   leaderboard, trajectory and humidity/wet-bulb columns use SSP5-8.5, and the report opens
   at 2025 while the page is set to 2030. Make them follow the selector, or label what

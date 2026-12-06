@@ -138,7 +138,9 @@ const getInitialActiveLayers = (): ClimateLayerId[] => {
 };
 
 export const ClimateProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
-  const [scenario, setScenario] = useState<string>('rcp45');
+  // Opens on the high-emissions scenario: several datasets (wet-bulb, resilience
+  // trajectory) exist only for SSP5-8.5, so this keeps the page on one scenario.
+  const [scenario, setScenario] = useState<string>('rcp85');
   const [projectionYear, setProjectionYear] = useState<number>(2030);
   const [seaLevelFeet, setSeaLevelFeet] = useState<number>(3);
   const [analysisDate, setAnalysisDate] = useState<string>(getDefaultAnalysisDate());
