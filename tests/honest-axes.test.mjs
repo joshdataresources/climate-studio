@@ -24,12 +24,12 @@ const charts = await page.evaluate(() => {
   return out
 })
 const names = Object.keys(charts)
-report.ok(`charts expose their axis (${names.length} found)`, names.length >= 8, names.join(' | '))
+report.ok(`charts expose their axis (${names.length} found)`, names.length >= 6, names.join(' | '))
 
 const negative = names.filter(n => charts[n].min < 0 && !/Anomaly/.test(n)).map(n => `${n} ${charts[n].min}`)
 report.ok('no count or temperature axis goes below 0', negative.length === 0, negative.join(', '))
 
-const zeroBased = ['Temperature Anomaly', 'Days Over 100°F', 'Wet Bulb Events (SSP5-8.5)', 'Precipitation', 'Drought Index', 'Aquifer Storage']
+const zeroBased = ['Temperature Anomaly', 'Days Over 100°F', 'Precipitation', 'Aquifer Storage']
 for (const t of zeroBased) {
   if (!charts[t]) { report.ok(`${t} is on the page`, false, 'not found'); continue }
   report.ok(`${t} axis starts at 0 (${charts[t].min})`, charts[t].min === 0)

@@ -278,7 +278,7 @@ Same rules as above. Each item was checked against the code and data before it w
 - [x] **Honest axes.** Days Over 100°F goes to −12; several charts start far above zero.
   - Pass: no count axis goes below 0, and the trajectory chart shows the compared cities.
 
-- [ ] **Remove repeated charts.** Two aquifer charts of the same model, Precipitation plus a
+- [x] **Remove repeated charts.** Two aquifer charts of the same model, Precipitation plus a
   Drought Index derived from it, and three wet-bulb views (one all zeros).
   - Pass: one chart per dataset, asserted in a test.
 

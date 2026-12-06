@@ -9,18 +9,15 @@ import {
   buildMultiCitySummerSeries,
   buildMultiCityWinterSeries,
   buildMultiCityDaysOver100Series,
-  buildMultiCityWetBulbSeries,
   buildTemperatureTrajectory,
   buildTemperatureAnomalySeries,
   buildSummerTemperatureSeries,
   buildWinterTemperatureSeries,
   buildDaysOver100Series,
-  buildWetBulbSeries,
   PROJECTION_YEARS,
 } from '../../utils/metroChartData'
 import {
   buildWetBulbBubbleChart,
-  buildAquiferDepletionBubbleChart,
 } from '../../utils/scatterChartData'
 import {
   PRECIP_DROUGHT_SOURCE,
@@ -43,7 +40,6 @@ const WINTER_COLOR = '#3b82f6'
 const HEAT_COLOR = '#eab308'
 const WET_BULB_COLOR = '#8b5cf6'
 const PRECIP_COLOR = '#8b5cf6'
-const DROUGHT_COLOR = '#f59e0b'
 const AQUIFER_COLOR = '#0891b2'
 
 interface LocationMultiCityChartsProps {
@@ -56,7 +52,7 @@ interface LocationMultiCityChartsProps {
   showBaselines?: boolean
 }
 
-/** Climate charts grid — temperature, wet bulb, precipitation & drought. */
+/** Climate charts grid: temperature, heat days, wet-bulb risk, precipitation, aquifer storage. */
 export function LocationMultiCityCharts({
   locations,
   scenario,
@@ -133,13 +129,7 @@ export function LocationMultiCityCharts({
     [chartMetros, scenario]
   )
 
-  const wetBulbChart = useMemo(
-    () => buildMultiCityWetBulbSeries(chartMetros),
-    [chartMetros]
-  )
-
   const precipChart = eeCharts.precipitation
-  const droughtChart = eeCharts.drought
 
   const aquiferCompare = useMemo(
     () => buildMultiCityAquiferStorageSeries(locations),
@@ -148,11 +138,6 @@ export function LocationMultiCityCharts({
 
   const wetBulbBubbles = useMemo(
     () => buildWetBulbBubbleChart(locations, WET_BULB_COLOR),
-    [locations]
-  )
-
-  const aquiferBubbles = useMemo(
-    () => buildAquiferDepletionBubbleChart(locations, AQUIFER_COLOR),
     [locations]
   )
 
@@ -177,7 +162,6 @@ export function LocationMultiCityCharts({
     if (compareMode || !withBaselines || trajectories.length !== 1) return null
     const { points } = trajectories[0]
     const baselinePrecip = singleCityBaselines?.baselinePrecip
-    const baselineDrought = singleCityBaselines?.baselineDrought
 
     const precip = PROJECTION_YEARS.flatMap(year => {
       const point = points.find(p => p.year === year)
@@ -185,19 +169,7 @@ export function LocationMultiCityCharts({
       return [{ year, precip: point.precipitationMm, baseline: baselinePrecip }]
     })
 
-    const drought = PROJECTION_YEARS.flatMap(year => {
-      const point = points.find(p => p.year === year)
-      if (point?.droughtIndex == null) return []
-      return [
-        {
-          year,
-          droughtIndex: point.droughtIndex,
-          ...(baselineDrought != null ? { baseline: baselineDrought } : {}),
-        },
-      ]
-    })
-
-    return { precip, drought }
+    return { precip }
   }, [compareMode, withBaselines, trajectories, singleCityBaselines])
 
   const singleCityCharts = useMemo(() => {
@@ -213,17 +185,11 @@ export function LocationMultiCityCharts({
       summer: buildSummerTemperatureSeries(temperature, scenario),
       winter: buildWinterTemperatureSeries(temperature, scenario),
       days100: buildDaysOver100Series(temperature, scenario, metro.wetBulb ?? null),
-      wetBulb: metro.wetBulb ? buildWetBulbSeries(metro.wetBulb) : [],
       precip: singleCityEeCharts?.precip ?? [],
-      drought: singleCityEeCharts?.drought ?? [],
     }
   }, [compareMode, withBaselines, chartMetros, scenario, locations, singleCityEeCharts])
 
-  const hasWetBulbChart = wetBulbChart.series.some(s =>
-    wetBulbChart.data.some(row => typeof row[s.key] === 'number')
-  )
   const hasPrecipCompare = precipChart.data.length > 0 && precipChart.series.length > 0
-  const hasDroughtCompare = droughtChart.data.length > 0 && droughtChart.series.length > 0
   const hasAquiferCompare = aquiferCompare.data.length > 0 && aquiferCompare.series.length > 0
 
   const compareSubtitle = compareMode
@@ -233,8 +199,7 @@ export function LocationMultiCityCharts({
   if (
     compareMode &&
     annualChart.data.length === 0 &&
-    !hasPrecipCompare &&
-    !hasDroughtCompare
+    !hasPrecipCompare
   ) {
     return null
   }
@@ -250,7 +215,7 @@ export function LocationMultiCityCharts({
           title="Wet-Bulb Risk Over Time (SSP5-8.5)"
           subtitle={
             wetBulbBubbles.metric === 'wetbulb'
-              ? 'Wet-bulb temp on the hottest summer days — how close each decade gets to the 88°F danger line'
+              ? 'Wet-bulb temp on the hottest summer days vs the 88°F danger line · bubble size = days/yr over 31°C wet-bulb'
               : 'Avg summer relative humidity by decade · bubble size = dangerous wet-bulb events/yr'
           }
           source="NASA NEX-GDDP-CMIP6 SSP5-8.5 · Stull wet-bulb"
@@ -272,25 +237,11 @@ export function LocationMultiCityCharts({
           }
         />
       )}
-      {aquiferBubbles.points.length > 0 && (
-        <DashboardScatterChart
-          title="Aquifer Depletion Over Time"
-          subtitle="Share of 2025 storage lost · bubble size = remaining storage volume"
-          source={AQUIFER_SOURCE}
-          points={aquiferBubbles.points}
-          series={aquiferBubbles.series}
-          xLabel="year"
-          yLabel="% lost"
-          xTicks={[2025, 2045, 2065, 2085]}
-          formatX={v => String(Math.round(v))}
-          formatY={v => `${Math.round(v)}%`}
-        />
-      )}
     </>
   )
 
   if (singleCityCharts && withBaselines) {
-    const { loc, annual, anomaly, summer, winter, days100, wetBulb, precip, drought } = singleCityCharts
+    const { loc, annual, anomaly, summer, winter, days100, precip } = singleCityCharts
 
     return (
       <div
@@ -366,25 +317,6 @@ export function LocationMultiCityCharts({
             ]}
           />
         )}
-        {wetBulb.length > 0 && (
-          <DashboardChart
-            chartId={`${loc.metroKey}-wetbulb`}
-            title="Wet Bulb Events (SSP5-8.5)"
-            zeroBased
-            subtitle={
-              wetBulb.some(row => (row.events as number) > 0)
-                ? 'Days/yr over 31°C wet-bulb vs baseline'
-                : 'No dangerous wet-bulb days (>31°C) projected for this metro'
-            }
-            yAxisLabel="events"
-            data={wetBulb}
-            yClamp={[0, 365]}
-            series={[
-              { key: 'events', label: 'Events', color: WET_BULB_COLOR },
-              { key: 'baseline', label: 'Baseline', color: BASELINE_COLOR, dashed: true },
-            ]}
-          />
-        )}
         {precip.length > 0 && (
           <DashboardChart
             chartId={`${loc.metroKey}-precip`}
@@ -397,32 +329,6 @@ export function LocationMultiCityCharts({
             series={[
               { key: 'precip', label: 'Projected', color: PRECIP_COLOR },
               { key: 'baseline', label: '2025 baseline', color: BASELINE_COLOR, dashed: true },
-            ]}
-          />
-        )}
-        {drought.length > 0 && (
-          <DashboardChart
-            chartId={`${loc.metroKey}-drought`}
-            title="Drought Index"
-            zeroBased
-            subtitle="Higher = drier · derived from precipitation"
-            yAxisLabel="index (0–10)"
-            source={PRECIP_DROUGHT_SOURCE}
-            data={drought}
-            fitYDomain
-            yClamp={[0, 10]}
-            series={[
-              { key: 'droughtIndex', label: 'Drought index', color: DROUGHT_COLOR },
-              ...(drought[0]?.baseline != null
-                ? [
-                    {
-                      key: 'baseline',
-                      label: 'Baseline',
-                      color: BASELINE_COLOR,
-                      dashed: true,
-                    },
-                  ]
-                : []),
             ]}
           />
         )}
@@ -505,18 +411,6 @@ export function LocationMultiCityCharts({
           series={daysOver100Chart.series}
         />
       )}
-      {hasWetBulbChart && (
-        <DashboardChart
-          chartId={`compare-wetbulb`}
-          title="Wet Bulb Events (SSP5-8.5)"
-          zeroBased
-          subtitle={compareSubtitle ?? 'Days/yr over 31°C wet-bulb'}
-          yAxisLabel="events"
-          data={wetBulbChart.data}
-          series={wetBulbChart.series}
-          yClamp={[0, 365]}
-        />
-      )}
       {compareMode && hasPrecipCompare && (
         <DashboardChart
           chartId={`compare-precip`}
@@ -527,20 +421,6 @@ export function LocationMultiCityCharts({
           source={PRECIP_DROUGHT_SOURCE}
           data={precipChart.data}
           series={precipChart.series}
-        />
-      )}
-      {compareMode && hasDroughtCompare && (
-        <DashboardChart
-          chartId={`compare-drought`}
-          title="Drought Index"
-          zeroBased
-          subtitle={compareMode ? 'Higher = drier' : `${cityLabels} · higher = drier`}
-          yAxisLabel="index (0–10)"
-          source={PRECIP_DROUGHT_SOURCE}
-          data={droughtChart.data}
-          series={droughtChart.series}
-          fitYDomain
-          yClamp={[0, 10]}
         />
       )}
       {compareMode && hasAquiferCompare && (

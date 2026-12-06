@@ -39,7 +39,7 @@ export function LocationCompareView({
         winterAvg: temp ? `${temp.current.winter_avg.toFixed(1)}°F` : '—',
         daysOver100: temp ? String(temp.current.days_over_100) : '—',
         humidity: wetBulb?.current.peak_humidity != null ? `${wetBulb.current.peak_humidity}%` : '—',
-        wetBulb: wetBulb?.current.wet_bulb_events != null ? String(wetBulb.current.wet_bulb_events) : '—',
+        wetBulb: wetBulb?.current.peak_wet_bulb_F != null ? `${Number(wetBulb.current.peak_wet_bulb_F).toFixed(1)}°F` : '—',
       }
     })
   }, [locations, scenario, projectionYear])
@@ -62,7 +62,7 @@ export function LocationCompareView({
                 <th className="pb-2 pr-4 font-medium">Winter avg</th>
                 <th className="pb-2 pr-4 font-medium">Days &gt;100°F</th>
                 <th className="pb-2 pr-4 font-medium">Peak humidity (SSP5-8.5)</th>
-                <th className="pb-2 font-medium">Wet bulb events (SSP5-8.5)</th>
+                <th className="pb-2 font-medium">Peak wet-bulb (SSP5-8.5)</th>
               </tr>
             </thead>
             <tbody>

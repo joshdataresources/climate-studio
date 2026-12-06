@@ -15,7 +15,7 @@ await page.waitForTimeout(2500)
 const body = await page.evaluate(() => document.body.innerText)
 
 report.ok('compare table: Peak humidity header says SSP5-8.5', /Peak humidity \(SSP5-8\.5\)/.test(body))
-report.ok('compare table: Wet bulb events header says SSP5-8.5', /Wet bulb events \(SSP5-8\.5\)/.test(body))
+report.ok('compare table: Peak wet-bulb header says SSP5-8.5', /Peak wet-bulb \(SSP5-8\.5\)/.test(body))
 report.ok('no chart is titled plain "Wet Bulb Events"', !/Wet Bulb Events(?! \(SSP5-8\.5\))/.test(body))
 const hasScatter = /Wet-Bulb Risk Over Time/.test(body)
 report.ok('wet-bulb scatter (if shown) says SSP5-8.5', !hasScatter || /Wet-Bulb Risk Over Time \(SSP5-8\.5\)/.test(body))

@@ -126,4 +126,4 @@ export function useDashboardPrecipitationCharts(
 }
 
 export const PRECIP_DROUGHT_SOURCE =
-  'NASA NEX-GDDP-CMIP6 (pr, single model) · drought index derived from precipitation'
+  'NASA NEX-GDDP-CMIP6 (pr, single model)'
