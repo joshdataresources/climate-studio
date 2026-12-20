@@ -49,6 +49,8 @@ const rep = await page.evaluate(() => {
 })
 report.ok('report opens on SSP2-4.5', rep.select === 'ssp245', String(rep.select))
 report.ok('report names the 2065–2074 decade', /Projection decade 2065–2074/.test(rep.text), rep.text.slice(0, 160))
+// Half the heat score is dry-bulb days over 95°F; the report used to say only "wet-bulb".
+report.ok('report says heat counts hot days as well as humid heat', /half humid heat .* half hot days \(daily high above 95°F/.test(rep.text))
 await page.locator('button[aria-label="Close report"]').click()
 
 // SSP1-2.6 has no index: say so, and show SSP2-4.5.

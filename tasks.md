@@ -303,8 +303,11 @@ Added after the close-out audit (each needs a product or method decision, not a 
 - Drought index: three different arbitrary formulas
   (`useDashboardPrecipitationCharts.ts`, `services/precipitation_drought.py`). The UI
   already says it is derived from precipitation. Unifying them is a design decision.
-- Heat score uses only wet-bulb, so dry heat (Phoenix, 105+ days >100°F) barely counts;
-  wildfire uses FEMA's exposure-driven risk percentile rather than the loss rate.
+- Wildfire uses FEMA's exposure-driven risk percentile rather than the loss rate.
+- Heat score: checked 2026-12-20, no change. An earlier note here said it counts only
+  humid heat; that was wrong. Half is peak wet-bulb, half is days with a high above 95°F,
+  and Phoenix scores worst of the 52 metros in 2025 and 2055. Days over 100°F correlate 0.94 with
+  days over 95°F, so adding them would mostly count the same heat twice.
 - Resilience-score heuristics (`utils/resilienceScore.ts`, `utils/cityReport.ts`): these
   are documented weighting constants rather than fake measurements. They need a product
   call before changing.

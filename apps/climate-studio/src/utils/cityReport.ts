@@ -257,7 +257,7 @@ function femaRows(r: MetroResilience): FemaRow[] | null {
     if (v == null) return
     rows.push({ measure, value: pct(v), reads: `Higher risk than ${Math.round(v)}% of counties`, feeds: note, used: false })
   }
-  ref('Heat wave risk', rec.heat_wave_risk, 'Not used. Heat comes from wet-bulb projections')
+  ref('Heat wave risk', rec.heat_wave_risk, 'Not used. Heat comes from projected wet-bulb and days over 95°F')
   ref('Drought risk', rec.drought_risk, 'Not used. Water comes from supply projections')
   ref('Overall FEMA risk (18 hazards)', rec.composite_risk, 'Not used. Context only')
   return rows
@@ -377,8 +377,8 @@ export function buildCityReportHtml(
   const wNote = `heat ${weights.heat} · water ${weights.water} · fire ${weights.fire} · flood ${weights.flood} · ` +
     `${Math.round((1 - weights.capacityShare) * 100)}:${Math.round(weights.capacityShare * 100)} exposure:capacity`
   const heatMethod = scenario === 'ssp585'
-    ? 'Heat uses NASA NEX-GDDP-CMIP6 wet-bulb projections under SSP5-8.5.'
-    : `Heat under ${esc(scenShort)} is scaled from the SSP5-8.5 wet-bulb projections: the change since 2025 is multiplied by the ratio of warming between the two scenarios in NASA NEX-GDDP-CMIP6 temperature projections (${Math.round(scenarioHeatFactor(scenario, 2095) * 100)}% by 2095).`
+    ? 'Heat is half humid heat (peak summer wet-bulb) and half hot days (daily high above 95°F, whatever the humidity), from NASA NEX-GDDP-CMIP6 under SSP5-8.5.'
+    : `Heat is half humid heat (peak summer wet-bulb) and half hot days (daily high above 95°F, whatever the humidity). Under ${esc(scenShort)} both are scaled from the SSP5-8.5 projections: the change since 2025 is multiplied by the ratio of warming between the two scenarios in NASA NEX-GDDP-CMIP6 temperature projections (${Math.round(scenarioHeatFactor(scenario, 2095) * 100)}% by 2095).`
   const summary = first && last
     ? `Composite goes from <strong>${Math.round(first.composite)}</strong> in ${first.year} to <strong>${Math.round(last.composite)}</strong> in ${last.year} (${signed(last.composite - first.composite)}). ` +
       `Heat goes from ${fmt(first.heat)} to ${fmt(last.heat)} and water from ${fmt(first.water)} to ${fmt(last.water)}.` +
@@ -512,7 +512,7 @@ export function buildCityReportHtml(
 
   <div class="foot">
     Weighting: ${esc(wNote)}.<br>
-    Sources: NASA NEX-GDDP-CMIP6 wet-bulb (SSP5-8.5) and temperature (SSP2-4.5, SSP5-8.5) projections. River flow: an illustrative model (hand-set regional decline rates by basin, not gauge data or climate-model output). Utility supply portfolios. FEMA National Risk Index 2.0 (present-day, principal county). Methodology: docs/resilience-index-framework.html. This report is a decision aid, not a guarantee of future conditions.
+    Sources: NASA NEX-GDDP-CMIP6 wet-bulb and days over 95°F (SSP5-8.5) and temperature (SSP2-4.5, SSP5-8.5) projections. River flow: an illustrative model (hand-set regional decline rates by basin, not gauge data or climate-model output). Utility supply portfolios. FEMA National Risk Index 2.0 (present-day, principal county). Methodology: docs/resilience-index-framework.html. This report is a decision aid, not a guarantee of future conditions.
   </div>
 </div>
 </body>
