@@ -1,5 +1,5 @@
 import React, { useMemo, useEffect } from 'react'
-import { DashboardChart } from './DashboardChart'
+import { DashboardChart, type ChartStatus } from './DashboardChart'
 import { DashboardScatterChart } from './DashboardScatterChart'
 import { loadMetroBundle } from '../../utils/metroResolver'
 import {
@@ -65,10 +65,22 @@ export function LocationMultiCityCharts({
   console.log('[LocationMultiCityCharts] Scenario:', scenario)
   const compareMode = locations.length > 1
   const withBaselines = showBaselines ?? !compareMode
-  const { charts: eeCharts, trajectories, singleCityBaselines } = useDashboardPrecipitationCharts(
-    locations,
-    scenario
-  )
+  const {
+    state: precipState,
+    retry: retryPrecip,
+    charts: eeCharts,
+    trajectories,
+    singleCityBaselines,
+  } = useDashboardPrecipitationCharts(locations, scenario)
+  const precipLoaded = trajectories.some(t => t.points.some(p => p.precipitationMm != null))
+  const precipStatus: ChartStatus | undefined =
+    precipState === 'error'
+      ? { kind: 'error', message: 'Precipitation data could not be loaded.', onRetry: retryPrecip }
+      : precipState !== 'success'
+        ? { kind: 'loading', message: 'Loading precipitation data…' }
+        : precipLoaded
+          ? undefined
+          : { kind: 'empty', message: 'No precipitation data for this selection.' }
 
   const locationsKey = locations.map(l => l.metroKey).join('|')
   console.log('[LocationMultiCityCharts] locationsKey:', locationsKey)
@@ -317,9 +329,10 @@ export function LocationMultiCityCharts({
             ]}
           />
         )}
-        {precip.length > 0 && (
+        {(precip.length > 0 || precipStatus) && (
           <DashboardChart
             chartId={`${loc.metroKey}-precip`}
+            status={precipStatus}
             title="Precipitation"
             zeroBased
             subtitle="Mean daily precipitation (mm/day)"
@@ -414,6 +427,7 @@ export function LocationMultiCityCharts({
       {compareMode && hasPrecipCompare && (
         <DashboardChart
           chartId={`compare-precip`}
+          status={precipStatus}
           title="Precipitation"
           zeroBased
           subtitle={compareMode ? 'mm/day' : `${cityLabels} · mm/day`}

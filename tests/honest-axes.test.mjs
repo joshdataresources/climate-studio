@@ -13,6 +13,8 @@ const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } })
 await page.goto(`${BASE_URL}/dashboard`, { waitUntil: 'domcontentloaded' })
 await page.locator('[data-testid="leaderboard-title"]').waitFor({ timeout: 30000 })
 await page.waitForTimeout(2500)
+// Precipitation draws its axis only once Earth Engine has answered.
+await page.locator('[data-testid="chart-status"]').waitFor({ state: 'detached', timeout: 120000 })
 
 const charts = await page.evaluate(() => {
   const out = {}

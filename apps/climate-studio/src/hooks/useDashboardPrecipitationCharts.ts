@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   buildPrecipitationChartsFromTrajectories,
   fetchPrecipitationTrajectory,
@@ -20,6 +20,10 @@ export function useDashboardPrecipitationCharts(
 ) {
   const [state, setState] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [error, setError] = useState<string | null>(null)
+  const [attempt, setAttempt] = useState(0)
+  const retry = useCallback(() => setAttempt(n => n + 1), [])
+  /** Scenario the points on screen belong to, so one scenario's lines never show under another. */
+  const loadedScenario = useRef<SspScenario | null>(null)
   const [trajectories, setTrajectories] = useState<
     Array<{
       metroKey: string
@@ -46,11 +50,13 @@ export function useDashboardPrecipitationCharts(
     setState('loading')
     setError(null)
 
-    // Keep series count in sync while EE fetches — placeholders for new metros
+    // Keep series count in sync while EE fetches: new metros start empty, and so does
+    // every metro when the scenario changed.
+    const sameScenario = loadedScenario.current === scenario
     setTrajectories(prev => {
       const byKey = new Map(prev.map(t => [t.metroKey, t]))
       return locations.map(loc =>
-        byKey.get(loc.metroKey) ?? {
+        (sameScenario ? byKey.get(loc.metroKey) : undefined) ?? {
           metroKey: loc.metroKey,
           metroName: loc.metroName,
           points: [],
@@ -83,6 +89,7 @@ export function useDashboardPrecipitationCharts(
     )
       .then(results => {
         if (controller.signal.aborted) return
+        loadedScenario.current = scenario
         setTrajectories(results)
         setState('success')
       })
@@ -94,7 +101,7 @@ export function useDashboardPrecipitationCharts(
       })
 
     return () => controller.abort()
-  }, [locationKey, locations, scenario])
+  }, [locationKey, locations, scenario, attempt])
 
   const charts = useMemo(() => {
     const trajectoryByKey = new Map(trajectories.map(t => [t.metroKey, t]))
@@ -122,7 +129,7 @@ export function useDashboardPrecipitationCharts(
     return { baselinePrecip, baselineDrought }
   }, [locations.length, trajectories])
 
-  return { state, error, charts, trajectories, singleCityBaselines }
+  return { state, error, retry, charts, trajectories, singleCityBaselines }
 }
 
 export const PRECIP_DROUGHT_SOURCE =
