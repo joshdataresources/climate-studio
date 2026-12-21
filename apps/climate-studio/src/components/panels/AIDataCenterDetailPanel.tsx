@@ -164,13 +164,15 @@ export function AIDataCenterDetailPanel({ datacenter, onClose }: AIDataCenterDet
               </div>
             </div>
           ) : (
-            // Variation 2: Announced (no warning) - full-width badge
+            // Variation 2: Low impact (no warning) - full-width status badge
             <div
               className="flex items-center justify-center gap-2 px-3 py-2 rounded-lg w-full"
-              style={{ backgroundColor: '#5a7cec', boxShadow: '0px 0px 8px 0px rgba(0,0,0,0.03)' }}
+              style={{ backgroundColor: isBuilt ? '#00a03c' : '#5a7cec', boxShadow: '0px 0px 8px 0px rgba(0,0,0,0.03)' }}
             >
-              <Clock size={14} style={{ color: '#fff' }} />
-              <span className="text-xs font-semibold text-white">Announced</span>
+              {isBuilt
+                ? <AlertTriangle size={14} style={{ color: '#fff' }} />
+                : <Clock size={14} style={{ color: '#fff' }} />}
+              <span className="text-xs font-semibold text-white">{isBuilt ? 'Built' : 'Announced'}</span>
             </div>
           )}
 

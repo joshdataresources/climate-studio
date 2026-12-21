@@ -63,5 +63,19 @@ report.ok(`clicking ${dc.name} opens its panel`, (await elec.count()) === 1)
 const elecText = (await elec.count()) ? await elec.innerText() : ''
 report.ok('annual electricity is labelled as a full-load estimate', /assumes full load/.test(elecText), elecText)
 
+// A built, low-impact site fell through to the "Announced" badge.
+// Close the open panel first: it covers the middle of the map.
+const open = page.locator('.widget-container').filter({ has: page.locator('h2') })
+await open.locator('h2').locator('xpath=../following-sibling::button').click()
+await open.waitFor({ state: 'detached', timeout: 5000 })
+const low = await page.evaluate(async id => {
+  const m = window.__climateMap
+  const f = (await m.getSource(m.getLayer(id).source).getData()).features.find(f => f.properties.name === 'CoreWeave NJ GPU Cloud Center')
+  return { lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }
+}, dc.id)
+await openFeature(dc.id, low.lat, low.lng)
+const lowText = await page.locator('.widget-container').filter({ has: page.locator('h2', { hasText: 'CoreWeave NJ' }) }).innerText({ timeout: 10000 })
+report.ok('an operational, low-impact site is badged Built', /\bBuilt\b/.test(lowText) && !/Announced/.test(lowText), lowText.slice(0, 120))
+
 await browser.close()
 process.exit(report.finish() ? 0 : 1)
