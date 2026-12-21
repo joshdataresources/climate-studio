@@ -342,6 +342,11 @@
   margin-bottom: 0.625rem;
 }
 
+/* A collapsed card holds only its title row; drop the gap meant for the content below it. */
+.feature-card > :only-child {
+  margin-bottom: 0;
+}
+
 /* Features panel divider between header and content */
 .features-divider {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -1327,6 +1332,6 @@ div.detail-popup-panel.safari-modal-fix.z-\[1000\].pointer-events-auto {
     display: none !important;
   }
   .widget-container.mobile-collapsed > :first-child {
-    margin-bottom: 0 !important;
+    padding-bottom: 1rem !important;
   }
 }

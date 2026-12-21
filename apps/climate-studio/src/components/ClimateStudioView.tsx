@@ -4271,11 +4271,13 @@ export default function ClimateStudioView() {
           </div>
 
           {/* Water Access Layers Panel */}
-          <div className={`widget-container flex flex-col flex-1 min-h-0 pointer-events-auto${mobileLayersOpen ? '' : ' mobile-collapsed'}`}>
+          {/* Same layout as the Features panel: no padding on the panel, so the dividers
+              run edge to edge; the header, list and footer each carry their own insets. */}
+          <div className={`widget-container flex flex-col flex-1 min-h-0 pointer-events-auto${mobileLayersOpen ? '' : ' mobile-collapsed'}`} style={{ padding: 0 }}>
             {/* Header with Manage Layers dropdown. On phones the header also
                 collapses the panel; the chevron and the collapse are phone-only
                 (see .mobile-only / .mobile-collapsed in globals.css). */}
-            <div className="flex items-center justify-between mb-3 flex-shrink-0">
+            <div className="flex items-center justify-between px-4 pt-4 pb-3 flex-shrink-0">
               <h3 className="text-sm font-semibold">Layers</h3>
               <div className="flex items-center gap-2">
               <div className="relative mobile-collapsed-hide" ref={manageLayersDropdownRef}>
@@ -4316,7 +4318,7 @@ export default function ClimateStudioView() {
 
             {/* Layers List with divider */}
             <div className="border-t border-b border-border/100 flex flex-col flex-1 min-h-0">
-              <div className="layer-list-scroll space-y-2 overflow-y-auto flex-1 py-3 rounded-b-lg">
+              <div className="space-y-2 overflow-y-auto flex-1 px-4 py-3">
                 {/* Metro Weather Layer */}
                 {layersInWidget.metroWeather && (
                   <div className={`layer-card cursor-pointer ${showMetroHumidityLayer ? 'active' : ''}`} onClick={() => setShowMetroHumidityLayer(!showMetroHumidityLayer)}>
@@ -4741,7 +4743,7 @@ export default function ClimateStudioView() {
             </div>
 
             {/* Footer with View All/Remove All and Source toggle */}
-            <div className="flex items-center justify-between pt-3 flex-shrink-0">
+            <div className="flex items-center justify-between px-4 py-3 flex-shrink-0">
               <button
                 className="text-[11px] font-semibold text-[#5a7cec] hover:text-[#4a6cd6] transition-colors bg-transparent border-none"
                 onClick={() => {
