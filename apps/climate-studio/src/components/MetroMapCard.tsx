@@ -30,6 +30,10 @@ const waterAccess = ((waterAccessData as any).metros ?? {}) as Record<string, an
 const scoreColor = (s: number) =>
   s >= 66 ? 'var(--cs-tone-emerald-text)' : s >= 40 ? 'var(--cs-tone-amber-text)' : 'var(--cs-tone-red-text)'
 
+// Filled badge behind the overall score: same thresholds, colours fixed across themes.
+const scoreBadgeColor = (s: number) =>
+  s >= 66 ? 'var(--cs-score-badge-good-bg)' : s >= 40 ? 'var(--cs-score-badge-fair-bg)' : 'var(--cs-score-badge-poor-bg)'
+
 // SVG sparkline needs literal colors; mirrors --cs-tone-red-text (dark) is a
 // CSS var so we pass the var through style — SVG stroke accepts var().
 function Sparkline({ values, color }: { values: number[]; color: string }) {
@@ -165,12 +169,19 @@ export function MetroMapCard({ metroName, year, onClose, scenario }: MetroMapCar
         onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') setOpen(o => !o) }}
         className="flex w-full cursor-pointer items-start justify-between gap-2"
       >
-        {/* min-w-0 lets the name truncate instead of shoving the score out */}
+        {/* min-w-0 lets the name truncate instead of shoving the chevron out */}
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-1 text-[14px] font-medium text-[var(--cs-text-primary)]">
-            <span className="truncate">{cityName}</span>
-            {open ? <ChevronUp className="h-3.5 w-3.5 shrink-0 opacity-50" /> : <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-50" />}
-          </p>
+          <div className="flex items-center gap-1">
+            <span
+              className="flex w-10 shrink-0 items-center justify-center rounded px-1 text-[16px] font-bold leading-[22px] tabular-nums"
+              style={{ background: scoreBadgeColor(r.composite), color: 'var(--cs-score-badge-text)' }}
+              data-testid="metro-card-score"
+              aria-label={`Score ${Math.round(r.composite)} out of 100`}
+            >
+              {Math.round(r.composite)}
+            </span>
+            <span className="truncate text-[14px] font-semibold leading-[21px] text-[var(--cs-text-primary)]">{cityName}</span>
+          </div>
           <p className="truncate text-[11px] text-[var(--cs-text-tertiary)]">
             {rankInfo ? `rank ${rankInfo.rank} of ${rankInfo.total} · ` : ''}{r.year} · {CARD_SSP_LABEL}
           </p>
@@ -181,12 +192,7 @@ export function MetroMapCard({ metroName, year, onClose, scenario }: MetroMapCar
           )}
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <span
-            className="text-[22px] font-semibold leading-none tabular-nums"
-            style={{ color: scoreColor(r.composite) }}
-          >
-            {Math.round(r.composite)}
-          </span>
+          {open ? <ChevronUp className="h-3.5 w-3.5 shrink-0 opacity-50" /> : <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-50" />}
           {onClose && (
             <button
               type="button"
@@ -277,8 +283,8 @@ export function MetroMapCard({ metroName, year, onClose, scenario }: MetroMapCar
           <button
             type="button"
             onClick={() => setShowReport(true)}
-            className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-md py-2 text-[12px] font-medium text-white transition-opacity hover:opacity-90"
-            style={{ background: 'var(--cs-brand-primary)' }}
+            className="mt-2 flex h-9 w-full items-center justify-center gap-1.5 rounded-md border text-[12px] font-medium text-white transition-opacity hover:opacity-90"
+            style={{ background: 'var(--cs-brand-primary)', borderColor: 'rgba(0,0,0,0.15)' }}
           >
             <FileText className="h-3.5 w-3.5" /> Generate report
           </button>

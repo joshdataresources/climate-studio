@@ -13,7 +13,7 @@ const phoenixCard = async scenario => {
   await page.goto(`${BASE_URL}/?lat=33.45&lng=-112.07&z=7&layers=metro_weather&scenario=${scenario}&year=2055`,
     { waitUntil: 'domcontentloaded' })
   await page.locator('.layer-card').first().waitFor({ timeout: 30000 })
-  const card = page.locator('[role="button"]').filter({ hasText: /^Phoenix/ }).first().locator('xpath=..')
+  const card = page.locator('[role="button"]').filter({ hasText: /^\d+Phoenix/ }).first().locator('xpath=..')
   await card.waitFor({ timeout: 20000 }).catch(() => {})
   const text = (await card.count()) ? await card.innerText() : ''
   await page.close()
