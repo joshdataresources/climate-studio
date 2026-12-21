@@ -744,6 +744,16 @@ const LAYER_WIDGET_ORDER: ReadonlyArray<{ key: keyof LayersInWidgetState; label:
   { key: 'topographic', label: 'Topographic Relief' },
 ]
 
+/**
+ * Every collapsible Features section, for "Collapse All Features" on desktop and tablet.
+ * Typed, so a new section's key is added here once and both buttons pick it up.
+ */
+const FEATURE_SECTION_KEYS = [
+  'metroWeather', 'factories', 'rivers', 'canals', 'sealevel', 'wildfireHazard', 'femaFlood',
+  'aquifers', 'temperature', 'precipitation', 'wetBulb', 'metroHumidity', 'topographic',
+] as const
+type FeatureSectionKey = typeof FEATURE_SECTION_KEYS[number]
+
 export default function ClimateStudioView() {
   const mapContainer = useRef<HTMLDivElement>(null)
   const mapRef = useRef<mapboxgl.Map | null>(null)
@@ -807,7 +817,7 @@ export default function ClimateStudioView() {
   const [selectedDam, setSelectedDam] = useState<SelectedDam | null>(null)
 
   // Feature panel accordion state
-  const [collapsedFeatures, setCollapsedFeatures] = useState<Set<string>>(new Set())
+  const [collapsedFeatures, setCollapsedFeatures] = useState<Set<FeatureSectionKey>>(new Set())
 
   // Use theme context for map style
   const { theme } = useTheme()
@@ -5518,18 +5528,7 @@ export default function ClimateStudioView() {
                     onClick={() => {
                       if (collapsedFeatures.size === 0) {
                         // Collapse all
-                        setCollapsedFeatures(new Set([
-                          'metroWeather',
-                          'factories',
-                          'rivers',
-                          'canals',
-                          'aquifers',
-                          'temperature',
-                          'precipitation',
-                          'wetBulb',
-                          'metroHumidity',
-                          'topographic'
-                        ]))
+                        setCollapsedFeatures(new Set(FEATURE_SECTION_KEYS))
                       } else {
                         // Expand all
                         setCollapsedFeatures(new Set())
@@ -6203,11 +6202,11 @@ export default function ClimateStudioView() {
                     {/* Wet Bulb Temperature Controls */}
                     {isWetBulbActive && (
                       <div className="feature-card">
-                        <div className="flex items-center justify-between cursor-pointer mb-2.5" onClick={() => { const n = new Set(collapsedFeatures); n.has('wetbulb') ? n.delete('wetbulb') : n.add('wetbulb'); setCollapsedFeatures(n) }}>
+                        <div className="flex items-center justify-between cursor-pointer mb-2.5" onClick={() => { const n = new Set(collapsedFeatures); n.has('wetBulb') ? n.delete('wetBulb') : n.add('wetBulb'); setCollapsedFeatures(n) }}>
                           <h4 className="text-[13px] font-semibold">Wet Bulb Temperature</h4>
-                          <ChevronDown className={`h-4 w-4 transition-transform ${collapsedFeatures.has('wetbulb') ? '-rotate-90' : ''}`} />
+                          <ChevronDown className={`h-4 w-4 transition-transform ${collapsedFeatures.has('wetBulb') ? '-rotate-90' : ''}`} />
                         </div>
-                        {!collapsedFeatures.has('wetbulb') && (
+                        {!collapsedFeatures.has('wetBulb') && (
                           <div className="space-y-3">
                             {/* Opacity Control */}
                             <div className="space-y-2">
@@ -6238,8 +6237,7 @@ export default function ClimateStudioView() {
                       onClick={() => {
                         if (collapsedFeatures.size === 0) {
                           // Collapse all
-                          const allFeatures = new Set(['metroWeather', 'factories', 'rivers', 'canals', 'temperature', 'precipitation', 'wetbulb', 'aquifers', 'sealevel'])
-                          setCollapsedFeatures(allFeatures)
+                          setCollapsedFeatures(new Set(FEATURE_SECTION_KEYS))
                         } else {
                           // Expand all
                           setCollapsedFeatures(new Set())
