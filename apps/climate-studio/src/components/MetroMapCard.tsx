@@ -191,25 +191,27 @@ export function MetroMapCard({ metroName, year, onClose, scenario }: MetroMapCar
             </p>
           )}
         </div>
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1.5">
           {open ? <ChevronUp className="h-3.5 w-3.5 shrink-0 opacity-50" /> : <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-50" />}
           {onClose && (
-            <button
-              type="button"
-              onClick={e => { e.stopPropagation(); onClose() }}
-              aria-label={`Close ${cityName} card`}
-              className="unstyled-btn flex shrink-0 items-center justify-center rounded-full"
-              style={{
-                width: 22,
-                height: 22,
-                background: 'var(--cs-surface-elevated)',
-                border: '1px solid var(--cs-border-default)',
-                boxShadow: 'var(--cs-shadow-md)',
-                color: 'var(--cs-text-tertiary)'
-              }}
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
+            <>
+              {/* Translucent divider between the expand chevron and close, in both themes */}
+              <span
+                aria-hidden="true"
+                className="h-3.5 w-px shrink-0"
+                style={{ background: 'var(--cs-text-tertiary)', opacity: 0.3 }}
+                data-testid="metro-card-close-divider"
+              />
+              <button
+                type="button"
+                onClick={e => { e.stopPropagation(); onClose() }}
+                aria-label={`Close ${cityName} card`}
+                className="unstyled-btn flex shrink-0 items-center justify-center border-0 bg-transparent p-0"
+                style={{ width: 22, height: 22, color: 'var(--cs-text-tertiary)' }}
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </>
           )}
         </div>
       </div>
