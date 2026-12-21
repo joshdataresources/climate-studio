@@ -63,6 +63,8 @@ import riversData from '../data/rivers-with-projections.json'
 // The river colours come from a hand-built model (scripts/fetch-river-flow-projections.py:
 // regional decline rates chosen by hand), not from gauges or climate-model runs.
 const RIVER_FLOW_SOURCE = 'Natural Earth rivers; flow status: illustrative model'
+const aiDataCenters: SelectedDataCenter[] = aiDatacentersData.datacenters
+const AI_DATA_CENTER_SOURCE = 'Epoch AI (CC BY)'
 // Metro Weather cards draw on CMIP6 SSP5-8.5 wet-bulb and heat projections, FEMA NRI
 // and utility supply portfolios; it was labelled "NOAA / NASA".
 const METRO_WEATHER_SOURCE = 'NASA NEX-GDDP-CMIP6 (SSP5-8.5), FEMA NRI, utility portfolios'
@@ -115,6 +117,7 @@ import megaregionData from '../data/megaregion-data.json'
 import damsData from '../data/dams.json'
 // Import AI data center data
 import aiDatacentersData from '../data/ai-datacenters.json'
+import { dataCenterImpact } from '../utils/dataCenterImpact'
 // Import enhanced water infrastructure (impacted rivers, aqueducts, connections)
 import enhancedInfrastructureData from '../data/enhanced-water-infrastructure.json'
 // Import metro service areas
@@ -988,7 +991,7 @@ export default function ClimateStudioView() {
   const layerSourceName: Partial<Record<keyof LayersInWidgetState, string | undefined>> = {
     metroWeather: METRO_WEATHER_SOURCE,
     factories: 'CHIPS Act, DOE',
-    aiDataCenters: 'Public filings, DOE',
+    aiDataCenters: AI_DATA_CENTER_SOURCE,
     dams: 'USGS / USBR',
     rivers: RIVER_FLOW_SOURCE,
     canals: CANAL_SOURCE,
@@ -3646,7 +3649,7 @@ export default function ClimateStudioView() {
     // Transform data center data to GeoJSON
     const geojson: GeoJSON.FeatureCollection = {
       type: 'FeatureCollection',
-      features: aiDatacentersData.datacenters.map((dc: any) => ({
+      features: aiDataCenters.map(dc => ({
         type: 'Feature',
         geometry: {
           type: 'Point',
@@ -3655,11 +3658,9 @@ export default function ClimateStudioView() {
         properties: {
           id: dc.id,
           name: dc.name,
-          company: dc.company,
-          city: dc.location.city,
-          state: dc.location.state,
           power_capacity_mw: dc.power_capacity_mw,
-          grid_strain: dc.environmental_impact?.grid_strain || 'moderate',
+          label: `${dc.name} \u26A1${dc.power_capacity_mw.toLocaleString()} MW${dc.status === 'operational' ? '' : ' planned'}`,
+          impact_color: dataCenterImpact(dc.power_capacity_mw).color,
           status: dc.status
         }
       }))
@@ -3673,7 +3674,7 @@ export default function ClimateStudioView() {
       })
     }
 
-    // Layer 1: Outer glow — color by grid strain, sized by power
+    // Layer 1: Outer glow — colour by impact level, sized by power
     if (!map.getLayer('datacenter-glow')) {
       map.addLayer({
         id: 'datacenter-glow',
@@ -3684,11 +3685,7 @@ export default function ClimateStudioView() {
             'interpolate', ['linear'], ['get', 'power_capacity_mw'],
             100, 18, 500, 26, 1000, 34, 1500, 42
           ],
-          'circle-color': [
-            'match', ['get', 'grid_strain'],
-            'critical', '#ef4444', 'high', '#f97316', 'moderate', '#eab308', 'low', '#22c55e',
-            '#eab308'
-          ],
+          'circle-color': ['get', 'impact_color'],
           'circle-opacity': 0.2,
           'circle-blur': 0.7
         }
@@ -3705,11 +3702,7 @@ export default function ClimateStudioView() {
           'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 8, 6, 11, 10, 14, 14, 18],
           'circle-color': '#1a1a2e',
           'circle-stroke-width': 2.5,
-          'circle-stroke-color': [
-            'match', ['get', 'grid_strain'],
-            'critical', '#ef4444', 'high', '#f97316', 'moderate', '#eab308', 'low', '#22c55e',
-            '#eab308'
-          ],
+          'circle-stroke-color': ['get', 'impact_color'],
           'circle-opacity': 0.95
         }
       }, getBeforeId(map, 'datacenter-circle'))
@@ -3740,7 +3733,7 @@ export default function ClimateStudioView() {
         type: 'symbol',
         source: 'ai-datacenters',
         layout: {
-          'text-field': ['concat', ['get', 'company'], ' \u26A1', ['to-string', ['get', 'power_capacity_mw']], 'MW'],
+          'text-field': ['get', 'label'],
           'text-font': ['Open Sans Semibold', 'Arial Unicode MS Bold'],
           'text-size': 11,
           'text-offset': [0, 1.8],
@@ -3760,7 +3753,7 @@ export default function ClimateStudioView() {
     map.on('click', 'datacenter-circle', (e) => {
       if (!e.features || e.features.length === 0) return
       const props = e.features[0].properties
-      const fullDC = aiDatacentersData.datacenters.find((dc: any) => dc.id === props?.id)
+      const fullDC = aiDataCenters.find(dc => dc.id === props?.id)
       if (!fullDC) return
 
       // Close other panels
@@ -3769,26 +3762,7 @@ export default function ClimateStudioView() {
       setSelectedFactory(null)
       setSelectedDam(null)
 
-      setSelectedDataCenter({
-        id: fullDC.id,
-        name: fullDC.name,
-        company: fullDC.company,
-        location: fullDC.location,
-        purpose: fullDC.purpose,
-        status: fullDC.status,
-        power_capacity_mw: fullDC.power_capacity_mw,
-        power_source: fullDC.power_source,
-        cooling_type: fullDC.cooling_type,
-        gpu_count: fullDC.gpu_count,
-        gpu_type: fullDC.gpu_type,
-        investment_usd: fullDC.investment_usd,
-        campus_acres: fullDC.campus_acres,
-        building_sqft: fullDC.building_sqft,
-        jobs: fullDC.jobs,
-        timeline: fullDC.timeline,
-        environmental_impact: fullDC.environmental_impact,
-        notes: fullDC.notes
-      })
+      setSelectedDataCenter(fullDC)
     })
 
     // Cursor on hover
@@ -4391,7 +4365,7 @@ export default function ClimateStudioView() {
                       </div>
                       {showSourceInfo && (
                         <p className="text-[11px] text-muted-foreground/80 truncate">
-                          Source: <span className="font-medium text-foreground">Public filings, DOE</span>
+                          Source: <span className="font-medium text-foreground">{AI_DATA_CENTER_SOURCE}</span>
                         </p>
                       )}
                     </div>
@@ -6288,7 +6262,13 @@ export default function ClimateStudioView() {
           <div className="detail-popup-panel safari-modal-fix z-[1000] pointer-events-auto">
             <AIDataCenterDetailPanel
               datacenter={selectedDataCenter}
+              key={selectedDataCenter.id}
               onClose={() => setSelectedDataCenter(null)}
+              sameLocation={aiDataCenters.filter(dc =>
+                dc.id !== selectedDataCenter.id &&
+                dc.location.coordinates.lat === selectedDataCenter.location.coordinates.lat &&
+                dc.location.coordinates.lon === selectedDataCenter.location.coordinates.lon)}
+              onSelect={setSelectedDataCenter}
             />
           </div>
         )

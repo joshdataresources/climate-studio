@@ -212,7 +212,7 @@ Hazard Potential, NOAA SLR, FEMA NRI 2.0, USGS.
 | | |
 |---|---|
 | Factories tracked | 36 · $455B total investment · $45.2B CHIPS Act funding |
-| AI data centers | 20 · $600B+ · 15+ GW power capacity |
+| AI data centers | 79 US sites · 61 running · 17.4 GW running now (Epoch AI, Dec 2026) |
 | Metros scored | 52 |
 | Projection range | 2025–2095, 8 decades |
 | Scenario shown | RCP 4.5 (moderate); resilience index uses ssp585 (high) |
