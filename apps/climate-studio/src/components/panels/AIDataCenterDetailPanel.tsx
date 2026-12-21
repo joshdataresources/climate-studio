@@ -73,8 +73,13 @@ export function AIDataCenterDetailPanel({ datacenter, onClose }: AIDataCenterDet
 
   // Determine panel variation
   const isBuilt = datacenter.status === 'operational'
-  const isAnnounced = datacenter.status === 'announced' || datacenter.status === 'under_construction'
+  const isUnderConstruction = datacenter.status === 'under_construction'
+  const isPlanned = datacenter.status === 'announced' || isUnderConstruction
+  const plannedLabel = isUnderConstruction ? 'Under construction' : 'Announced'
   const hasHighImpact = powerRiskScore >= 5
+
+  // Read the year from the ISO date itself: new Date('2030-01-01') is 2029 in US time zones.
+  const yearOf = (isoDate?: string) => isoDate?.slice(0, 4) ?? 'TBD'
 
   // Format currency
   const formatCurrency = (amount: number) => {
@@ -145,8 +150,8 @@ export function AIDataCenterDetailPanel({ datacenter, onClose }: AIDataCenterDet
                 <span className="text-xs font-semibold text-white">Built</span>
               </div>
             </div>
-          ) : isAnnounced && hasHighImpact ? (
-            // Variation 3: Announced with warning - two badges side by side
+          ) : isPlanned && hasHighImpact ? (
+            // Variation 3: Announced or under construction, with warning - two badges side by side
             <div className="flex gap-2.5">
               <div
                 className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg"
@@ -160,7 +165,7 @@ export function AIDataCenterDetailPanel({ datacenter, onClose }: AIDataCenterDet
                 style={{ backgroundColor: '#5a7cec', boxShadow: '0px 0px 8px 0px rgba(0,0,0,0.03)' }}
               >
                 <Clock size={14} style={{ color: '#fff' }} />
-                <span className="text-xs font-semibold text-white">Announced</span>
+                <span className="text-xs font-semibold text-white whitespace-nowrap">{plannedLabel}</span>
               </div>
             </div>
           ) : (
@@ -172,7 +177,7 @@ export function AIDataCenterDetailPanel({ datacenter, onClose }: AIDataCenterDet
               {isBuilt
                 ? <AlertTriangle size={14} style={{ color: '#fff' }} />
                 : <Clock size={14} style={{ color: '#fff' }} />}
-              <span className="text-xs font-semibold text-white">{isBuilt ? 'Built' : 'Announced'}</span>
+              <span className="text-xs font-semibold text-white">{isBuilt ? 'Built' : plannedLabel}</span>
             </div>
           )}
 
@@ -240,7 +245,7 @@ export function AIDataCenterDetailPanel({ datacenter, onClose }: AIDataCenterDet
           )}
 
           {/* Description Box (for Announced without warning - no Energy Impact) */}
-          {isAnnounced && !hasHighImpact && datacenter.notes && (
+          {isPlanned && !hasHighImpact && datacenter.notes && (
             <div
               className="p-3 rounded-lg"
               style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)' }}
@@ -279,17 +284,17 @@ export function AIDataCenterDetailPanel({ datacenter, onClose }: AIDataCenterDet
               </div>
             </div>
           ) : (
-            // Announced: Announced + Expected Operational (blue tint boxes)
+            // Not built yet: Announced or Construction Started, + Expected Operational
             <div className="flex gap-3">
               <div
                 className="flex-1 p-3 rounded-lg"
                 style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)' }}
               >
                 <div className="text-[11px] mb-1" style={{ color: isDark ? '#9ca3af' : '#697487' }}>
-                  Announced
+                  {isUnderConstruction ? 'Construction Started' : 'Announced'}
                 </div>
                 <div className="text-xs font-semibold" style={{ color: isDark ? '#e5e7eb' : '#101728' }}>
-                  Yes
+                  {isUnderConstruction ? yearOf(datacenter.timeline.construction_start) : 'Yes'}
                 </div>
               </div>
               <div
@@ -300,7 +305,7 @@ export function AIDataCenterDetailPanel({ datacenter, onClose }: AIDataCenterDet
                   Expected Operational
                 </div>
                 <div className="text-xs font-semibold" style={{ color: isDark ? '#e5e7eb' : '#101728' }}>
-                  {datacenter.timeline.expected_operational ? new Date(datacenter.timeline.expected_operational).getFullYear() : 'TBD'}
+                  {yearOf(datacenter.timeline.expected_operational)}
                 </div>
               </div>
             </div>

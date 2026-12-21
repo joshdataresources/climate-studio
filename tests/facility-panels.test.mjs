@@ -63,19 +63,33 @@ report.ok(`clicking ${dc.name} opens its panel`, (await elec.count()) === 1)
 const elecText = (await elec.count()) ? await elec.innerText() : ''
 report.ok('annual electricity is labelled as a full-load estimate', /assumes full load/.test(elecText), elecText)
 
+// Status badges. Close the open panel first: it covers the middle of the map.
+const openSite = async name => {
+  const open = page.locator('.widget-container').filter({ has: page.locator('h2') })
+  await open.locator('h2').locator('xpath=../following-sibling::button').click()
+  await open.waitFor({ state: 'detached', timeout: 5000 })
+  const at = await page.evaluate(async ([id, name]) => {
+    const m = window.__climateMap
+    const f = (await m.getSource(m.getLayer(id).source).getData()).features.find(f => f.properties.name === name)
+    return { lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }
+  }, [dc.id, name])
+  await openFeature(dc.id, at.lat, at.lng)
+  return page.locator('.widget-container').filter({ has: page.locator('h2', { hasText: name }) }).innerText({ timeout: 10000 })
+}
+
 // A built, low-impact site fell through to the "Announced" badge.
-// Close the open panel first: it covers the middle of the map.
-const open = page.locator('.widget-container').filter({ has: page.locator('h2') })
-await open.locator('h2').locator('xpath=../following-sibling::button').click()
-await open.waitFor({ state: 'detached', timeout: 5000 })
-const low = await page.evaluate(async id => {
-  const m = window.__climateMap
-  const f = (await m.getSource(m.getLayer(id).source).getData()).features.find(f => f.properties.name === 'CoreWeave NJ GPU Cloud Center')
-  return { lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }
-}, dc.id)
-await openFeature(dc.id, low.lat, low.lng)
-const lowText = await page.locator('.widget-container').filter({ has: page.locator('h2', { hasText: 'CoreWeave NJ' }) }).innerText({ timeout: 10000 })
-report.ok('an operational, low-impact site is badged Built', /\bBuilt\b/.test(lowText) && !/Announced/.test(lowText), lowText.slice(0, 120))
+const built = await openSite('CoreWeave NJ GPU Cloud Center')
+report.ok('an operational, low-impact site is badged Built', /\bBuilt\b/.test(built) && !/Announced/.test(built), built.slice(0, 120))
+
+// Sites being built were badged "Announced", with an "Announced: Yes" tile.
+const building = await openSite('Meta Louisiana AI Campus')
+report.ok('a site being built is badged Under construction', /Under construction/.test(building) && !/Announced/.test(building), building.slice(0, 160))
+report.ok('it shows the year construction started', /Construction Started\s+2024/.test(building))
+// 2030-01-01 read as 2029 in US time zones.
+report.ok('expected-operational year matches the data', /Expected Operational\s+2030/.test(building))
+
+const planned = await openSite('Google Haskell County Campus')
+report.ok('a site with no construction yet is badged Announced', /Announced/.test(planned) && !/Under construction/.test(planned), planned.slice(0, 160))
 
 await browser.close()
 process.exit(report.finish() ? 0 : 1)
