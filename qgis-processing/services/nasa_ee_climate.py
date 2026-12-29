@@ -17,6 +17,36 @@ import logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+# Anomalies are taken per pixel against the same model's own historical run.
+# This used to subtract a fixed 14.5 °C (a global mean surface temperature) from
+# local mean daily MAXIMUM temperature, which is not an anomaly: every warm place
+# read as 15-20 °C of "warming".
+BASELINE_PERIOD = ('1995-01-01', '2014-12-31')
+BASELINE_LABEL = '1995-2014 (same model, CMIP6 historical run)'
+
+
+def year_tasmax_c(model, ssp_scenario, year):
+    """Mean daily maximum temperature (°C) for one model, scenario and year."""
+    return (ee.ImageCollection('NASA/GDDP-CMIP6')
+            .filter(ee.Filter.eq('model', model))
+            .filter(ee.Filter.eq('scenario', ssp_scenario))
+            .filter(ee.Filter.calendarRange(year, year, 'year'))
+            .select('tasmax').mean().subtract(273.15))
+
+
+def baseline_tasmax_c(model):
+    """Mean daily maximum temperature (°C), 1995-2014, from the model's historical run."""
+    return (ee.ImageCollection('NASA/GDDP-CMIP6')
+            .filter(ee.Filter.eq('model', model))
+            .filter(ee.Filter.eq('scenario', 'historical'))
+            .filter(ee.Filter.date(*BASELINE_PERIOD))
+            .select('tasmax').mean().subtract(273.15))
+
+
+def tasmax_anomaly_c(model, ssp_scenario, year):
+    """Per-pixel change in mean daily maximum temperature (°C) vs 1995-2014."""
+    return year_tasmax_c(model, ssp_scenario, year).subtract(baseline_tasmax_c(model))
+
 
 class NASAEEClimateService:
     """Service for fetching NASA NEX-GDDP-CMIP6 climate projections via Earth Engine"""
@@ -31,8 +61,6 @@ class NASAEEClimateService:
         'rcp85': 'ssp585'   # High emissions
     }
 
-    # Baseline temperature for anomaly calculation (1986-2005 average, °C)
-    BASELINE_TEMP_C = 14.5
 
     def __init__(self, ee_project=None):
         """Initialize NASA Climate Service with Earth Engine"""
@@ -83,23 +111,11 @@ class NASAEEClimateService:
             # Map RCP to SSP scenario
             ssp_scenario = self.SCENARIOS.get(scenario, 'ssp245')
 
-            # Get the dataset
-            dataset = ee.ImageCollection('NASA/GDDP-CMIP6')
-
-            # Filter by model, scenario, and year
-            filtered = dataset.filter(ee.Filter.eq('model', self.DEFAULT_MODEL)) \
-                             .filter(ee.Filter.eq('scenario', ssp_scenario)) \
-                             .filter(ee.Filter.calendarRange(year, year, 'year'))
-
-            # Get tasmax (maximum temperature) and calculate mean for the year
-            mean_tasmax = filtered.select('tasmax').mean()
-
-            # Convert from Kelvin to Celsius
-            temp_c = mean_tasmax.subtract(273.15)
+            temp_c = year_tasmax_c(self.DEFAULT_MODEL, ssp_scenario, year)
 
             # Calculate anomaly or use actual temperature
             if mode == 'anomaly':
-                temp_display = temp_c.subtract(self.BASELINE_TEMP_C)
+                temp_display = tasmax_anomaly_c(self.DEFAULT_MODEL, ssp_scenario, year)
                 # White to red gradient for temperature anomaly
                 vis_params = {
                     'min': 0,
@@ -143,6 +159,7 @@ class NASAEEClimateService:
                     'ssp_scenario': ssp_scenario,
                     'year': year,
                     'mode': mode,
+                    'baseline': BASELINE_LABEL if mode == 'anomaly' else None,
                     'isRealData': True,
                     'dataType': 'tiles'
                 }
@@ -228,11 +245,11 @@ class NASAEEClimateService:
             if count == 0:
                 raise ValueError(f"No images found for {self.DEFAULT_MODEL}, {ssp_scenario}, {year}")
 
-            # Get tasmax (maximum temperature)
-            tasmax = filtered.select('tasmax')
-
-            # Calculate mean temperature for the year
-            mean_tasmax = tasmax.mean()
+            # Projected mean daily max and its change vs 1995-2014, per pixel
+            per_pixel = ee.Image.cat([
+                year_tasmax_c(self.DEFAULT_MODEL, ssp_scenario, year).rename('projected'),
+                tasmax_anomaly_c(self.DEFAULT_MODEL, ssp_scenario, year).rename('anomaly'),
+            ])
             logger.info("Calculated mean tasmax")
 
             # Create region of interest
@@ -264,7 +281,7 @@ class NASAEEClimateService:
 
             # Use reduceRegions to get mean temperature for each hexagon
             logger.info("Computing mean temperature for each hexagon...")
-            hex_temps = mean_tasmax.reduceRegions(
+            hex_temps = per_pixel.reduceRegions(
                 collection=hex_fc,
                 reducer=ee.Reducer.mean(),
                 scale=27830  # ~25km resolution (native NEX-GDDP resolution)
@@ -279,10 +296,9 @@ class NASAEEClimateService:
                 raise ValueError(f"No data retrieved for region {bounds}")
 
             # Log first feature for debugging
-            if features and 'mean' in features[0]['properties']:
-                first_temp_k = features[0]['properties']['mean']
-                first_temp_c = first_temp_k - 273.15
-                logger.info(f"First hexagon: {first_temp_k:.2f}K = {first_temp_c:.2f}°C")
+            if features and features[0]['properties'].get('anomaly') is not None:
+                first = features[0]['properties']
+                logger.info(f"First hexagon: {first['projected']:.2f}°C, anomaly {first['anomaly']:+.2f}°C")
 
             # Convert to GeoJSON
             logger.info(f"Converting {len(features)} hexagons to GeoJSON")
@@ -322,25 +338,22 @@ class NASAEEClimateService:
             lat, lon = h3.cell_to_latlng(hex_id)
             boundary = h3.cell_to_boundary(hex_id)
 
-            # Get temperature from Earth Engine reduction (mean)
-            if 'mean' not in feature['properties'] or feature['properties']['mean'] is None:
+            # Two-band reduction: 'projected' and 'anomaly', both °C
+            props = feature['properties']
+            if props.get('anomaly') is None or props.get('projected') is None:
                 # Skip hexagons with no data - DO NOT interpolate
                 missing_count += 1
                 continue
 
-            tasmax_k = feature['properties']['mean']
-
-            # Convert from Kelvin to Celsius
-            temp_c = tasmax_k - 273.15
-
-            # Calculate anomaly relative to baseline
-            anomaly = temp_c - self.BASELINE_TEMP_C
+            anomaly = props['anomaly']
+            projected_c = props['projected']
 
             hexagon_data.append({
                 'hex_id': hex_id,
                 'lat': lat,
                 'lon': lon,
                 'boundary': boundary,
+                'projected_c': round(projected_c, 2),
                 'temp_anomaly': round(anomaly, 2),
                 'temp_anomaly_f': round(anomaly * 1.8, 2)
             })
@@ -463,7 +476,7 @@ class NASAEEClimateService:
                     'lon': round(hex_data['lon'], 4),
                     'tempAnomaly': hex_data['temp_anomaly'],
                     'tempAnomalyF': hex_data['temp_anomaly_f'],
-                    'projected': round(self.BASELINE_TEMP_C + hex_data['temp_anomaly'], 2),
+                    'projected': hex_data['projected_c'],
                     'scenario': scenario,
                     'sspScenario': ssp_scenario,
                     'year': year,
@@ -479,7 +492,7 @@ class NASAEEClimateService:
                 'model': self.DEFAULT_MODEL,
                 'scenario': ssp_scenario,
                 'year': year,
-                'baselineTemp': self.BASELINE_TEMP_C,
+                'baseline': BASELINE_LABEL,
                 'count': len(features),
                 'isRealData': True,
                 'dataType': 'real'

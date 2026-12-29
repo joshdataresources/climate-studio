@@ -209,4 +209,4 @@ export function buildMultiCityAquiferStorageSeries(
   return { data, series, aquiferNames }
 }
 
-export const AQUIFER_SOURCE = 'USGS Principal Aquifers · projected storage model'
+export const AQUIFER_SOURCE = 'Boundaries: USGS. Volumes: illustrative depletion model'

@@ -25,6 +25,7 @@ import { LayerRow } from '../components/ui/layer-row'
 import { GradientBar, LegendRow, climateGradients } from '../components/ui/legend'
 import { LayerStatus } from '../components/ui/layer-status'
 import { ImpactGrid, ImpactMetric } from '../components/ui/impact-grid'
+import { seaLevelRiseFeet, temperatureAnomalyC, PROJECTION_SOURCES } from '../config/climateProjections'
 import { ErrorOverlay } from '../components/ui/error-overlay'
 import { ThemeToggle } from '../components/ui/theme-toggle'
 import {
@@ -447,8 +448,8 @@ function Cards() {
             <CardDescription>Global Anomaly Projection</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-[var(--cs-tone-orange-text)]">+4.8°C</div>
-            <p className="text-xs mt-1 text-[var(--cs-text-tertiary)]">Above pre-industrial baseline</p>
+            <div className="text-3xl font-bold text-[var(--cs-tone-orange-text)]">+{temperatureAnomalyC(2090, 'rcp85').toFixed(1)}°C</div>
+            <p className="text-xs mt-1 text-[var(--cs-text-tertiary)]">SSP5-8.5, 2081–2100, vs 1850–1900 · {PROJECTION_SOURCES.temperature}</p>
           </CardContent>
         </Card>
 
@@ -765,27 +766,18 @@ function LayerPaletteDemo() {
 
 type Scenario = 'rcp26' | 'rcp45' | 'rcp85'
 
-const tempBands: Record<Scenario, [number, number]> = { rcp26: [1.0, 1.0], rcp45: [1.5, 1.7], rcp85: [2.0, 2.8] }
-const precipBands: Record<Scenario, number> = { rcp26: 20, rcp45: 50, rcp85: 100 }
-const droughtBands: Record<Scenario, number> = { rcp26: 0.1, rcp45: 0.3, rcp85: 0.5 }
-const soilBands: Record<Scenario, number> = { rcp26: 5, rcp45: 10, rcp85: 15 }
-
+// The demo reads the same published projections as ClimateProjectionsWidget, so
+// the figures on this page match what the Studio shows for the same inputs.
 function GlobalControlsDemo() {
   const [scenario, setScenario] = useState<Scenario>('rcp45')
   const [year, setYear] = useState([2050])
 
   const y = year[0]
-  const yp = (y - 2025) / (2100 - 2025)
-  const feet = y <= 2025 ? 1 : y >= 2100 ? 10 : Math.round(1 + yp * 9)
-  const [t0, dt] = tempBands[scenario]
-  const anomaly = t0 + yp * dt
-  const actual = 14.5 + anomaly
-  const precip = 800 + yp * precipBands[scenario]
-  const drought = 1.0 + yp * droughtBands[scenario]
-  const soil = 60 - yp * soilBands[scenario]
+  const feet = seaLevelRiseFeet(y, scenario)
+  const anomaly = temperatureAnomalyC(y, scenario)
 
   return (
-    <div className="widget-container">
+    <div className="widget-container" data-testid="global-controls-demo">
       <div className="flex flex-col gap-5">
         <div>
           <FieldLabel>Climate Scenario</FieldLabel>
@@ -813,13 +805,12 @@ function GlobalControlsDemo() {
           </div>
 
           <ImpactGrid className="mt-3.5">
-            <ImpactMetric label="Sea Level Rise" value={`~${feet} ft`} tone="sky" />
+            <ImpactMetric label="Sea Level Rise" value={`~${feet.toFixed(1)} ft`} tone="sky" />
             <ImpactMetric label="Temp. Anomaly" value={`+${anomaly.toFixed(1)}°C`} tone="orange" />
-            <ImpactMetric label="Actual Temp." value={`${actual.toFixed(1)}°C`} tone="red" />
-            <ImpactMetric label="Precipitation" value={`${precip.toFixed(0)} mm`} tone="blue" />
-            <ImpactMetric label="Drought Index" value={drought.toFixed(1)} tone="yellow" />
-            <ImpactMetric label="Soil Moisture" value={`${soil.toFixed(0)}%`} tone="green" />
           </ImpactGrid>
+          <p className="mt-2 text-[10px] leading-snug text-[var(--cs-text-tertiary)]">
+            Sea level vs 2000: {PROJECTION_SOURCES.seaLevel}. Temperature vs 1850–1900: {PROJECTION_SOURCES.temperature}.
+          </p>
         </div>
       </div>
     </div>
@@ -917,12 +908,11 @@ function PerLayerControls() {
       >
         <div className="flex flex-col gap-2">
           <ControlLabel>Metric Type</ControlLabel>
-          <Select defaultValue="drought">
+          <Select defaultValue="precipitation">
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="drought">Drought Index</SelectItem>
-              <SelectItem value="precip">Precipitation</SelectItem>
-              <SelectItem value="soil">Soil Moisture</SelectItem>
+              <SelectItem value="precipitation">Precipitation</SelectItem>
+              <SelectItem value="drought_index">Drought Index</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -970,7 +960,6 @@ function LayerComposition() {
           <div className="widget-container space-y-3.5">
             <LegendRow title="Precipitation" gradient={climateGradients.precipLegend} range="0 – 10 mm/day" />
             <LegendRow title="Drought Index" gradient={climateGradients.drought} range="−2 (dry) to +2 (wet)" />
-            <LegendRow title="Soil Moisture" gradient={climateGradients.soil} range="0 – 10 mm" />
             <LegendRow title="Population Growth Rate" gradient={climateGradients.population} range="−5% (decline) to +10% (growth)" />
           </div>
         </div>

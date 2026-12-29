@@ -18,10 +18,12 @@ export interface ProjectionRow {
 
 export interface TemperatureBaseline {
   avg_annual: number
-  summer_avg: number
-  winter_avg: number
-  days_over_100: number
-  days_over_110: number
+  /** null when the metro has no computed 1995-2014 seasonal baseline. */
+  summer_avg: number | null
+  winter_avg: number | null
+  /** null when the metro has no computed 1995-2014 heat-day baseline. */
+  days_over_100: number | null
+  days_over_110: number | null
 }
 
 export interface TemperatureStats {
@@ -35,7 +37,7 @@ export interface TemperatureStats {
   baseline: TemperatureBaseline
   decade: number
   tempIncrease: number
-  daysOver100Increase: number
+  daysOver100Increase: number | null
 }
 
 export interface ChartDataPoint {
@@ -168,9 +170,8 @@ export function buildMultiCitySummerSeries(
 ): { data: ChartDataPoint[]; series: { key: string; label: string; color: string }[] } {
   const years = unionProjectionYears(metros, scenario)
   return buildMultiCitySeries(metros, years, (metro, year) => {
-    if (!metro.temperature?.baseline_1995_2014) return undefined
-    const baseline = resolveSummerBaseline(metro.temperature.baseline_1995_2014)
-    return rowAtYear(metro.temperature, scenario, year)?.summer_avg ?? baseline
+    if (!metro.temperature) return undefined
+    return rowAtYear(metro.temperature, scenario, year)?.summer_avg
   })
 }
 
@@ -180,9 +181,8 @@ export function buildMultiCityWinterSeries(
 ): { data: ChartDataPoint[]; series: { key: string; label: string; color: string }[] } {
   const years = unionProjectionYears(metros, scenario)
   return buildMultiCitySeries(metros, years, (metro, year) => {
-    if (!metro.temperature?.baseline_1995_2014) return undefined
-    const baseline = resolveWinterBaseline(metro.temperature.baseline_1995_2014)
-    return rowAtYear(metro.temperature, scenario, year)?.winter_avg ?? baseline
+    if (!metro.temperature) return undefined
+    return rowAtYear(metro.temperature, scenario, year)?.winter_avg
   })
 }
 
@@ -190,12 +190,10 @@ export function buildMultiCityDaysOver100Series(
   metros: MetroChartInput[],
   scenario: SspScenario
 ): { data: ChartDataPoint[]; series: { key: string; label: string; color: string }[] } {
-  const years = unionProjectionYears(metros, scenario, true)
+  // Temperature file only: it has every scenario. The wet-bulb file's
+  // days_over_100F is SSP5-8.5 alone and used to be plotted under any scenario.
+  const years = unionProjectionYears(metros, scenario)
   return buildMultiCitySeries(metros, years, (metro, year) => {
-    if (metro.wetBulb?.projections?.[String(year)]) {
-      const row = metro.wetBulb.projections[String(year)] as Record<string, number>
-      return row.days_over_100F
-    }
     if (!metro.temperature) return undefined
     return rowAtYear(metro.temperature, scenario, year)?.days_over_100
   })
@@ -245,31 +243,35 @@ function wetBulbYears(wetBulb: WetBulbRecord): number[] {
     .sort((a, b) => a - b)
 }
 
-function wetBulbRowAt(
-  wetBulb: WetBulbRecord | null,
-  year: number
-): Record<string, number> | undefined {
-  if (!wetBulb?.projections) return undefined
-  return wetBulb.projections[String(nearestProjectionYear(year))] as Record<string, number> | undefined
+/**
+ * The 1995-2014 JJA mean, or null. This used to fall back to avg_summer_max (an
+ * all-year mean of daily max, mislabelled) and then to 0.
+ */
+function resolveSummerBaseline(baseline: Record<string, number>): number | null {
+  return baseline.summer_avg != null ? (baseline.summer_avg as number) : null
 }
 
-function resolveSummerBaseline(baseline: Record<string, number>): number {
-  return (baseline.summer_avg as number) ?? (baseline.avg_summer_max as number) ?? 0
+/** The 1995-2014 DJF mean, or null (it used to fall back to the all-year min, then 0). */
+function resolveWinterBaseline(baseline: Record<string, number>): number | null {
+  return baseline.winter_avg != null ? (baseline.winter_avg as number) : null
 }
 
-function resolveWinterBaseline(baseline: Record<string, number>): number {
-  return (baseline.winter_avg as number) ?? (baseline.avg_winter_min as number) ?? 0
-}
-
-/** Approximate SSP1-2.6 warming as a fraction of SSP2-4.5 (~1.5°C vs ~2.7°C). */
-const LOW_SCENARIO_WARMING_RATIO = 1.5 / 2.7
+/**
+ * SSP1-2.6 warming as a fraction of SSP2-4.5, from IPCC AR6 WG1 Table SPM.1
+ * long-term (2081-2100) best estimates: 1.8 °C and 2.7 °C. The same figures as
+ * config/climateProjections.ts. The metro data has no SSP1-2.6 runs, so the low
+ * scenario is this scaled estimate and is labelled as one (SSP_LABELS).
+ */
+const LOW_SCENARIO_WARMING_RATIO = 1.8 / 2.7
 
 function scaleLowScenarioValue(
-  baseline: number | undefined,
+  baseline: number | null | undefined,
   moderate: number | undefined,
   roundInt = false
 ): number | undefined {
-  if (baseline == null || moderate == null) return moderate
+  // Without a baseline there is nothing to scale from; returning the SSP2-4.5 value
+  // here (as this used to) labelled it RCP 2.6.
+  if (baseline == null || moderate == null) return undefined
   const scaled = baseline + (moderate - baseline) * LOW_SCENARIO_WARMING_RATIO
   return roundInt ? Math.round(scaled) : Math.round(scaled * 10) / 10
 }
@@ -332,15 +334,14 @@ function rowAtYear(
   return undefined
 }
 
-function resolveDaysOver100Baseline(
-  temperature: MetroRecord | null,
-  wetBulb: WetBulbRecord | null
-): number {
+/**
+ * The computed 1995-2014 days-over-100°F baseline, or null. This used to fall back
+ * to the 2025 SSP5-8.5 value, then to the days-over-95°F count, then to 0, and
+ * label whatever it found "1995-2014 baseline".
+ */
+function resolveDaysOver100Baseline(temperature: MetroRecord | null): number | null {
   const tempBaseline = temperature?.baseline_1995_2014?.days_over_100
-  if (tempBaseline != null && tempBaseline > 0) return tempBaseline as number
-  const wb2025 = wetBulb?.projections?.['2025']?.days_over_100F
-  if (wb2025 != null) return wb2025 as number
-  return (wetBulb?.baseline_1995_2014?.days_over_95F as number) ?? 0
+  return tempBaseline != null ? (tempBaseline as number) : null
 }
 
 export function nearestProjectionYear(target: number): number {
@@ -421,10 +422,10 @@ export function buildSeasonalTemperatureSeries(
     const row = rowAtYear(temperature, scenario, year)!
     return {
       year,
-      summer: row.summer_avg ?? summerBaseline,
-      winter: row.winter_avg ?? winterBaseline,
-      summerBaseline,
-      winterBaseline,
+      ...(row.summer_avg != null ? { summer: row.summer_avg } : {}),
+      ...(row.winter_avg != null ? { winter: row.winter_avg } : {}),
+      ...(summerBaseline != null ? { summerBaseline } : {}),
+      ...(winterBaseline != null ? { winterBaseline } : {}),
     }
   })
 }
@@ -440,8 +441,8 @@ export function buildSummerTemperatureSeries(
     const row = rowAtYear(temperature, scenario, year)!
     return {
       year,
-      summer: row.summer_avg ?? summerBaseline,
-      baseline: summerBaseline,
+      ...(row.summer_avg != null ? { summer: row.summer_avg } : {}),
+      ...(summerBaseline != null ? { baseline: summerBaseline } : {}),
     }
   })
 }
@@ -457,39 +458,32 @@ export function buildWinterTemperatureSeries(
     const row = rowAtYear(temperature, scenario, year)!
     return {
       year,
-      winter: row.winter_avg ?? winterBaseline,
-      baseline: winterBaseline,
+      ...(row.winter_avg != null ? { winter: row.winter_avg } : {}),
+      ...(winterBaseline != null ? { baseline: winterBaseline } : {}),
     }
   })
 }
 
-/** Per-city days >100°F — wet bulb dataset when available (Climate Suite source of truth). */
+/** Per-city days >100°F for the selected scenario, from the temperature file. */
 export function buildDaysOver100Series(
   temperature: MetroRecord | null,
   scenario: SspScenario,
-  wetBulb: WetBulbRecord | null = null
+  // Kept for call-site compatibility; the SSP5-8.5-only wet-bulb counts are no
+  // longer used here (they were plotted whatever scenario was selected).
+  _wetBulb: WetBulbRecord | null = null
 ): ChartDataPoint[] {
-  const baseline = resolveDaysOver100Baseline(temperature, wetBulb)
-
-  if (wetBulb?.projections) {
-    return wetBulbYears(wetBulb).map(year => {
-      const row = wetBulb.projections![String(year)] as Record<string, number>
-      return {
-        year,
-        daysOver100: row.days_over_100F ?? 0,
-        baseline,
-      }
-    })
-  }
+  const baseline = resolveDaysOver100Baseline(temperature)
+  // No baseline key at all when there is none, so no dashed line is drawn.
+  const withBaseline = baseline != null ? { baseline } : {}
 
   if (!hasTemperatureScenario(temperature, scenario)) return []
 
-  return projectionYears(temperature, scenario).map(year => {
-    const row = rowAtYear(temperature, scenario, year)!
+  return projectionYears(temperature!, scenario).map(year => {
+    const row = rowAtYear(temperature!, scenario, year)!
     return {
       year,
       daysOver100: row.days_over_100 ?? 0,
-      baseline,
+      ...withBaseline,
     }
   })
 }
@@ -538,24 +532,23 @@ export function getTemperatureStats(
 
   const currentData = rowAtYear(temperature, scenario, yearKey)
   const baseline = temperature.baseline_1995_2014
-  const wbCurrent = wetBulbRowAt(wetBulb, yearKey)
 
   if (currentData?.annual_avg == null || baseline.avg_annual == null) return null
+  if (currentData.summer_avg == null || currentData.winter_avg == null) return null
 
   const summerBaseline = resolveSummerBaseline(baseline)
   const winterBaseline = resolveWinterBaseline(baseline)
-  const days100Baseline = resolveDaysOver100Baseline(temperature, wetBulb)
-  const tempDays = currentData.days_over_100
-  const wbDays = wbCurrent?.days_over_100F as number | undefined
-  const days100Current =
-    tempDays != null && tempDays > 0 ? tempDays : (wbDays ?? tempDays ?? 0)
+  const days100Baseline = resolveDaysOver100Baseline(temperature)
+  // The selected scenario's own count. This used to switch to the SSP5-8.5
+  // wet-bulb count whenever the scenario's value was 0.
+  const days100Current = currentData.days_over_100 ?? 0
 
   return {
     current: {
       ...currentData,
       annual_avg: currentData.annual_avg,
-      summer_avg: currentData.summer_avg ?? summerBaseline,
-      winter_avg: currentData.winter_avg ?? winterBaseline,
+      summer_avg: currentData.summer_avg,
+      winter_avg: currentData.winter_avg,
       days_over_100: days100Current,
       days_over_110: currentData.days_over_110 ?? 0,
     },
@@ -564,11 +557,11 @@ export function getTemperatureStats(
       summer_avg: summerBaseline,
       winter_avg: winterBaseline,
       days_over_100: days100Baseline,
-      days_over_110: (baseline.days_over_110 as number) ?? 0,
+      days_over_110: baseline.days_over_110 != null ? (baseline.days_over_110 as number) : null,
     },
     decade: yearKey,
     tempIncrease: currentData.annual_avg - (baseline.avg_annual as number),
-    daysOver100Increase: days100Current - days100Baseline,
+    daysOver100Increase: days100Baseline != null ? days100Current - days100Baseline : null,
   }
 }
 

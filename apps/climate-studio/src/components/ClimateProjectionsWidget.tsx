@@ -7,9 +7,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { seaLevelRiseFeet, temperatureAnomalyC, PROJECTION_SOURCES } from '../config/climateProjections'
 
 const scenarioOptions = [
-  { value: "rcp26", label: "RCP 2.6 (Low)" },
-  { value: "rcp45", label: "RCP 4.5 (Moderate)" },
-  { value: "rcp85", label: "RCP 8.5 (High)" },
+  { value: "rcp26", label: "SSP1-2.6 (Low)" },
+  { value: "rcp45", label: "SSP2-4.5 (Moderate)" },
+  { value: "rcp85", label: "SSP5-8.5 (High)" },
 ]
 
 interface ClimateProjectionsWidgetProps {
@@ -30,9 +30,6 @@ export function ClimateProjectionsWidget({ className = "" }: ClimateProjectionsW
     // and the inundation actually drawn are the same projection.
     const seaLevelFeet = seaLevelRiseFeet(year, scenario)
 
-    // Global average baseline temperature (approximate)
-    const baselineTemp = 15.0 // °C (global average)
-    const actualTemp = baselineTemp + tempAnomaly
 
     // Precipitation, drought index and soil moisture used to be shown here as
     // single global figures built from invented constants — 800 mm baseline, a
@@ -45,7 +42,6 @@ export function ClimateProjectionsWidget({ className = "" }: ClimateProjectionsW
 
     return {
       tempAnomaly,
-      actualTemp,
       seaLevelFeet,
     }
   }
@@ -102,26 +98,20 @@ export function ClimateProjectionsWidget({ className = "" }: ClimateProjectionsW
         </div>
 
         {/* Climate Impact Metrics - 6 data points in 2 rows */}
-        <div className="mt-3 grid grid-cols-3 gap-x-3 gap-y-2.5 text-xs">
+        <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2.5 text-xs">
           <div className="flex flex-col space-y-1">
             <span className="text-muted-foreground">Sea Level Rise</span>
-            <span className="font-semibold text-sky-400">~{projected.seaLevelFeet}ft</span>
+            <span className="font-semibold text-sky-400">~{projected.seaLevelFeet.toFixed(1)}ft</span>
           </div>
           <div className="flex flex-col space-y-1">
-            <span className="text-muted-foreground">Temp. Anomaly</span>
+            <span className="text-muted-foreground" title="Global mean, vs 1850–1900">Temp. Anomaly</span>
             <span className="font-semibold text-orange-400">
               +{projected.tempAnomaly.toFixed(1)}°C
             </span>
           </div>
-          <div className="flex flex-col space-y-1">
-            <span className="text-muted-foreground">Actual Temp.</span>
-            <span className="font-semibold text-red-400">
-              {projected.actualTemp.toFixed(1)}°C
-            </span>
-          </div>
         </div>
         <p className="mt-2 text-[10px] leading-snug text-muted-foreground">
-          Sea level: {PROJECTION_SOURCES.seaLevel}. Temperature: {PROJECTION_SOURCES.temperature}.
+          Sea level vs 2000: {PROJECTION_SOURCES.seaLevel}. Temperature vs 1850–1900: {PROJECTION_SOURCES.temperature}.
           Central estimates.
         </p>
       </div>

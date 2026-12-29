@@ -1,0 +1,638 @@
+{
+ "note": "Epoch AI publishes addresses, not coordinates. Looked up 2026-12-20. approximate = placed on the right road, town or county only.",
+ "attribution": "© OpenStreetMap contributors (ODbL); US Census Bureau geocoder",
+ "sites": {
+  "Colossus 2": {
+   "lat": 34.99949,
+   "lon": -90.04298,
+   "city": "Memphis",
+   "state": "TN",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "OpenAI Stargate Abilene": {
+   "lat": 32.49423,
+   "lon": -99.8009,
+   "city": "Abilene",
+   "state": "TX",
+   "approximate": true,
+   "method": "road only"
+  },
+  "Meta Prometheus": {
+   "lat": 40.06521,
+   "lon": -82.74973,
+   "city": "New Albany",
+   "state": "OH",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Anthropic-Amazon New Carlisle": {
+   "lat": 41.69377,
+   "lon": -86.46052,
+   "city": "New Carlisle",
+   "state": "IN",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "Microsoft Fairwater Atlanta": {
+   "lat": 33.44534,
+   "lon": -84.52545,
+   "city": "Fayetteville",
+   "state": "GA",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "Google Pryor (North)": {
+   "lat": 36.24117,
+   "lon": -95.33004,
+   "city": "Pryor",
+   "state": "OK",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Microsoft Fairwater Wisconsin": {
+   "lat": 42.67489,
+   "lon": -87.89485,
+   "city": "Mount Pleasant",
+   "state": "WI",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "Google Fort Wayne": {
+   "lat": 41.03117,
+   "lon": -85.05777,
+   "city": "Fort Wayne",
+   "state": "IN",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "Google Columbus": {
+   "lat": 39.86145,
+   "lon": -83.00399,
+   "city": "Columbus",
+   "state": "OH",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Google New Albany": {
+   "lat": 40.07005,
+   "lon": -82.75404,
+   "city": "New Albany",
+   "state": "OH",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Anthropic Lake Mariner": {
+   "lat": 43.34894,
+   "lon": -78.60336,
+   "city": "Barker",
+   "state": "NY",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "Google Mesa": {
+   "lat": 33.35363,
+   "lon": -111.6761,
+   "city": "Mesa",
+   "state": "AZ",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Google Red Oak": {
+   "lat": 32.53855,
+   "lon": -96.79369,
+   "city": "Red Oak",
+   "state": "TX",
+   "approximate": false,
+   "method": "satellite view linked by Epoch AI"
+  },
+  "Colossus 1": {
+   "lat": 35.05968,
+   "lon": -90.15763,
+   "city": "Memphis",
+   "state": "TN",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Google Council Bluffs (East)": {
+   "lat": 41.17207,
+   "lon": -95.8015,
+   "city": "Council Bluffs",
+   "state": "IA",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "CoreWeave Denton TX": {
+   "lat": 33.21934,
+   "lon": -97.19629,
+   "city": "Denton",
+   "state": "TX",
+   "approximate": true,
+   "method": "road only"
+  },
+  "QTS Richmond 1": {
+   "lat": 37.48882,
+   "lon": -77.24749,
+   "city": "Sandston",
+   "state": "VA",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Meta Rosemount": {
+   "lat": 44.735,
+   "lon": -93.0626,
+   "city": "Rosemount",
+   "state": "MN",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Amazon Madison Mega Site": {
+   "lat": 32.58191,
+   "lon": -90.05088,
+   "city": "Canton",
+   "state": "MS",
+   "approximate": true,
+   "method": "road only"
+  },
+  "Google Bristow": {
+   "lat": 38.78254,
+   "lon": -77.57972,
+   "city": "Bristow",
+   "state": "VA",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "Microsoft Goodyear": {
+   "lat": 33.40899,
+   "lon": -112.3647,
+   "city": "Goodyear",
+   "state": "AZ",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Meta Jeffersonville": {
+   "lat": 38.279,
+   "lon": -85.739,
+   "city": "Jeffersonville",
+   "state": "IN",
+   "approximate": true,
+   "method": "road only"
+  },
+  "Google Kansas City East": {
+   "lat": 39.16795,
+   "lon": -94.47882,
+   "city": "Kansas City",
+   "state": "MO",
+   "approximate": false,
+   "method": "business park named in Epoch AI source (OpenStreetMap)"
+  },
+  "Meta Temple": {
+   "lat": 31.12936,
+   "lon": -97.36729,
+   "city": "Temple",
+   "state": "TX",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "AWS New Albany": {
+   "lat": 40.11031,
+   "lon": -82.68234,
+   "city": "New Albany",
+   "state": "OH",
+   "approximate": true,
+   "method": "road only"
+  },
+  "Google Omaha": {
+   "lat": 41.34275,
+   "lon": -96.09151,
+   "city": "Omaha",
+   "state": "NE",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Google Lincoln": {
+   "lat": 40.90353,
+   "lon": -96.65326,
+   "city": "Lincoln",
+   "state": "NE",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "QTS Richmond 2": {
+   "lat": 37.48656,
+   "lon": -77.24244,
+   "city": "Sandston",
+   "state": "VA",
+   "approximate": false,
+   "method": "satellite view linked by Epoch AI"
+  },
+  "Google The Dalles": {
+   "lat": 45.63215,
+   "lon": -121.2015,
+   "city": "The Dalles",
+   "state": "OR",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "QTS Richmond 3": {
+   "lat": 37.4805,
+   "lon": -77.25162,
+   "city": "Sandston",
+   "state": "VA",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Meta Montgomery": {
+   "lat": 32.27005,
+   "lon": -86.32272,
+   "city": "Montgomery",
+   "state": "AL",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Meta Kuna": {
+   "lat": 43.4645,
+   "lon": -116.2692,
+   "city": "Kuna",
+   "state": "ID",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Meta Cheyenne": {
+   "lat": 41.13998,
+   "lon": -104.8202,
+   "city": "Cheyenne",
+   "state": "WY",
+   "approximate": true,
+   "method": "town or county only"
+  },
+  "Amazon Ridgeland": {
+   "lat": 32.39954,
+   "lon": -90.12049,
+   "city": "Ridgeland",
+   "state": "MS",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "Meta Huntsville": {
+   "lat": 34.84093,
+   "lon": -86.63375,
+   "city": "Huntsville",
+   "state": "AL",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Coreweave Helios": {
+   "lat": 33.78064,
+   "lon": -100.8671,
+   "city": "Afton",
+   "state": "TX",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "Microsoft Project Osmium": {
+   "lat": 41.48332,
+   "lon": -93.76244,
+   "city": "Cumming",
+   "state": "IA",
+   "approximate": true,
+   "method": "town or county only"
+  },
+  "Meta Eagle Mountain": {
+   "lat": 40.26882,
+   "lon": -112.0175,
+   "city": "Eagle Mountain",
+   "state": "UT",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Meta Aiken": {
+   "lat": 33.64223,
+   "lon": -81.84396,
+   "city": "Trenton",
+   "state": "SC",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Google Midlothian": {
+   "lat": 32.44177,
+   "lon": -97.059,
+   "city": "Midlothian",
+   "state": "TX",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Google Storey County": {
+   "lat": 39.49629,
+   "lon": -119.4337,
+   "city": "Storey County",
+   "state": "NV",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Meta Los Lunas": {
+   "lat": 34.83016,
+   "lon": -106.7838,
+   "city": "Los Lunas",
+   "state": "NM",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Google Lancaster": {
+   "lat": 39.72491,
+   "lon": -82.68846,
+   "city": "Lancaster",
+   "state": "OH",
+   "approximate": false,
+   "method": "satellite view linked by Epoch AI"
+  },
+  "Meta-QTS Hillsboro 2": {
+   "lat": 45.55695,
+   "lon": -122.93194,
+   "city": "Hillsboro",
+   "state": "OR",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "Google Arcola": {
+   "lat": 38.943,
+   "lon": -77.53444,
+   "city": "Arcola",
+   "state": "VA",
+   "approximate": true,
+   "method": "road only"
+  },
+  "Google Papillion": {
+   "lat": 41.13639,
+   "lon": -96.14694,
+   "city": "Papillion",
+   "state": "NE",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Meta Gallatin": {
+   "lat": 36.3883,
+   "lon": -86.44758,
+   "city": "Gallatin",
+   "state": "TN",
+   "approximate": true,
+   "method": "town or county only"
+  },
+  "CoreWeave Ellendale ND": {
+   "lat": 46.00614,
+   "lon": -98.56874,
+   "city": "Ellendale",
+   "state": "ND",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "Meta Sarpy": {
+   "lat": 41.11176,
+   "lon": -96.14243,
+   "city": "Springfield",
+   "state": "NE",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "CoreWeave Chester VA": {
+   "lat": 37.36175,
+   "lon": -77.32526,
+   "city": "Chester",
+   "state": "VA",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "AWS Berwick": {
+   "lat": 41.08384,
+   "lon": -76.14353,
+   "city": "Berwick",
+   "state": "PA",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "CoreWeave Marble NC": {
+   "lat": 35.18499,
+   "lon": -83.91409,
+   "city": "Marble",
+   "state": "NC",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "Core42 Lake Mariner": {
+   "lat": 43.34894,
+   "lon": -78.60336,
+   "city": "Barker",
+   "state": "NY",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "Microsoft SAT40": {
+   "lat": 29.41495,
+   "lon": -98.80304,
+   "city": "San Antonio",
+   "state": "TX",
+   "approximate": false,
+   "method": "satellite view linked by Epoch AI"
+  },
+  "STACK Infrastructure NVA02": {
+   "lat": 38.74587,
+   "lon": -77.53791,
+   "city": "Manassas",
+   "state": "VA",
+   "approximate": false,
+   "method": "satellite view linked by Epoch AI"
+  },
+  "Microsoft-Nebius New Jersey": {
+   "lat": 39.42819,
+   "lon": -75.01846,
+   "city": "Vineland",
+   "state": "NJ",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "Stream Phoenix": {
+   "lat": 33.41949,
+   "lon": -112.3599,
+   "city": "Goodyear",
+   "state": "AZ",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "Microsoft SAT14": {
+   "lat": 29.47612,
+   "lon": -98.68118,
+   "city": "San Antonio",
+   "state": "TX",
+   "approximate": false,
+   "method": "satellite view linked by Epoch AI"
+  },
+  "Vantage TX1": {
+   "lat": 29.41668,
+   "lon": -98.78856,
+   "city": "San Antonio",
+   "state": "TX",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "CoreWeave Dalton 1 & 2": {
+   "lat": 34.71351,
+   "lon": -84.95218,
+   "city": "Dalton",
+   "state": "GA",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "xAI QTS Atlanta": {
+   "lat": 33.77566,
+   "lon": -84.42258,
+   "city": "Atlanta",
+   "state": "GA",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "Anthropic Abernathy": {
+   "lat": 33.87623,
+   "lon": -101.85185,
+   "city": "Abernathy",
+   "state": "TX",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "Anthropic Barber Lake": {
+   "lat": 32.39303,
+   "lon": -100.8635,
+   "city": "Colorado City",
+   "state": "TX",
+   "approximate": true,
+   "method": "town or county only"
+  },
+  "Anthropic River Bend": {
+   "lat": 30.71431,
+   "lon": -91.31481,
+   "city": "St. Francisville",
+   "state": "LA",
+   "approximate": false,
+   "method": "plus code given by Epoch AI"
+  },
+  "CoreWeave Lancaster Greenfield site": {
+   "lat": 40.04869,
+   "lon": -76.25609,
+   "city": "Lancaster",
+   "state": "PA",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "CoreWeave Muskogee OK": {
+   "lat": 35.69692,
+   "lon": -95.38385,
+   "city": "Muskogee",
+   "state": "OK",
+   "approximate": true,
+   "method": "road only"
+  },
+  "Crusoe Abilene Expansion": {
+   "lat": 32.49423,
+   "lon": -99.8009,
+   "city": "Abilene",
+   "state": "TX",
+   "approximate": true,
+   "method": "road only"
+  },
+  "Goodnight": {
+   "lat": 35.03449,
+   "lon": -101.1862,
+   "city": "Goodnight",
+   "state": "TX",
+   "approximate": true,
+   "method": "town or county only"
+  },
+  "Google Cedar Rapids": {
+   "lat": 41.92195,
+   "lon": -91.71563,
+   "city": "Cedar Rapids",
+   "state": "IA",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "Meta Bowling Green": {
+   "lat": 41.45827,
+   "lon": -83.63622,
+   "city": "Bowling Green",
+   "state": "OH",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "Meta Hyperion": {
+   "lat": 32.52892,
+   "lon": -91.63608,
+   "city": "Holly Ridge",
+   "state": "LA",
+   "approximate": false,
+   "method": "mapped site (OpenStreetMap)"
+  },
+  "OpenAI Stargate Lordstown": {
+   "lat": 41.14372,
+   "lon": -80.88329,
+   "city": "Warren",
+   "state": "OH",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "OpenAI Stargate Michigan": {
+   "lat": 42.12451,
+   "lon": -83.83857,
+   "city": "Saline Township",
+   "state": "MI",
+   "approximate": true,
+   "method": "town or county only"
+  },
+  "OpenAI Stargate Milam": {
+   "lat": 30.76268,
+   "lon": -96.99817,
+   "city": "Milam County",
+   "state": "TX",
+   "approximate": true,
+   "method": "town or county only"
+  },
+  "OpenAI Stargate New Mexico": {
+   "lat": 31.87003,
+   "lon": -106.6865,
+   "city": "Santa Teresa",
+   "state": "NM",
+   "approximate": true,
+   "method": "town or county only"
+  },
+  "OpenAI Stargate Shackelford": {
+   "lat": 32.70887,
+   "lon": -99.33076,
+   "city": "Shackelford County",
+   "state": "TX",
+   "approximate": true,
+   "method": "town or county only"
+  },
+  "OpenAI Stargate Wisconsin": {
+   "lat": 43.38855,
+   "lon": -87.86928,
+   "city": "Port Washington",
+   "state": "WI",
+   "approximate": true,
+   "method": "town or county only"
+  },
+  "QTS Cedar Rapids": {
+   "lat": 41.90559,
+   "lon": -91.75108,
+   "city": "Fairfax",
+   "state": "IA",
+   "approximate": false,
+   "method": "street address (US Census geocoder)"
+  },
+  "QTS Eagle Mountain": {
+   "lat": 40.26888,
+   "lon": -112.0342,
+   "city": "Eagle Mountain",
+   "state": "UT",
+   "approximate": true,
+   "method": "road only"
+  }
+ }
+}

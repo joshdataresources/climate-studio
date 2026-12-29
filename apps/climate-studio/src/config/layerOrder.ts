@@ -34,7 +34,7 @@ export const MAP_LAYER_ORDER: readonly string[] = [
   'wildfire-whp-layer',           // USFS wildfire hazard potential
   'precipitation-drought-layer',
   'urban-heat-island-layer',
-  'wet-bulb-layer',               // polygon fill, but behaves like a raster wash
+  'wet-bulb-layer',               // fixed-size metro dots (was a km-sized polygon wash)
   'metro-humidity-heatmap-layer',
 
   // ── Tier 6.5: groundwater depletion (GRACE) ──────────────────────────────

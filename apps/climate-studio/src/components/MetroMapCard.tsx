@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'
+import { scenarioToSsp } from '../utils/scenarioMapping'
 import { ChevronDown, ChevronUp, FileText, X } from 'lucide-react'
 import { CityReportModal } from './CityReportModal'
 import {
@@ -28,6 +29,10 @@ const waterAccess = ((waterAccessData as any).metros ?? {}) as Record<string, an
 
 const scoreColor = (s: number) =>
   s >= 66 ? 'var(--cs-tone-emerald-text)' : s >= 40 ? 'var(--cs-tone-amber-text)' : 'var(--cs-tone-red-text)'
+
+// Filled badge behind the overall score: same thresholds, colours fixed across themes.
+const scoreBadgeColor = (s: number) =>
+  s >= 66 ? 'var(--cs-score-badge-good-bg)' : s >= 40 ? 'var(--cs-score-badge-fair-bg)' : 'var(--cs-score-badge-poor-bg)'
 
 // SVG sparkline needs literal colors; mirrors --cs-tone-red-text (dark) is a
 // CSS var so we pass the var through style — SVG stroke accepts var().
@@ -113,9 +118,19 @@ export interface MetroMapCardProps {
    *  every city's card is already showing and the layer toggle is the dismiss
    *  action, so this stays undefined and no close button renders. */
   onClose?: () => void
+  /** The map's selected scenario. The card's figures exist only for SSP5-8.5, so
+   *  when another scenario is selected the card says so instead of quietly showing
+   *  SSP5-8.5 numbers under it. */
+  scenario?: string
 }
 
-export function MetroMapCard({ metroName, year, onClose }: MetroMapCardProps) {
+// Everything on the card (wet-bulb and heat days, resilience composite) is computed
+// from SSP5-8.5 data. See RESILIENCE_SCENARIO in utils/resilienceScore.ts.
+const CARD_SSP = 'ssp585'
+const CARD_SSP_LABEL = 'SSP5-8.5'
+
+export function MetroMapCard({ metroName, year, onClose, scenario }: MetroMapCardProps) {
+  const scenarioMismatch = scenario != null && scenarioToSsp(scenario) !== CARD_SSP
   const [open, setOpen] = useState(false)
   const [showReport, setShowReport] = useState(false)
   const [expanded, setExpanded] = useState<string | null>(null) // all dimensions collapsed by default
@@ -154,40 +169,49 @@ export function MetroMapCard({ metroName, year, onClose }: MetroMapCardProps) {
         onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') setOpen(o => !o) }}
         className="flex w-full cursor-pointer items-start justify-between gap-2"
       >
-        {/* min-w-0 lets the name truncate instead of shoving the score out */}
+        {/* min-w-0 lets the name truncate instead of shoving the chevron out */}
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-1 text-[14px] font-medium text-[var(--cs-text-primary)]">
-            <span className="truncate">{cityName}</span>
-            {open ? <ChevronUp className="h-3.5 w-3.5 shrink-0 opacity-50" /> : <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-50" />}
-          </p>
-          <p className="truncate text-[11px] text-[var(--cs-text-tertiary)]">
-            {rankInfo ? `rank ${rankInfo.rank} of ${rankInfo.total} · ` : ''}{r.year}
-          </p>
-        </div>
-        <div className="flex shrink-0 items-center gap-1">
-          <span
-            className="text-[22px] font-semibold leading-none tabular-nums"
-            style={{ color: scoreColor(r.composite) }}
-          >
-            {Math.round(r.composite)}
-          </span>
-          {onClose && (
-            <button
-              type="button"
-              onClick={e => { e.stopPropagation(); onClose() }}
-              aria-label={`Close ${cityName} card`}
-              className="unstyled-btn flex shrink-0 items-center justify-center rounded-full"
-              style={{
-                width: 22,
-                height: 22,
-                background: 'var(--cs-surface-elevated)',
-                border: '1px solid var(--cs-border-default)',
-                boxShadow: 'var(--cs-shadow-md)',
-                color: 'var(--cs-text-tertiary)'
-              }}
+          <div className="flex items-center gap-1">
+            <span
+              className="flex w-10 shrink-0 items-center justify-center rounded px-1 text-[16px] font-bold leading-[22px] tabular-nums"
+              style={{ background: scoreBadgeColor(r.composite), color: 'var(--cs-score-badge-text)' }}
+              data-testid="metro-card-score"
+              aria-label={`Score ${Math.round(r.composite)} out of 100`}
             >
-              <X className="h-3.5 w-3.5" />
-            </button>
+              {Math.round(r.composite)}
+            </span>
+            <span className="truncate text-[14px] font-semibold leading-[21px] text-[var(--cs-text-primary)]">{cityName}</span>
+          </div>
+          <p className="truncate text-[11px] text-[var(--cs-text-tertiary)]">
+            {rankInfo ? `rank ${rankInfo.rank} of ${rankInfo.total} · ` : ''}{r.year} · {CARD_SSP_LABEL}
+          </p>
+          {scenarioMismatch && (
+            <p className="text-[10px] leading-snug text-[var(--cs-tone-orange-text)]" data-testid="metro-card-scenario-note">
+              Not available for this scenario · showing {CARD_SSP_LABEL}
+            </p>
+          )}
+        </div>
+        <div className="flex shrink-0 items-center gap-1.5">
+          {open ? <ChevronUp className="h-3.5 w-3.5 shrink-0 opacity-50" /> : <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-50" />}
+          {onClose && (
+            <>
+              {/* Translucent divider between the expand chevron and close, in both themes */}
+              <span
+                aria-hidden="true"
+                className="h-3.5 w-px shrink-0"
+                style={{ background: 'var(--cs-text-tertiary)', opacity: 0.3 }}
+                data-testid="metro-card-close-divider"
+              />
+              <button
+                type="button"
+                onClick={e => { e.stopPropagation(); onClose() }}
+                aria-label={`Close ${cityName} card`}
+                className="unstyled-btn flex shrink-0 items-center justify-center border-0 bg-transparent p-0"
+                style={{ width: 22, height: 22, color: 'var(--cs-text-tertiary)' }}
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </>
           )}
         </div>
       </div>
@@ -199,7 +223,7 @@ export function MetroMapCard({ metroName, year, onClose }: MetroMapCardProps) {
             <Fact
               k="days over 95°F"
               v={p.days_over_95F ?? '—'}
-              note={heatDaysDelta != null && heatDaysDelta !== 0 ? `(${heatDaysDelta > 0 ? '+' : ''}${heatDaysDelta} vs 1995)` : undefined}
+              note={heatDaysDelta != null && heatDaysDelta !== 0 ? `(${heatDaysDelta > 0 ? '+' : ''}${heatDaysDelta} vs 1995–2014)` : undefined}
             />
             <Fact k="summer humidity" v={p.avg_summer_humidity != null ? `${p.avg_summer_humidity}%` : '—'} />
             <Fact k="wet-bulb events" v={p.wet_bulb_events ?? '—'} />
@@ -228,9 +252,9 @@ export function MetroMapCard({ metroName, year, onClose }: MetroMapCardProps) {
             })()}
             <p className="mt-1 text-[11px] text-[var(--cs-text-tertiary)]">
               {r.waterCoverage === 'portfolio'
-                ? 'utility supply portfolio · sources weighted by share; rivers/reservoirs carry projected flow declines'
+                ? 'utility supply portfolio · sources weighted by share; river and reservoir declines from an illustrative river model'
                 : r.waterCoverage === 'river'
-                  ? 'dependency-weighted river flow · literature-parameterized declines'
+                  ? 'dependency-weighted river flow · illustrative river model'
                   : 'no mapped river source — placeholder default; treat with caution'}
             </p>
           </DimensionRow>
@@ -261,8 +285,8 @@ export function MetroMapCard({ metroName, year, onClose }: MetroMapCardProps) {
           <button
             type="button"
             onClick={() => setShowReport(true)}
-            className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-md py-2 text-[12px] font-medium text-white transition-opacity hover:opacity-90"
-            style={{ background: 'var(--cs-brand-primary)' }}
+            className="mt-2 flex h-9 w-full items-center justify-center gap-1.5 rounded-md border text-[12px] font-medium text-white transition-opacity hover:opacity-90"
+            style={{ background: 'var(--cs-brand-primary)', borderColor: 'rgba(0,0,0,0.15)' }}
           >
             <FileText className="h-3.5 w-3.5" /> Generate report
           </button>

@@ -168,7 +168,7 @@ export function MetroPanel({ metroKey, year, rank, total, onClose }: MetroPanelP
         <Fact k="flow retained" v={`${Math.round(r.water)}%`} />
         <p className="mt-1 text-[11px] text-[var(--cs-text-tertiary,#666)]">
           {r.waterCoverage === 'river'
-            ? 'dependency-weighted river flow · decline rates are literature-parameterized (USGS / BuRec / EPA)'
+            ? 'dependency-weighted river flow · illustrative river model (hand-set regional decline rates)'
             : 'no mapped river source — placeholder default; treat with caution'}
         </p>
       </DimensionRow>

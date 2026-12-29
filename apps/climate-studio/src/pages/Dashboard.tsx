@@ -25,6 +25,7 @@ import {
   scenarioToSsp,
   sspToRcp,
   SSP_LABELS,
+  LOW_SCENARIO_NOTE,
   type SspScenario,
 } from '../utils/scenarioMapping'
 import { cn } from '../lib/utils'
@@ -202,6 +203,11 @@ const Dashboard: React.FC = () => {
               ))}
             </SelectContent>
           </Select>
+          {scenario === 'ssp126' && (
+            <p className="mt-1 text-[11px] leading-snug text-[var(--cs-text-tertiary)]" data-testid="low-scenario-note">
+              {LOW_SCENARIO_NOTE}
+            </p>
+          )}
         </div>
 
         <div className="min-w-0">
@@ -271,7 +277,7 @@ const Dashboard: React.FC = () => {
             <div className="widget-container shrink-0 flex flex-col gap-4">
               {locationAnalysisControls}
             </div>
-            <ResilienceSection year={projectionYear} pinnedKeys={existingMetroKeys} />
+            <ResilienceSection year={projectionYear} scenario={scenario} pinnedKeys={existingMetroKeys} trajectoryKeys={existingMetroKeys} />
             <div className="widget-container py-12 text-center text-sm text-[var(--cs-text-tertiary)]">
               Choose a supported metro above to add it to the dashboard.
             </div>
@@ -287,7 +293,7 @@ const Dashboard: React.FC = () => {
               )}
             </div>
 
-            <ResilienceSection year={projectionYear} pinnedKeys={existingMetroKeys} />
+            <ResilienceSection year={projectionYear} scenario={scenario} pinnedKeys={existingMetroKeys} trajectoryKeys={existingMetroKeys} />
 
             {/* Only mount the active panel — hidden Radix tabs kept stale Recharts line layers alive */}
             {showCompare && activeTab === COMPARE_TAB && (

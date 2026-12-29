@@ -18,6 +18,7 @@ import {
   compositeEnvelope,
   scenarioHeatFactor,
   scenarioLabel,
+  decadeRangeLabel,
   RESILIENCE_DECADES,
   RESILIENCE_SCENARIO,
   RESILIENCE_SCENARIOS,
@@ -256,7 +257,7 @@ function femaRows(r: MetroResilience): FemaRow[] | null {
     if (v == null) return
     rows.push({ measure, value: pct(v), reads: `Higher risk than ${Math.round(v)}% of counties`, feeds: note, used: false })
   }
-  ref('Heat wave risk', rec.heat_wave_risk, 'Not used. Heat comes from wet-bulb projections')
+  ref('Heat wave risk', rec.heat_wave_risk, 'Not used. Heat comes from projected wet-bulb and days over 95°F')
   ref('Drought risk', rec.drought_risk, 'Not used. Water comes from supply projections')
   ref('Overall FEMA risk (18 hazards)', rec.composite_risk, 'Not used. Context only')
   return rows
@@ -288,14 +289,52 @@ function femaSection(r: MetroResilience): string {
     ${table}${fireCaveat}`
 }
 
+/** Whole-number percents that add up to exactly 100 (largest remainder). */
+export function roundShares(shares: number[]): number[] {
+  const raw = shares.map(v => v * 100)
+  const out = raw.map(Math.floor)
+  let left = 100 - out.reduce((a, b) => a + b, 0)
+  const order = raw.map((v, i) => [v - Math.floor(v), i] as const).sort((a, b) => b[0] - a[0])
+  for (const [, i] of order) { if (left <= 0) break; out[i] += 1; left -= 1 }
+  return out
+}
+
+/** "40% imported + 5% groundwater": parts of total supply, with their rounded sum. */
+function supplyParts(r: MetroResilience): { projected: string; held: string; p: number; h: number } | null {
+  const split = r.waterSupplySplit
+  if (!split) return null
+  const entries = [
+    ...Object.entries(split.projected).map(([t, v]) => ({ side: 'p', t, v })),
+    ...Object.entries(split.held).map(([t, v]) => ({ side: 'h', t, v })),
+  ].filter(e => e.v > 0)
+  const pct = roundShares(entries.map(e => e.v))
+  const list = (side: string) => entries
+    .map((e, i) => ({ ...e, pct: pct[i] }))
+    .filter(e => e.side === side && e.pct > 0)
+    .sort((a, b) => b.pct - a.pct)
+  const fmt = (xs: { pct: number; t: string }[]) => xs.map(x => `${x.pct}% ${x.t}`).join(' + ')
+  const sum = (xs: { pct: number }[]) => xs.reduce((a, x) => a + x.pct, 0)
+  return { projected: fmt(list('p')), held: fmt(list('h')), p: sum(list('p')), h: sum(list('h')) }
+}
+
 function waterNote(r: MetroResilience): string {
+  const parts = supplyParts(r)
+  if (parts) {
+    if (parts.p === 0) {
+      return `<strong>Water is held flat for this metro.</strong> None of its supply (${esc(parts.held)}) has a river-flow projection yet, so water keeps its present-day value in every decade.`
+    }
+    if (parts.h === 0) {
+      return `Water follows projected river flow for the whole supply (${esc(parts.projected)}).`
+    }
+    return `<strong>Water is partly projected.</strong> ${parts.p}% of supply (${esc(parts.projected)}) follows projected river flow. The other ${parts.h}% (${esc(parts.held)}) is held at a present-day value.`
+  }
   const share = Math.round(r.waterProjectedShare * 100)
   const src = esc(r.waterSource.replace(/^(Supply|River):\s*/, ''))
   if (share === 0) {
     return `<strong>Water is held flat for this metro.</strong> None of its supply sources (${src}) have a river-flow projection yet, so water keeps its present-day value in every decade.`
   }
   if (share < 100) {
-    return `<strong>Water is partly projected.</strong> ${share}% of supply follows projected river flow. The rest (${src}) is held at a present-day value.`
+    return `<strong>Water is partly projected.</strong> ${share}% of supply follows projected river flow. The rest is held at a present-day value.`
   }
   return `Water follows projected river flow for the whole supply (${src}).`
 }
@@ -318,6 +357,7 @@ export function buildCityReportHtml(
   const rec = nri[metroKey] || {}
   const b = bandOf(r.composite)
   const ranked = rankMetros(r.year, weights, scenario)
+  const period = decadeRangeLabel(r.year)
   const rank = ranked.findIndex(m => m.metroKey === metroKey) + 1
   const total = ranked.length
   const scen = RESILIENCE_SCENARIOS.find(s => s.id === scenario)
@@ -330,20 +370,20 @@ export function buildCityReportHtml(
   const medianNow = compositeEnvelope(weights, scenario).find(e => e.year === r.year)?.median ?? null
   const narrative =
     b.key === 'good'
-      ? `holds up well across the modeled hazards in ${r.year}.`
+      ? `holds up well across the modeled hazards in ${period}.`
       : b.key === 'mod'
-        ? `carries moderate exposure in ${r.year}. Some dimensions are strong, others strained.`
-        : `is heavily exposed across multiple hazards in ${r.year}.`
+        ? `carries moderate exposure in ${period}. Some dimensions are strong, others strained.`
+        : `is heavily exposed across multiple hazards in ${period}.`
   const wNote = `heat ${weights.heat} · water ${weights.water} · fire ${weights.fire} · flood ${weights.flood} · ` +
     `${Math.round((1 - weights.capacityShare) * 100)}:${Math.round(weights.capacityShare * 100)} exposure:capacity`
   const heatMethod = scenario === 'ssp585'
-    ? 'Heat uses NASA NEX-GDDP-CMIP6 wet-bulb projections under SSP5-8.5.'
-    : `Heat under ${esc(scenShort)} is scaled from the SSP5-8.5 wet-bulb projections: the change since 2025 is multiplied by the ratio of warming between the two scenarios in NASA NEX-GDDP-CMIP6 temperature projections (${Math.round(scenarioHeatFactor(scenario, 2095) * 100)}% by 2095).`
+    ? 'Heat is half humid heat (peak summer wet-bulb) and half hot days (daily high above 95°F, whatever the humidity), from NASA NEX-GDDP-CMIP6 under SSP5-8.5.'
+    : `Heat is half humid heat (peak summer wet-bulb) and half hot days (daily high above 95°F, whatever the humidity). Under ${esc(scenShort)} both are scaled from the SSP5-8.5 projections: the change since 2025 is multiplied by the ratio of warming between the two scenarios in NASA NEX-GDDP-CMIP6 temperature projections (${Math.round(scenarioHeatFactor(scenario, 2095) * 100)}% by 2095).`
   const summary = first && last
     ? `Composite goes from <strong>${Math.round(first.composite)}</strong> in ${first.year} to <strong>${Math.round(last.composite)}</strong> in ${last.year} (${signed(last.composite - first.composite)}). ` +
       `Heat goes from ${fmt(first.heat)} to ${fmt(last.heat)} and water from ${fmt(first.water)} to ${fmt(last.water)}.` +
       (medianNow != null
-        ? ` In ${r.year} it sits ${Math.abs(Math.round(r.composite - medianNow)) < 1 ? 'right at' : `${Math.abs(Math.round(r.composite - medianNow))} points ${r.composite > medianNow ? 'above' : 'below'}`} the median metro (${Math.round(medianNow)}).`
+        ? ` In ${period} it sits ${Math.abs(Math.round(r.composite - medianNow)) < 1 ? 'right at' : `${Math.abs(Math.round(r.composite - medianNow))} points ${r.composite > medianNow ? 'above' : 'below'}`} the median metro (${Math.round(medianNow)}).`
         : '')
     : ''
 
@@ -352,7 +392,7 @@ export function buildCityReportHtml(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Resilience report: ${esc(r.name)} (${r.year}, ${esc(scenShort)})</title>
+<title>Resilience report: ${esc(r.name)} (${period}, ${esc(scenShort)})</title>
 <style>
   :root{--ink:#101728;--muted:#6b7280;--faint:#9aa1ac;--line:#e9eaed;--bg:#f4f5f7}
   *{box-sizing:border-box}
@@ -422,7 +462,7 @@ export function buildCityReportHtml(
   <div class="title">${esc(r.name)}</div>
   <div class="subtitle">
     ${r.county ? `<span class="item">${ICON_PIN}${esc(r.county)} County${rec.state ? ', ' + esc(rec.state) : ''}</span>` : ''}
-    <span class="item">${ICON_CAL}Projection year ${r.year} · ${esc(scenarioLabel(scenario))}</span>
+    <span class="item">${ICON_CAL}Projection decade ${period} · ${esc(scenarioLabel(scenario))}</span>
   </div>
 
   <div class="pills">
@@ -465,14 +505,14 @@ export function buildCityReportHtml(
 
   <div class="chips">
     <span class="chip"><div class="lab">Scenario</div><div class="val">${esc(scenShort)}</div></span>
-    <span class="chip"><div class="lab">Projection year</div><div class="val">${r.year}</div></span>
+    <span class="chip"><div class="lab">Projection decade</div><div class="val">${period}</div></span>
     <span class="chip"><div class="lab">Metros compared</div><div class="val">${total}</div></span>
     <span class="chip"><div class="lab">Generated</div><div class="val">${generated}</div></span>
   </div>
 
   <div class="foot">
     Weighting: ${esc(wNote)}.<br>
-    Sources: NASA NEX-GDDP-CMIP6 wet-bulb (SSP5-8.5) and temperature (SSP2-4.5, SSP5-8.5) projections. River-flow projections (USGS, Bureau of Reclamation, EPA, literature-parameterized). Utility supply portfolios. FEMA National Risk Index 2.0 (present-day, principal county). Methodology: docs/resilience-index-framework.html. This report is a decision aid, not a guarantee of future conditions.
+    Sources: NASA NEX-GDDP-CMIP6 wet-bulb and days over 95°F (SSP5-8.5) and temperature (SSP2-4.5, SSP5-8.5) projections. River flow: an illustrative model (hand-set regional decline rates by basin, not gauge data or climate-model output). Utility supply portfolios. FEMA National Risk Index 2.0 (present-day, principal county). Methodology: docs/resilience-index-framework.html. This report is a decision aid, not a guarantee of future conditions.
   </div>
 </div>
 </body>

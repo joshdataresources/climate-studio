@@ -162,6 +162,24 @@ export function DashboardScatterChart({
     xTicksProp ?? (xScale === 'log' ? logTicks(xMin, xMax) : niceTicks(xMin, xMax))
   const yTicks = niceTicks(yMin, yMax)
 
+  // Put the reference label where no bubble covers it: left, middle, then right.
+  const refLabel = (() => {
+    if (!yReference) return null
+    const w = yReference.label.length * 6
+    const y = yPos(yReference.value) - 5
+    const spots = [2, (plotW - w) / 2, plotW - 2 - w].map(x => ({
+      x,
+      covered: visiblePoints.filter(p => {
+        const r = (p.r ?? 4.5) + 2
+        const dx = xPos(p.x) - Math.max(x, Math.min(xPos(p.x), x + w))
+        const dy = yPos(p.y) - Math.max(y - 10, Math.min(yPos(p.y), y + 2))
+        return dx * dx + dy * dy < r * r
+      }).length,
+    }))
+    const best = spots.reduce((a, b) => (b.covered < a.covered ? b : a))
+    return { x: best.x, y }
+  })()
+
   // Highlighted points render (and label) above the context cloud
   const ordered = [...visiblePoints].sort(
     (a, b) => Number(a.highlight ?? false) - Number(b.highlight ?? false)
@@ -235,7 +253,7 @@ export function DashboardScatterChart({
               {xLabel}
             </text>
 
-            {yReference && (
+            {yReference && refLabel && (
               <g>
                 <line
                   x1={0}
@@ -247,9 +265,9 @@ export function DashboardScatterChart({
                   strokeDasharray="6 4"
                 />
                 <text
-                  x={plotW - 2}
-                  y={yPos(yReference.value) - 5}
-                  textAnchor="end"
+                  x={refLabel.x}
+                  y={refLabel.y}
+                  data-testid="reference-label"
                   fill="rgba(239, 68, 68, 0.9)"
                   fontSize={10}
                   fontWeight={600}

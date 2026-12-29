@@ -20,6 +20,7 @@ import { useClimate } from '@climate-studio/core'
 import { climateLayers } from '@climate-studio/core/config'
 import { useClimateLayerData } from '../hooks/useClimateLayerData'
 import { GroundwaterDetailsPanel, SelectedAquifer } from './panels/GroundwaterDetailsPanel'
+import { AQUIFER_SOURCE } from '../utils/metroAquiferData'
 import { SelectedFactory, FactoryDetailPanel } from './panels/FactoryDetailPanel'
 import { SelectedDam, DamDetailsPanel } from './panels/DamDetailsPanel'
 import { AIDataCenterDetailPanel, SelectedDataCenter } from './panels/AIDataCenterDetailPanel'
@@ -58,6 +59,40 @@ import { CSS } from '@dnd-kit/utilities'
 import aquifersData from '../data/aquifers.json'
 // Import river data - Natural Earth 10m rivers with flow projections by year/scenario
 import riversData from '../data/rivers-with-projections.json'
+
+// The river colours come from a hand-built model (scripts/fetch-river-flow-projections.py:
+// regional decline rates chosen by hand), not from gauges or climate-model runs.
+const RIVER_FLOW_SOURCE = 'Natural Earth rivers; flow status: illustrative model'
+const aiDataCenters: SelectedDataCenter[] = aiDatacentersData.datacenters
+const AI_DATA_CENTER_SOURCE = 'Epoch AI (CC BY)'
+// Metro Weather cards draw on CMIP6 SSP5-8.5 wet-bulb and heat projections, FEMA NRI
+// and utility supply portfolios; it was labelled "NOAA / NASA".
+const METRO_WEATHER_SOURCE = 'NASA NEX-GDDP-CMIP6 (SSP5-8.5), FEMA NRI, utility portfolios'
+
+// Canal routes are real (USBR / MWD), but the risk colour comes from the illustrative
+// river model (see RIVER_FLOW_SOURCE). A canal with no projection for the year and
+// scenario is 'unknown' and drawn grey; it used to default to 100% flow, 'natural'
+// and low risk.
+const CANAL_SOURCE = 'Routes: USBR / MWD; risk: illustrative river model'
+function canalRiskProps(props: any, scenario: string, year: number) {
+  const pct = props.flow_projections?.[scenario]?.flow_percentage?.[String(year)]
+  const status = props.flow_projections?.[scenario]?.flow_status?.[String(year)]
+  if (pct == null && status == null) {
+    return { _risk_level: 'unknown', _flow_percentage: null, _flow_status: null }
+  }
+  const servesWaterPoor = props.serves_water_poor_cities || props.water_poor_cities_count > 0
+  let risk = 'low'
+  if (status === 'dry' || (pct != null && pct < 60)) risk = servesWaterPoor ? 'critical' : 'high'
+  else if (status === 'seasonal' || (pct != null && pct < 75)) risk = servesWaterPoor ? 'high' : 'moderate'
+  else if (status === 'reduced' || (pct != null && pct < 90)) risk = servesWaterPoor ? 'moderate' : 'low'
+  return { _risk_level: risk, _flow_percentage: pct ?? null, _flow_status: status ?? null }
+}
+const CANAL_LINE_COLOR: any = ['match', ['get', '_risk_level'],
+  'critical', '#dc2626', 'high', '#f97316', 'moderate', '#eab308', 'low', '#22c55e', '#94a3b8']
+const CANAL_CASING_COLOR: any = ['match', ['get', '_risk_level'],
+  'critical', '#7f1d1d', 'high', '#9a3412', 'moderate', '#854d0e', 'low', '#166534', '#64748b']
+const RIVER_FLOW_CAVEAT =
+  'Illustrative model: flow status and projections use hand-set regional decline rates by basin, not stream-gauge readings or climate-model output.'
 // One point per named river (midpoint of its longest segment), generated from
 // rivers-with-projections.json. The Natural Earth river lines are pre-split into many
 // short segments per name (see each feature's 'dissolve' property) — MapLibre's
@@ -82,6 +117,7 @@ import megaregionData from '../data/megaregion-data.json'
 import damsData from '../data/dams.json'
 // Import AI data center data
 import aiDatacentersData from '../data/ai-datacenters.json'
+import { dataCenterImpact } from '../utils/dataCenterImpact'
 // Import enhanced water infrastructure (impacted rivers, aqueducts, connections)
 import enhancedInfrastructureData from '../data/enhanced-water-infrastructure.json'
 // Import metro service areas
@@ -711,6 +747,16 @@ const LAYER_WIDGET_ORDER: ReadonlyArray<{ key: keyof LayersInWidgetState; label:
   { key: 'topographic', label: 'Topographic Relief' },
 ]
 
+/**
+ * Every collapsible Features section, for "Collapse All Features" on desktop and tablet.
+ * Typed, so a new section's key is added here once and both buttons pick it up.
+ */
+const FEATURE_SECTION_KEYS = [
+  'metroWeather', 'factories', 'rivers', 'canals', 'sealevel', 'wildfireHazard', 'femaFlood',
+  'aquifers', 'temperature', 'precipitation', 'wetBulb', 'metroHumidity', 'topographic',
+] as const
+type FeatureSectionKey = typeof FEATURE_SECTION_KEYS[number]
+
 export default function ClimateStudioView() {
   const mapContainer = useRef<HTMLDivElement>(null)
   const mapRef = useRef<mapboxgl.Map | null>(null)
@@ -774,7 +820,7 @@ export default function ClimateStudioView() {
   const [selectedDam, setSelectedDam] = useState<SelectedDam | null>(null)
 
   // Feature panel accordion state
-  const [collapsedFeatures, setCollapsedFeatures] = useState<Set<string>>(new Set())
+  const [collapsedFeatures, setCollapsedFeatures] = useState<Set<FeatureSectionKey>>(new Set())
 
   // Use theme context for map style
   const { theme } = useTheme()
@@ -943,20 +989,20 @@ export default function ClimateStudioView() {
   /** Source line per layer for the tablet list's Sources toggle. Mirrors the
    * "Source:" lines on the desktop layer cards. */
   const layerSourceName: Partial<Record<keyof LayersInWidgetState, string | undefined>> = {
-    metroWeather: 'NOAA / NASA',
+    metroWeather: METRO_WEATHER_SOURCE,
     factories: 'CHIPS Act, DOE',
-    aiDataCenters: 'Public filings, DOE',
+    aiDataCenters: AI_DATA_CENTER_SOURCE,
     dams: 'USGS / USBR',
-    rivers: 'Natural Earth / USGS',
-    canals: 'USBR / MWD',
+    rivers: RIVER_FLOW_SOURCE,
+    canals: CANAL_SOURCE,
     seaLevel: 'NOAA Sea Level Rise',
     wildfire: 'USFS Wildfire Risk to Communities',
     femaFlood: 'FEMA National Flood Hazard Layer',
-    aquifers: 'USGS',
+    aquifers: AQUIFER_SOURCE,
     precipitation: climateLayers.find(l => l.id === 'precipitation_drought')?.source.name,
     wetBulb: climateLayers.find(l => l.id === 'wet_bulb')?.source.name,
     temperature: climateLayers.find(l => l.id === 'temperature_projection')?.source.name,
-    topographic: 'USGS National Elevation Dataset',
+    topographic: 'NASA SRTM (USGS/SRTMGL1_003) via Earth Engine',
   }
   const [aquiferOpacity, setAquiferOpacity] = useState(0.25)
   const [riverOpacity, setRiverOpacity] = useState(1.0) // Default full opacity for rivers
@@ -1337,37 +1383,7 @@ export default function ClimateStudioView() {
         features: (enhancedInfrastructureData as any).features
           .filter((f: any) => f.properties?.infrastructure_type === 'aqueduct')
           .map((f: any) => {
-            const props = f.properties
-            let riskLevel = 'low'
-            let flowPercentage = 100
-            let flowStatus = 'natural'
-
-            // Get flow projections for this canal
-            if (props.flow_projections && props.flow_projections[mappedScenario]) {
-              const scenarioData = props.flow_projections[mappedScenario]
-              flowPercentage = scenarioData.flow_percentage?.[String(closestYear)] || 100
-              flowStatus = scenarioData.flow_status?.[String(closestYear)] || 'natural'
-
-              const servesWaterPoor = props.serves_water_poor_cities || props.water_poor_cities_count > 0
-
-              if (flowStatus === 'dry' || flowPercentage < 60) {
-                riskLevel = servesWaterPoor ? 'critical' : 'high'
-              } else if (flowStatus === 'seasonal' || flowPercentage < 75) {
-                riskLevel = servesWaterPoor ? 'high' : 'moderate'
-              } else if (flowStatus === 'reduced' || flowPercentage < 90) {
-                riskLevel = servesWaterPoor ? 'moderate' : 'low'
-              }
-            }
-
-            return {
-              ...f,
-              properties: {
-                ...props,
-                _risk_level: riskLevel,
-                _flow_percentage: flowPercentage,
-                _flow_status: flowStatus
-              }
-            }
+            return { ...f, properties: { ...f.properties, ...canalRiskProps(f.properties, mappedScenario, closestYear) } }
           })
       }
 
@@ -1506,15 +1522,7 @@ export default function ClimateStudioView() {
           },
           paint: {
             // Casing color based on risk level (darker version)
-            'line-color': [
-              'match',
-              ['get', '_risk_level'],
-              'critical', '#7f1d1d',  // Dark red
-              'high', '#9a3412',      // Dark orange
-              'moderate', '#854d0e',  // Dark yellow
-              'low', '#166534',       // Dark green
-              '#0e7490'               // Default dark cyan
-            ],
+            'line-color': CANAL_CASING_COLOR,
             'line-width': 7,
             'line-opacity': 0.9
           }
@@ -1533,15 +1541,7 @@ export default function ClimateStudioView() {
           },
           paint: {
             // Solid color based on risk level - updates with year slider
-            'line-color': [
-              'match',
-              ['get', '_risk_level'],
-              'critical', '#dc2626',  // Red - critical risk (dry/< 60% flow)
-              'high', '#f97316',      // Orange - high risk (60-75% flow)
-              'moderate', '#eab308',  // Yellow - moderate risk (75-90% flow)
-              'low', '#22c55e',       // Green - low risk (> 90% flow)
-              '#06b6d4'               // Default cyan
-            ],
+            'line-color': CANAL_LINE_COLOR,
             'line-width': 4,
             'line-opacity': 1.0
           }
@@ -2248,6 +2248,9 @@ export default function ClimateStudioView() {
       return
     }
 
+    // Dev builds expose the map so the e2e suite can inspect what is drawn.
+    if (import.meta.env.DEV) (window as any).__climateMap = map
+
     // Keep the stack sorted no matter which code path adds a layer or when.
     // Tile URLs resolve asynchronously long after load, so this has to hook the map
     // itself rather than rely on React deps. See config/layerOrder.ts.
@@ -2879,37 +2882,11 @@ export default function ClimateStudioView() {
       type: 'FeatureCollection',
       features: canalFeatures.map((feature: any) => {
         const props = feature.properties
-        let riskLevel = 'low'
-        let flowPercentage = 100
-        let flowStatus = 'natural'
-
-        // Get flow projections for this canal's source river
-        if (props.flow_projections && props.flow_projections[mappedScenario]) {
-          const scenarioData = props.flow_projections[mappedScenario]
-          flowPercentage = scenarioData.flow_percentage?.[String(closestYear)] || 100
-          flowStatus = scenarioData.flow_status?.[String(closestYear)] || 'natural'
-
-          // Calculate risk level based on flow and whether it serves water-poor cities
-          const servesWaterPoor = props.serves_water_poor_cities || props.water_poor_cities_count > 0
-
-          if (flowStatus === 'dry' || flowPercentage < 60) {
-            riskLevel = servesWaterPoor ? 'critical' : 'high'
-          } else if (flowStatus === 'seasonal' || flowPercentage < 75) {
-            riskLevel = servesWaterPoor ? 'high' : 'moderate'
-          } else if (flowStatus === 'reduced' || flowPercentage < 90) {
-            riskLevel = servesWaterPoor ? 'moderate' : 'low'
-          } else {
-            riskLevel = 'low'
-          }
-        }
-
         return {
           ...feature,
           properties: {
             ...props,
-            _risk_level: riskLevel,
-            _flow_percentage: flowPercentage,
-            _flow_status: flowStatus,
+            ...canalRiskProps(props, mappedScenario, closestYear),
             _projected_year: closestYear,
             _projected_scenario: mappedScenario
           }
@@ -2922,27 +2899,13 @@ export default function ClimateStudioView() {
 
       // Update canal line colors based on risk level
       if (map.getLayer('canal-lines')) {
-        map.setPaintProperty('canal-lines', 'line-color', [
-          'match',
-          ['get', '_risk_level'],
-          'critical', '#dc2626',  // Red - critical risk
-          'high', '#f97316',      // Orange - high risk
-          'moderate', '#eab308',  // Yellow - moderate risk
-          '#22c55e'               // Green - low risk (default)
-        ])
+        map.setPaintProperty('canal-lines', 'line-color', CANAL_LINE_COLOR)
         // Remove gradient, use solid color
         map.setPaintProperty('canal-lines', 'line-width', 4)
       }
 
       if (map.getLayer('canal-lines-casing')) {
-        map.setPaintProperty('canal-lines-casing', 'line-color', [
-          'match',
-          ['get', '_risk_level'],
-          'critical', '#991b1b',  // Dark red
-          'high', '#c2410c',      // Dark orange
-          'moderate', '#a16207',  // Dark yellow
-          '#166534'               // Dark green (default)
-        ])
+        map.setPaintProperty('canal-lines-casing', 'line-color', CANAL_CASING_COLOR)
         map.setPaintProperty('canal-lines-casing', 'line-width', 6)
       }
 
@@ -3254,19 +3217,6 @@ export default function ClimateStudioView() {
     try {
       // Only process and add data when layer is active
       if (isWetBulbActive) {
-        // Helper to create circle polygon from center point
-        const createCirclePolygon = (lng: number, lat: number, radiusKm: number, numPoints: number = 64): number[][] => {
-          const coords: number[][] = []
-          const earthRadiusKm = 6371
-          for (let i = 0; i <= numPoints; i++) {
-            const angle = (i / numPoints) * 2 * Math.PI
-            const latOffset = (radiusKm / earthRadiusKm) * (180 / Math.PI)
-            const lngOffset = (radiusKm / earthRadiusKm) * (180 / Math.PI) / Math.cos(lat * Math.PI / 180)
-            coords.push([lng + lngOffset * Math.cos(angle), lat + latOffset * Math.sin(angle)])
-          }
-          return coords
-        }
-
         // Helper to interpolate between projection years
         const interpolateProjection = (projections: Record<string, any>, targetYear: number) => {
           if (!projections || Object.keys(projections).length === 0) {
@@ -3304,39 +3254,22 @@ export default function ClimateStudioView() {
           }
         }
 
-        // COLOR based on danger level (combines frequency and humidity intensity)
-        const getDangerColor = (wetBulbEvents: number, peakHumidity: number): string => {
-          const dangerScore = wetBulbEvents * (peakHumidity / 70)
-          if (dangerScore < 5) return '#93c5fd'   // Light blue - minimal risk
-          if (dangerScore < 15) return '#fde047'  // Yellow - low risk
-          if (dangerScore < 30) return '#fbbf24'  // Amber - moderate
-          if (dangerScore < 50) return '#fb923c'  // Orange - elevated
-          if (dangerScore < 80) return '#ef4444'  // Red - high risk
-          return '#991b1b' // Dark red - extreme danger
-        }
-
-        // OPACITY based on danger level - faint for low risk, solid for high risk
-        const getDangerOpacity = (wetBulbEvents: number, peakHumidity: number): number => {
-          const dangerScore = wetBulbEvents * (peakHumidity / 70)
-          if (dangerScore < 5) return 0.15
-          if (dangerScore < 15) return 0.25
-          if (dangerScore < 30) return 0.4
-          if (dangerScore < 50) return 0.55
-          if (dangerScore < 80) return 0.7
-          return 0.85
-        }
-
-        // SIZE based on events and population
-        const getRadiusFromDanger = (wetBulbEvents: number, metroPop: number): number => {
-          let baseRadius = 20
-          if (wetBulbEvents <= 3) baseRadius = 25
-          else if (wetBulbEvents <= 10) baseRadius = 35
-          else if (wetBulbEvents <= 25) baseRadius = 50
-          else if (wetBulbEvents <= 50) baseRadius = 70
-          else if (wetBulbEvents <= 75) baseRadius = 95
-          else baseRadius = 120
-          const popFactor = Math.min(1.3, 0.8 + (metroPop / 10000000))
-          return Math.round(baseRadius * popFactor)
+        // Colour by projected wet-bulb event count only. Markers are a fixed size:
+        // each value is a 50 km-radius average around the metro centre
+        // (qgis-processing/regenerate_wet_bulb.py), so a circle sized in km from
+        // invented thresholds and population read as an extent the data does not have.
+        const WET_BULB_EVENT_COLORS: Array<[number, string]> = [
+          [0, '#93c5fd'],   // none
+          [1, '#fde047'],   // 1-3
+          [4, '#fbbf24'],   // 4-10
+          [11, '#fb923c'],  // 11-25
+          [26, '#ef4444'],  // 26-50
+          [51, '#991b1b'],  // more than 50
+        ]
+        const colorForEvents = (events: number): string => {
+          let color = WET_BULB_EVENT_COLORS[0][1]
+          for (const [min, c] of WET_BULB_EVENT_COLORS) if (events >= min) color = c
+          return color
         }
 
         // Generate GeoJSON features from expanded wet bulb data
@@ -3358,18 +3291,13 @@ export default function ClimateStudioView() {
             // Skip if no projection data
             if (!projection) return null
 
-            const radiusKm = getRadiusFromDanger(projection.wet_bulb_events, metro_population_2024)
-            const color = getDangerColor(projection.wet_bulb_events, projection.peak_humidity)
-            const opacity = getDangerOpacity(projection.wet_bulb_events, projection.peak_humidity)
-
-            // Show all cities for debugging
-            // if (projection.wet_bulb_events === 0 && controls.projectionYear < 2035) return null
+            const color = colorForEvents(projection.wet_bulb_events)
 
             return {
               type: 'Feature' as const,
               geometry: {
-                type: 'Polygon' as const,
-                coordinates: [createCirclePolygon(lon, lat, radiusKm)]
+                type: 'Point' as const,
+                coordinates: [lon, lat]
               },
               properties: {
                 name,
@@ -3379,11 +3307,9 @@ export default function ClimateStudioView() {
                 avg_summer_humidity: projection.avg_summer_humidity,
                 days_over_95F: projection.days_over_95F,
                 days_over_100F: projection.days_over_100F,
-                radius_km: radiusKm,
                 metro_population: metro_population_2024,
                 baseline_humidity,
-                color,
-                opacity
+                color
               }
             }
           })
@@ -3396,20 +3322,6 @@ export default function ClimateStudioView() {
 
         console.log(`🌡️ Wet Bulb Danger Zones: ${features.length} cities for year ${controls.projectionYear}`)
         console.log(`🔍 Wet Bulb Active: ${isWetBulbActive}, Opacity: ${controls.wetBulbOpacity}`)
-
-        // Debug: Show Miami specifically to verify interpolation
-        const miamiFeature = features.find(f => f.properties.name === 'Miami, FL')
-        if (miamiFeature) {
-          console.log(`🔥 MIAMI DEBUG - Year ${controls.projectionYear}:`, {
-            events: miamiFeature.properties.wet_bulb_events,
-            radius_km: miamiFeature.properties.radius_km,
-            peak_humidity: miamiFeature.properties.peak_humidity,
-            color: miamiFeature.properties.color
-          })
-        }
-
-        console.log(`📊 Sample feature:`, features[0])
-        console.log(`🗺️ GeoJSON data:`, geojsonData)
 
         // FORCE REBUILD: Remove existing layer and source to ensure clean update
         if (safeGetLayer(map, layerId)) {
@@ -3432,12 +3344,14 @@ export default function ClimateStudioView() {
         console.log('🎨 Adding Wet Bulb danger zones layer...')
         const layerConfig = {
           id: layerId,
-          type: 'fill' as const,
+          type: 'circle' as const,
           source: sourceId,
           paint: {
-            'fill-color': ['get', 'color'],
-            // Per-feature opacity multiplied by global slider control
-            'fill-opacity': ['*', ['get', 'opacity'], controls.wetBulbOpacity || 0.8]
+            'circle-radius': 9,
+            'circle-color': ['get', 'color'],
+            'circle-opacity': controls.wetBulbOpacity || 0.8,
+            'circle-stroke-width': 1.5,
+            'circle-stroke-color': '#ffffff'
           }
         }
         console.log('🎨 Adding layer with config:', layerConfig)
@@ -3601,8 +3515,7 @@ export default function ClimateStudioView() {
           id: factory.id,
           name: factory.name,
           company: factory.company,
-          risk_score: factory.environmental_risk?.overall_risk_score || 5,
-          total_investment: factory.investment?.total || 1000000000,
+          total_investment: factory.investment?.total ?? null,
           status: factory.status,
           type: factory.type
         }
@@ -3625,16 +3538,9 @@ export default function ClimateStudioView() {
         source: 'factories',
         paint: {
           'circle-radius': 10,
-          'circle-color': [
-            'interpolate',
-            ['linear'],
-            ['get', 'risk_score'],
-            0, '#10b981',
-            3, '#eab308',
-            5, '#f97316',
-            7, '#ef4444',
-            10, '#dc2626'
-          ],
+          // One colour: the per-site risk scores have no source, so they do not
+          // drive the marker.
+          'circle-color': '#64748b',
           'circle-opacity': 0.8,
           'circle-stroke-width': 2,
           'circle-stroke-color': '#ffffff',
@@ -3743,7 +3649,7 @@ export default function ClimateStudioView() {
     // Transform data center data to GeoJSON
     const geojson: GeoJSON.FeatureCollection = {
       type: 'FeatureCollection',
-      features: aiDatacentersData.datacenters.map((dc: any) => ({
+      features: aiDataCenters.map(dc => ({
         type: 'Feature',
         geometry: {
           type: 'Point',
@@ -3752,11 +3658,9 @@ export default function ClimateStudioView() {
         properties: {
           id: dc.id,
           name: dc.name,
-          company: dc.company,
-          city: dc.location.city,
-          state: dc.location.state,
           power_capacity_mw: dc.power_capacity_mw,
-          grid_strain: dc.environmental_impact?.grid_strain || 'moderate',
+          label: `${dc.name} \u26A1${dc.power_capacity_mw.toLocaleString()} MW${dc.status === 'operational' ? '' : ' planned'}`,
+          impact_color: dataCenterImpact(dc.power_capacity_mw).color,
           status: dc.status
         }
       }))
@@ -3770,7 +3674,7 @@ export default function ClimateStudioView() {
       })
     }
 
-    // Layer 1: Outer glow — color by grid strain, sized by power
+    // Layer 1: Outer glow — colour by impact level, sized by power
     if (!map.getLayer('datacenter-glow')) {
       map.addLayer({
         id: 'datacenter-glow',
@@ -3781,11 +3685,7 @@ export default function ClimateStudioView() {
             'interpolate', ['linear'], ['get', 'power_capacity_mw'],
             100, 18, 500, 26, 1000, 34, 1500, 42
           ],
-          'circle-color': [
-            'match', ['get', 'grid_strain'],
-            'critical', '#ef4444', 'high', '#f97316', 'moderate', '#eab308', 'low', '#22c55e',
-            '#eab308'
-          ],
+          'circle-color': ['get', 'impact_color'],
           'circle-opacity': 0.2,
           'circle-blur': 0.7
         }
@@ -3802,11 +3702,7 @@ export default function ClimateStudioView() {
           'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 8, 6, 11, 10, 14, 14, 18],
           'circle-color': '#1a1a2e',
           'circle-stroke-width': 2.5,
-          'circle-stroke-color': [
-            'match', ['get', 'grid_strain'],
-            'critical', '#ef4444', 'high', '#f97316', 'moderate', '#eab308', 'low', '#22c55e',
-            '#eab308'
-          ],
+          'circle-stroke-color': ['get', 'impact_color'],
           'circle-opacity': 0.95
         }
       }, getBeforeId(map, 'datacenter-circle'))
@@ -3837,7 +3733,7 @@ export default function ClimateStudioView() {
         type: 'symbol',
         source: 'ai-datacenters',
         layout: {
-          'text-field': ['concat', ['get', 'company'], ' \u26A1', ['to-string', ['get', 'power_capacity_mw']], 'MW'],
+          'text-field': ['get', 'label'],
           'text-font': ['Open Sans Semibold', 'Arial Unicode MS Bold'],
           'text-size': 11,
           'text-offset': [0, 1.8],
@@ -3857,7 +3753,7 @@ export default function ClimateStudioView() {
     map.on('click', 'datacenter-circle', (e) => {
       if (!e.features || e.features.length === 0) return
       const props = e.features[0].properties
-      const fullDC = aiDatacentersData.datacenters.find((dc: any) => dc.id === props?.id)
+      const fullDC = aiDataCenters.find(dc => dc.id === props?.id)
       if (!fullDC) return
 
       // Close other panels
@@ -3866,26 +3762,7 @@ export default function ClimateStudioView() {
       setSelectedFactory(null)
       setSelectedDam(null)
 
-      setSelectedDataCenter({
-        id: fullDC.id,
-        name: fullDC.name,
-        company: fullDC.company,
-        location: fullDC.location,
-        purpose: fullDC.purpose,
-        status: fullDC.status,
-        power_capacity_mw: fullDC.power_capacity_mw,
-        power_source: fullDC.power_source,
-        cooling_type: fullDC.cooling_type,
-        gpu_count: fullDC.gpu_count,
-        gpu_type: fullDC.gpu_type,
-        investment_usd: fullDC.investment_usd,
-        campus_acres: fullDC.campus_acres,
-        building_sqft: fullDC.building_sqft,
-        jobs: fullDC.jobs,
-        timeline: fullDC.timeline,
-        environmental_impact: fullDC.environmental_impact,
-        notes: fullDC.notes
-      })
+      setSelectedDataCenter(fullDC)
     })
 
     // Cursor on hover
@@ -4378,11 +4255,13 @@ export default function ClimateStudioView() {
           </div>
 
           {/* Water Access Layers Panel */}
-          <div className={`widget-container flex flex-col flex-1 min-h-0 pointer-events-auto${mobileLayersOpen ? '' : ' mobile-collapsed'}`}>
+          {/* Same layout as the Features panel: no padding on the panel, so the dividers
+              run edge to edge; the header, list and footer each carry their own insets. */}
+          <div className={`widget-container flex flex-col flex-1 min-h-0 pointer-events-auto${mobileLayersOpen ? '' : ' mobile-collapsed'}`} style={{ padding: 0 }}>
             {/* Header with Manage Layers dropdown. On phones the header also
                 collapses the panel; the chevron and the collapse are phone-only
                 (see .mobile-only / .mobile-collapsed in globals.css). */}
-            <div className="flex items-center justify-between mb-3 flex-shrink-0">
+            <div className="flex items-center justify-between px-4 pt-4 pb-3 flex-shrink-0">
               <h3 className="text-sm font-semibold">Layers</h3>
               <div className="flex items-center gap-2">
               <div className="relative mobile-collapsed-hide" ref={manageLayersDropdownRef}>
@@ -4423,7 +4302,7 @@ export default function ClimateStudioView() {
 
             {/* Layers List with divider */}
             <div className="border-t border-b border-border/100 flex flex-col flex-1 min-h-0">
-              <div className="layer-list-scroll space-y-2 overflow-y-auto flex-1 py-3 rounded-b-lg">
+              <div className="space-y-2 overflow-y-auto flex-1 px-4 py-3">
                 {/* Metro Weather Layer */}
                 {layersInWidget.metroWeather && (
                   <div className={`layer-card cursor-pointer ${showMetroHumidityLayer ? 'active' : ''}`} onClick={() => setShowMetroHumidityLayer(!showMetroHumidityLayer)}>
@@ -4434,7 +4313,7 @@ export default function ClimateStudioView() {
                       </div>
                       {showSourceInfo && (
                         <p className="text-[11px] text-muted-foreground/80 truncate">
-                          Source: <span className="font-medium text-foreground">NOAA / NASA</span>
+                          Source: <span className="font-medium text-foreground">{METRO_WEATHER_SOURCE}</span>
                         </p>
                       )}
                     </div>
@@ -4486,7 +4365,7 @@ export default function ClimateStudioView() {
                       </div>
                       {showSourceInfo && (
                         <p className="text-[11px] text-muted-foreground/80 truncate">
-                          Source: <span className="font-medium text-foreground">Public filings, DOE</span>
+                          Source: <span className="font-medium text-foreground">{AI_DATA_CENTER_SOURCE}</span>
                         </p>
                       )}
                     </div>
@@ -4540,7 +4419,7 @@ export default function ClimateStudioView() {
                       </div>
                       {showSourceInfo && (
                         <p className="text-[11px] text-muted-foreground/80 truncate">
-                          Source: <span className="font-medium text-foreground">Natural Earth / USGS</span>
+                          Source: <span className="font-medium text-foreground">{RIVER_FLOW_SOURCE}</span>
                         </p>
                       )}
                     </div>
@@ -4568,7 +4447,7 @@ export default function ClimateStudioView() {
                       </div>
                       {showSourceInfo && (
                         <p className="text-[11px] text-muted-foreground/80 truncate">
-                          Source: <span className="font-medium text-foreground">USBR / MWD</span>
+                          Source: <span className="font-medium text-foreground">{CANAL_SOURCE}</span>
                         </p>
                       )}
                     </div>
@@ -4724,7 +4603,7 @@ export default function ClimateStudioView() {
                       </div>
                       {showSourceInfo && (
                         <p className="text-[11px] text-muted-foreground/80 truncate">
-                          Source: <span className="font-medium text-foreground">USGS</span>
+                          Source: <span className="font-medium text-foreground">{AQUIFER_SOURCE}</span>
                         </p>
                       )}
                     </div>
@@ -4828,7 +4707,7 @@ export default function ClimateStudioView() {
                       </div>
                       {showSourceInfo && (
                         <p className="text-[11px] text-muted-foreground/80 truncate">
-                          Source: <span className="font-medium text-foreground">USGS National Elevation Dataset</span>
+                          Source: <span className="font-medium text-foreground">NASA SRTM (USGS/SRTMGL1_003) via Earth Engine</span>
                         </p>
                       )}
                     </div>
@@ -4848,7 +4727,7 @@ export default function ClimateStudioView() {
             </div>
 
             {/* Footer with View All/Remove All and Source toggle */}
-            <div className="flex items-center justify-between pt-3 flex-shrink-0">
+            <div className="flex items-center justify-between px-4 py-3 flex-shrink-0">
               <button
                 className="text-[11px] font-semibold text-[#5a7cec] hover:text-[#4a6cd6] transition-colors bg-transparent border-none"
                 onClick={() => {
@@ -4991,27 +4870,6 @@ export default function ClimateStudioView() {
                             </div>
                           </div>
 
-                          {/* Climate Risk Filters */}
-                          <div>
-                            <h4 className="text-xs font-semibold mb-2 text-muted-foreground">Climate Risk</h4>
-                            <div className="space-y-2">
-                              <label className="flex items-center gap-2">
-                                <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                                <input type="checkbox" className="accent-blue-500" defaultChecked />
-                                <span className="text-sm">Low (0-3)</span>
-                              </label>
-                              <label className="flex items-center gap-2">
-                                <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                                <input type="checkbox" className="accent-blue-500" defaultChecked />
-                                <span className="text-sm">Medium (4-6)</span>
-                              </label>
-                              <label className="flex items-center gap-2">
-                                <div className="w-3 h-3 rounded-full bg-orange-500"></div>
-                                <input type="checkbox" className="accent-blue-500" defaultChecked />
-                                <span className="text-sm">High (7-10)</span>
-                              </label>
-                            </div>
-                          </div>
                         </>
                       )}
                     </div>
@@ -5074,6 +4932,9 @@ export default function ClimateStudioView() {
                               <span className="text-[11px] text-foreground/70">Natural - Unimpacted flow</span>
                             </div>
                           </div>
+                          <p className="mt-2 text-[10px] leading-snug text-muted-foreground" data-testid="river-flow-caveat">
+                            {RIVER_FLOW_CAVEAT}
+                          </p>
                         </>
                       )}
                     </div>
@@ -5108,24 +4969,7 @@ export default function ClimateStudioView() {
                             </p>
                           </div>
                           {/* Legend */}
-                          <div className="space-y-1.5">
-                            <div className="flex items-center gap-2">
-                              <div className="w-5 h-1 rounded" style={{ backgroundColor: '#dc2626' }}></div>
-                              <span className="text-[11px] text-foreground/70">Non-operational / Dry</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <div className="w-5 h-1 rounded" style={{ backgroundColor: '#f59e0b' }}></div>
-                              <span className="text-[11px] text-foreground/70">Limited capacity</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <div className="w-5 h-1 rounded" style={{ backgroundColor: '#fbbf24' }}></div>
-                              <span className="text-[11px] text-foreground/70">Reduced flow</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <div className="w-5 h-1 rounded" style={{ backgroundColor: '#3b82f6' }}></div>
-                              <span className="text-[11px] text-foreground/70">Full capacity / Operational</span>
-                            </div>
-                          </div>
+                          <CanalLegend />
                         </>
                       )}
                     </div>
@@ -5339,25 +5183,8 @@ export default function ClimateStudioView() {
                             />
                           </div>
 
-                          {/* Temperature Legend */}
-                          <div className="mt-4 space-y-2">
-                            <h4 className="text-xs font-semibold text-foreground">
-                              {controls.temperatureMode === 'anomaly' ? 'Temperature Anomaly' : 'Temperature'}
-                            </h4>
-                            <div className="h-3 w-full rounded" style={{
-                              background: 'linear-gradient(to right, #0571b0 0%, #92c5de 25%, #ffffbf 50%, #f4a582 75%, #ca0020 100%)'
-                            }} />
-                            <div className="flex justify-between text-[9px] text-muted-foreground">
-                              <span>0°</span>
-                              <span>1°</span>
-                              <span>2°</span>
-                              <span>3°</span>
-                              <span>4°</span>
-                              <span>5°</span>
-                              <span>6°</span>
-                              <span>8°+</span>
-                            </div>
-                          </div>
+                          {/* Temperature Legend: same scales and palettes as the tiles */}
+                          <TemperatureLegend mode={controls.temperatureMode} />
                         </div>
                       )}
                     </div>
@@ -5478,33 +5305,24 @@ export default function ClimateStudioView() {
                           {/* Legend */}
                           <div className="space-y-3 pt-3 border-t border-border/40">
                             <div>
-                              <h4 className="text-xs font-semibold text-muted-foreground mb-2">Danger Level</h4>
-                              <p className="text-[10px] text-muted-foreground mb-2">Size, color & opacity increase with danger</p>
+                              <h4 className="text-xs font-semibold text-muted-foreground mb-2">Wet-bulb events per year</h4>
+                              <p className="text-[10px] text-muted-foreground mb-2" data-testid="wet-bulb-legend-note">
+                                SSP5-8.5 only · NASA NEX-GDDP-CMIP6 · each dot is a 50 km average around the metro centre
+                              </p>
                               <div className="space-y-1.5">
-                                <div className="flex items-center gap-2">
-                                  <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#93c5fd', opacity: 0.3 }}></div>
-                                  <span className="text-[11px] text-foreground">Minimal risk</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                  <div className="w-4 h-4 rounded-full" style={{ backgroundColor: '#fde047', opacity: 0.5 }}></div>
-                                  <span className="text-[11px] text-foreground">Low risk</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                  <div className="w-5 h-5 rounded-full" style={{ backgroundColor: '#fbbf24', opacity: 0.6 }}></div>
-                                  <span className="text-[11px] text-foreground">Moderate risk</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                  <div className="w-6 h-6 rounded-full" style={{ backgroundColor: '#fb923c', opacity: 0.7 }}></div>
-                                  <span className="text-[11px] text-foreground">Elevated risk</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                  <div className="w-7 h-7 rounded-full" style={{ backgroundColor: '#ef4444', opacity: 0.8 }}></div>
-                                  <span className="text-[11px] text-foreground">High risk</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                  <div className="w-8 h-8 rounded-full" style={{ backgroundColor: '#991b1b', opacity: 0.9 }}></div>
-                                  <span className="text-[11px] text-foreground">Extreme danger</span>
-                                </div>
+                                {[
+                                  ['#93c5fd', 'None'],
+                                  ['#fde047', '1–3'],
+                                  ['#fbbf24', '4–10'],
+                                  ['#fb923c', '11–25'],
+                                  ['#ef4444', '26–50'],
+                                  ['#991b1b', 'More than 50'],
+                                ].map(([c, label]) => (
+                                  <div key={label} className="flex items-center gap-2">
+                                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: c }}></div>
+                                    <span className="text-[11px] text-foreground">{label}</span>
+                                  </div>
+                                ))}
                               </div>
                             </div>
                           </div>
@@ -5684,18 +5502,7 @@ export default function ClimateStudioView() {
                     onClick={() => {
                       if (collapsedFeatures.size === 0) {
                         // Collapse all
-                        setCollapsedFeatures(new Set([
-                          'metroWeather',
-                          'factories',
-                          'rivers',
-                          'canals',
-                          'aquifers',
-                          'temperature',
-                          'precipitation',
-                          'wetBulb',
-                          'metroHumidity',
-                          'topographic'
-                        ]))
+                        setCollapsedFeatures(new Set(FEATURE_SECTION_KEYS))
                       } else {
                         // Expand all
                         setCollapsedFeatures(new Set())
@@ -6061,27 +5868,6 @@ export default function ClimateStudioView() {
                               </div>
                             </div>
 
-                            {/* Climate Risk Filters */}
-                            <div>
-                              <h4 className="text-xs font-semibold mb-2 text-muted-foreground">Climate Risk</h4>
-                              <div className="space-y-2">
-                                <label className="flex items-center gap-2">
-                                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                                  <input type="checkbox" className="accent-blue-500" defaultChecked />
-                                  <span className="text-sm">Low (0-3)</span>
-                                </label>
-                                <label className="flex items-center gap-2">
-                                  <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                                  <input type="checkbox" className="accent-blue-500" defaultChecked />
-                                  <span className="text-sm">Medium (4-6)</span>
-                                </label>
-                                <label className="flex items-center gap-2">
-                                  <div className="w-3 h-3 rounded-full bg-orange-500"></div>
-                                  <input type="checkbox" className="accent-blue-500" defaultChecked />
-                                  <span className="text-sm">High (7-10)</span>
-                                </label>
-                              </div>
-                            </div>
                           </>
                         )}
                       </div>
@@ -6143,6 +5929,9 @@ export default function ClimateStudioView() {
                                 <span className="text-[11px] text-foreground/70">Natural - Unimpacted flow</span>
                               </div>
                             </div>
+                            <p className="mt-2 text-[10px] leading-snug text-muted-foreground" data-testid="river-flow-caveat">
+                              {RIVER_FLOW_CAVEAT}
+                            </p>
                           </>
                         )}
                       </div>
@@ -6177,24 +5966,7 @@ export default function ClimateStudioView() {
                               </p>
                             </div>
                             {/* Legend */}
-                            <div className="space-y-1.5">
-                              <div className="flex items-center gap-2">
-                                <div className="w-5 h-1 rounded" style={{ backgroundColor: '#dc2626' }}></div>
-                                <span className="text-[11px] text-foreground/70">Non-operational / Dry</span>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <div className="w-5 h-1 rounded" style={{ backgroundColor: '#f59e0b' }}></div>
-                                <span className="text-[11px] text-foreground/70">Limited capacity</span>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <div className="w-5 h-1 rounded" style={{ backgroundColor: '#fbbf24' }}></div>
-                                <span className="text-[11px] text-foreground/70">Reduced flow</span>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <div className="w-5 h-1 rounded" style={{ backgroundColor: '#3b82f6' }}></div>
-                                <span className="text-[11px] text-foreground/70">Full capacity / Operational</span>
-                              </div>
-                            </div>
+                            <CanalLegend />
                           </>
                         )}
                       </div>
@@ -6285,25 +6057,8 @@ export default function ClimateStudioView() {
                               />
                             </div>
 
-                            {/* Temperature Legend */}
-                            <div className="mt-4 space-y-2">
-                              <h4 className="text-xs font-semibold text-foreground">
-                                {controls.temperatureMode === 'anomaly' ? 'Temperature Anomaly' : 'Temperature'}
-                              </h4>
-                              <div className="h-3 w-full rounded" style={{
-                                background: 'linear-gradient(to right, #0571b0 0%, #92c5de 25%, #ffffbf 50%, #f4a582 75%, #ca0020 100%)'
-                              }} />
-                              <div className="flex justify-between text-[9px] text-muted-foreground">
-                                <span>0°</span>
-                                <span>1°</span>
-                                <span>2°</span>
-                                <span>3°</span>
-                                <span>4°</span>
-                                <span>5°</span>
-                                <span>6°</span>
-                                <span>8°+</span>
-                              </div>
-                            </div>
+                            {/* Temperature Legend: same scales and palettes as the tiles */}
+                            <TemperatureLegend mode={controls.temperatureMode} />
                           </div>
                         )}
                       </div>
@@ -6421,11 +6176,11 @@ export default function ClimateStudioView() {
                     {/* Wet Bulb Temperature Controls */}
                     {isWetBulbActive && (
                       <div className="feature-card">
-                        <div className="flex items-center justify-between cursor-pointer mb-2.5" onClick={() => { const n = new Set(collapsedFeatures); n.has('wetbulb') ? n.delete('wetbulb') : n.add('wetbulb'); setCollapsedFeatures(n) }}>
+                        <div className="flex items-center justify-between cursor-pointer mb-2.5" onClick={() => { const n = new Set(collapsedFeatures); n.has('wetBulb') ? n.delete('wetBulb') : n.add('wetBulb'); setCollapsedFeatures(n) }}>
                           <h4 className="text-[13px] font-semibold">Wet Bulb Temperature</h4>
-                          <ChevronDown className={`h-4 w-4 transition-transform ${collapsedFeatures.has('wetbulb') ? '-rotate-90' : ''}`} />
+                          <ChevronDown className={`h-4 w-4 transition-transform ${collapsedFeatures.has('wetBulb') ? '-rotate-90' : ''}`} />
                         </div>
-                        {!collapsedFeatures.has('wetbulb') && (
+                        {!collapsedFeatures.has('wetBulb') && (
                           <div className="space-y-3">
                             {/* Opacity Control */}
                             <div className="space-y-2">
@@ -6456,8 +6211,7 @@ export default function ClimateStudioView() {
                       onClick={() => {
                         if (collapsedFeatures.size === 0) {
                           // Collapse all
-                          const allFeatures = new Set(['metroWeather', 'factories', 'rivers', 'canals', 'temperature', 'precipitation', 'wetbulb', 'aquifers', 'sealevel'])
-                          setCollapsedFeatures(allFeatures)
+                          setCollapsedFeatures(new Set(FEATURE_SECTION_KEYS))
                         } else {
                           // Expand all
                           setCollapsedFeatures(new Set())
@@ -6508,7 +6262,13 @@ export default function ClimateStudioView() {
           <div className="detail-popup-panel safari-modal-fix z-[1000] pointer-events-auto">
             <AIDataCenterDetailPanel
               datacenter={selectedDataCenter}
+              key={selectedDataCenter.id}
               onClose={() => setSelectedDataCenter(null)}
+              sameLocation={aiDataCenters.filter(dc =>
+                dc.id !== selectedDataCenter.id &&
+                dc.location.coordinates.lat === selectedDataCenter.location.coordinates.lat &&
+                dc.location.coordinates.lon === selectedDataCenter.location.coordinates.lon)}
+              onSelect={setSelectedDataCenter}
             />
           </div>
         )
@@ -6627,80 +6387,7 @@ export default function ClimateStudioView() {
             }}
           >
             {(metroHumidityData as any).features.map((feature: any, index: number) => {
-              const { city, lat, lng, humidity_projections } = feature.properties
-
-              // Helper function to get humidity data for year with interpolation
-              const getHumidityDataForYear = (projections: any, year: number) => {
-                const yearStr = year.toString()
-                if (projections[yearStr]) return projections[yearStr]
-
-                const years = Object.keys(projections).map(Number).sort((a, b) => a - b)
-                let lowerYear = years[0]
-                let upperYear = years[years.length - 1]
-
-                for (let i = 0; i < years.length - 1; i++) {
-                  if (years[i] <= year && years[i + 1] >= year) {
-                    lowerYear = years[i]
-                    upperYear = years[i + 1]
-                    break
-                  }
-                }
-
-                if (year <= lowerYear) return projections[lowerYear.toString()]
-                if (year >= upperYear) return projections[upperYear.toString()]
-
-                const ratio = (year - lowerYear) / (upperYear - lowerYear)
-                const lower = projections[lowerYear.toString()]
-                const upper = projections[upperYear.toString()]
-
-                return {
-                  peak_humidity: Math.round(lower.peak_humidity + (upper.peak_humidity - lower.peak_humidity) * ratio),
-                  wet_bulb_events: Math.round(lower.wet_bulb_events + (upper.wet_bulb_events - lower.wet_bulb_events) * ratio),
-                  days_over_95F: Math.round((lower.days_over_95F || 0) + ((upper.days_over_95F || 0) - (lower.days_over_95F || 0)) * ratio),
-                  days_over_100F: Math.round((lower.days_over_100F || 0) + ((upper.days_over_100F || 0) - (lower.days_over_100F || 0)) * ratio)
-                }
-              }
-
-              const humidityData = getHumidityDataForYear(humidity_projections, projectionYear)
-
-              // Get temperature data for this city
-              const getTempDataForCity = (cityName: string, year: number) => {
-                const normalizedCity = cityName.toLowerCase().trim()
-
-                const tempCity = Object.values(metroTemperatureData).find((city: any) => {
-                  const tempCityName = city.name.toLowerCase().trim()
-                  if (tempCityName === normalizedCity) return true
-
-                  const cityBase = normalizedCity.split(',')[0].trim()
-                  const tempCityBase = tempCityName.split(',')[0].trim()
-                  if (cityBase === tempCityBase) return true
-                  if (tempCityName.includes(cityBase) || cityBase.includes(tempCityBase)) return true
-
-                  return false
-                }) as any
-
-                if (!tempCity?.projections) return null
-
-                let mappedScenario = controls.scenario
-                if (controls.scenario === 'rcp26') mappedScenario = 'ssp126'
-                else if (controls.scenario === 'rcp45') mappedScenario = 'ssp245'
-                else if (controls.scenario === 'rcp60') mappedScenario = 'ssp370'
-                else if (controls.scenario === 'rcp85') mappedScenario = 'ssp585'
-
-                const scenarioData = tempCity.projections[mappedScenario] || tempCity.projections['ssp245']
-                if (!scenarioData) return null
-
-                const decades = Object.keys(scenarioData).map(Number).sort((a, b) => a - b)
-                if (decades.length === 0) return null
-
-                const closestDecade = decades.reduce((prev, curr) =>
-                  Math.abs(curr - year) < Math.abs(prev - year) ? curr : prev
-                )
-
-                return scenarioData[closestDecade]
-              }
-
-              const tempData = getTempDataForCity(city, projectionYear)
+              const { city, lat, lng } = feature.properties
 
               // Convert lat/lng to screen coordinates
               const point = mapRef.current!.project([lng, lat])
@@ -6730,7 +6417,7 @@ export default function ClimateStudioView() {
                       Replaces MetroHumidityBubble; old humidityData/tempData feeds above are
                       superseded — the card reads the same source JSONs itself. */}
                   <div onClick={() => setActiveBubbleIndex(index)}>
-                    <MetroMapCard metroName={city} year={projectionYear} />
+                    <MetroMapCard metroName={city} year={projectionYear} scenario={controls.scenario} />
                   </div>
                 </div>
               )
@@ -6746,6 +6433,7 @@ export default function ClimateStudioView() {
           mapRef={mapRef}
           theme={theme}
           projectionYear={projectionYear}
+          scenario={controls.scenario}
           showMetroHumidityLayer={showMetroHumidityLayer}
         />
       )}
@@ -6778,11 +6466,13 @@ function MetroCityDots({
   mapRef,
   theme,
   projectionYear,
+  scenario,
   showMetroHumidityLayer
 }: {
   mapRef: MutableRefObject<mapboxgl.Map | null>
   theme: string
   projectionYear: number
+  scenario: string
   showMetroHumidityLayer: boolean
 }) {
   const [, forceDotsUpdate] = useState(0)
@@ -6920,10 +6610,64 @@ function MetroCityDots({
               zIndex: 850
             }}
           >
-            <MetroMapCard metroName={city} year={projectionYear} onClose={() => setSelectedCity(null)} />
+            <MetroMapCard metroName={city} year={projectionYear} scenario={scenario} onClose={() => setSelectedCity(null)} />
           </div>
         )
       })()}
+    </div>
+  )
+}
+
+/**
+ * Legend for the Future Temperature Anomaly layer. Scales and palettes match the
+ * tile services (qgis-processing/services/nasa_ee_climate.py and
+ * microclimate_downscaling.py). It used to show a blue-red 0-8° bar in both modes
+ * while the anomaly tiles were white-red and the actual tiles ran 10-40 °C.
+ */
+function TemperatureLegend({ mode }: { mode: string }) {
+  const anomaly = mode === 'anomaly'
+  const gradient = anomaly
+    ? 'linear-gradient(to right, #ffffff, #fef08a, #facc15, #fb923c, #ea580c, #dc2626, #991b1b, #7f1d1d)'
+    : 'linear-gradient(to right, #1e3a8a, #3b82f6, #fef08a, #fb923c, #ef4444, #7f1d1d, #450a0a)'
+  const ticks = anomaly ? ['0°', '2°', '4°', '6°', '8°C+'] : ['10°', '20°', '30°', '40°C']
+  return (
+    <div className="mt-4 space-y-2" data-testid="temperature-legend">
+      <h4 className="text-xs font-semibold text-foreground">
+        {anomaly ? 'Change in mean daily max temperature' : 'Mean daily max temperature'}
+      </h4>
+      <div className="h-3 w-full rounded" style={{ background: gradient }} />
+      <div className="flex justify-between text-[9px] text-muted-foreground">
+        {ticks.map(t => <span key={t}>{t}</span>)}
+      </div>
+      {anomaly && (
+        <p className="text-[10px] leading-snug text-muted-foreground">
+          vs 1995–2014, same model (ACCESS-CM2) historical run · NASA NEX-GDDP-CMIP6
+        </p>
+      )}
+    </div>
+  )
+}
+
+/** Canal legend: the same colours as CANAL_LINE_COLOR, and what they are based on. */
+function CanalLegend() {
+  const rows: Array<[string, string]> = [
+    ['#dc2626', 'Critical: projected flow under 60% or dry, serves water-poor cities'],
+    ['#f97316', 'High'],
+    ['#eab308', 'Moderate'],
+    ['#22c55e', 'Low: projected flow 90% or more'],
+    ['#94a3b8', 'No projection for this year and scenario'],
+  ]
+  return (
+    <div className="space-y-1.5">
+      {rows.map(([c, label]) => (
+        <div key={c} className="flex items-center gap-2">
+          <div className="w-5 h-1 rounded" style={{ backgroundColor: c }}></div>
+          <span className="text-[11px] text-foreground/70">{label}</span>
+        </div>
+      ))}
+      <p className="mt-2 text-[10px] leading-snug text-muted-foreground" data-testid="canal-caveat">
+        Illustrative model: canal risk comes from the river model&apos;s hand-set regional decline rates, not measured canal flow.
+      </p>
     </div>
   )
 }

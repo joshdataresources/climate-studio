@@ -103,6 +103,15 @@ export interface WaterResult {
    * The remainder (unmapped rivers/reservoirs, groundwater, Great Lakes,
    * desal/recycled) is held at a present-day value, so it does not trend. */
   projectedShare: number
+  /** Portfolio metros only: share (0–1) of total supply by source type, split into
+   *  the part that follows a projected river flow and the part held at a present-day
+   *  value. All values together sum to 1. */
+  supplySplit?: SupplySplit
+}
+
+export interface SupplySplit {
+  projected: Record<string, number>
+  held: Record<string, number>
 }
 
 export interface MetroResilience {
@@ -124,6 +133,8 @@ export interface MetroResilience {
   waterCoverage: 'portfolio' | 'river' | 'fallback'
   /** See WaterResult.projectedShare. */
   waterProjectedShare: number
+  /** See WaterResult.supplySplit. */
+  waterSupplySplit?: SupplySplit
   scenario: ResilienceScenario
   /** 'nri' when FEMA county data backs fire/flood/capacity. */
   nriCoverage: 'nri' | 'none'
@@ -133,8 +144,21 @@ export interface MetroResilience {
 const round1 = (x: number) => Math.round(x * 10) / 10
 const cityKey = (name: string) => (name || '').split(',')[0].trim().toLowerCase()
 
-function snapDecade(year: number): number {
-  return RESILIENCE_DECADES.reduce((a, b) => (Math.abs(b - year) < Math.abs(a - year) ? b : a))
+/** The decade (2025 = 2025-2034, ...) that contains the year, clamped to the data. */
+export function snapDecade(year: number): number {
+  const first = RESILIENCE_DECADES[0], last = RESILIENCE_DECADES[RESILIENCE_DECADES.length - 1]
+  return Math.min(last, Math.max(first, first + Math.floor((year - first) / 10) * 10))
+}
+
+/** NEX-GDDP-CMIP6 daily data ends in 2100, so the last decade is 2095-2100. */
+export function decadeRangeLabel(decade: number): string {
+  return `${decade}–${Math.min(decade + 9, 2100)}`
+}
+
+/** The index has SSP2-4.5 and SSP5-8.5 heat sources only. The dashboard's low
+ *  scenario (SSP1-2.6) has no index, so it is shown under SSP2-4.5 and labelled. */
+export function toResilienceScenario(scenario: string): ResilienceScenario {
+  return scenario === 'ssp585' ? 'ssp585' : 'ssp245'
 }
 
 function norm(x: number, lo: number, hi: number): number {
@@ -300,8 +324,10 @@ function portfolioWaterScore(metroKey: string, dec: number, scenario: Resilience
   if (!acc?.portfolio?.length) return null
   let score = 0
   let projectedShare = 0
+  const split: SupplySplit = { projected: {}, held: {} }
   for (const item of acc.portfolio) {
     const name = String(item.name ?? '')
+    let projected = false
     let h: number
     if (item.type === 'desalination') h = 92
     else if (item.type === 'recycled') h = 90
@@ -313,6 +339,7 @@ function portfolioWaterScore(metroKey: string, dec: number, scenario: Resilience
       const rk = riverKeyFromName(name)
       const pct = rk ? flowPct(rk, dec, scenario) : null
       if (pct != null) {
+        projected = true
         projectedShare += item.share ?? 0
         // reservoirs buffer variability slightly; long conveyance adds risk
         h = pct + (item.type === 'reservoir' ? 4 : item.type === 'imported' ? -5 : 0)
@@ -321,6 +348,12 @@ function portfolioWaterScore(metroKey: string, dec: number, scenario: Resilience
       }
     }
     score += (item.share ?? 0) * h
+    const side = projected ? split.projected : split.held
+    side[item.type] = (side[item.type] ?? 0) + (item.share ?? 0)
+  }
+  const total = [...Object.values(split.projected), ...Object.values(split.held)].reduce((a, b) => a + b, 0)
+  if (total > 0) {
+    for (const side of [split.projected, split.held]) for (const k of Object.keys(side)) side[k] /= total
   }
   const byType: Record<string, number> = {}
   for (const i of acc.portfolio) byType[i.type] = (byType[i.type] ?? 0) + (i.share ?? 0)
@@ -334,6 +367,7 @@ function portfolioWaterScore(metroKey: string, dec: number, scenario: Resilience
     source: `Supply: ${top}`,
     coverage: 'portfolio',
     projectedShare: Math.min(1, projectedShare),
+    supplySplit: split,
   }
 }
 
@@ -483,6 +517,7 @@ export function metroResilience(
     waterSource: water.source,
     waterCoverage: water.coverage,
     waterProjectedShare: water.projectedShare,
+    waterSupplySplit: water.supplySplit,
     scenario,
     nriCoverage: nri[metroKey] ? 'nri' : 'none',
     county: nri[metroKey]?.county,

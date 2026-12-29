@@ -1,707 +1,4434 @@
 {
   "metadata": {
-    "version": "1.0",
-    "last_updated": "2026-02-09",
-    "total_datacenters": 20,
-    "total_investment": "$600B+",
-    "total_power_capacity_gw": "15+",
-    "description": "Major AI data center facilities in the US (2024-2026)",
-    "research_status": "Phase 1 - Initial Data Collection"
+    "source": "Epoch AI, \"AI data centers\"",
+    "source_url": "https://epoch.ai/data/data-centers-documentation",
+    "license": "Creative Commons Attribution (CC BY)",
+    "changes": "US sites only; one record per site; coordinates added",
+    "coordinates": "© OpenStreetMap contributors (ODbL), US Census geocoder, Epoch AI links",
+    "retrieved": "2026-12-20",
+    "total_datacenters": 79,
+    "operating": 61,
+    "operating_power_mw": 17376
   },
   "datacenters": [
     {
-      "id": "msft-fairwater-wi",
-      "name": "Microsoft Fairwater Data Center",
-      "company": "Microsoft",
-      "location": {
-        "city": "Mount Pleasant",
-        "state": "Wisconsin",
-        "county": "Racine",
-        "coordinates": { "lat": 42.7258, "lon": -87.8364 }
-      },
-      "purpose": "AI Training & Inference",
-      "status": "under_construction",
-      "power_capacity_mw": 350,
-      "power_source": "Grid + Renewables",
-      "cooling_type": "Zero-water liquid cooling",
-      "gpu_count": 400000,
-      "gpu_type": "NVIDIA GB200/GB300",
-      "investment_usd": 7000000000,
-      "campus_acres": 315,
-      "building_sqft": 1200000,
-      "jobs": { "permanent": 200, "construction": 5000 },
-      "timeline": {
-        "announced": "2024-03-15",
-        "construction_start": "2024-06-01",
-        "expected_operational": "2026-03-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 3066000,
-        "water_usage_gallons_per_day": 0,
-        "carbon_offset_commitment": true,
-        "grid_strain": "moderate",
-        "power_equivalent": "Equivalent to 280,000 homes"
-      },
-      "notes": "World's most powerful AI data center prototype. Pioneered zero-water liquid cooling. Blueprint for Microsoft's global AI factory network."
-    },
-    {
-      "id": "aws-rainier-in",
-      "name": "AWS Project Rainier Campus",
-      "company": "Amazon (AWS)",
-      "location": {
-        "city": "New Carlisle",
-        "state": "Indiana",
-        "county": "St. Joseph",
-        "coordinates": { "lat": 41.7031, "lon": -86.5086 }
-      },
-      "purpose": "AI Training (Anthropic Claude Models)",
-      "status": "operational",
-      "power_capacity_mw": 500,
-      "power_source": "Grid + Nuclear (planned)",
-      "cooling_type": "Liquid + Air Hybrid",
-      "gpu_count": 500000,
-      "gpu_type": "Amazon Trainium 2",
-      "investment_usd": 11000000000,
-      "campus_acres": 1200,
-      "building_sqft": 3000000,
-      "jobs": { "permanent": 1000, "construction": 8000 },
-      "timeline": {
-        "announced": "2023-09-25",
-        "construction_start": "2024-01-15",
-        "operational": "2025-10-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 4380000,
-        "water_usage_gallons_per_day": 3500000,
-        "carbon_offset_commitment": true,
-        "grid_strain": "high",
-        "power_equivalent": "Equivalent to 400,000 homes"
-      },
-      "notes": "Largest AI-dedicated cluster in the world. First major non-NVIDIA AI cluster at hyperscale, built on Amazon's custom Trainium 2 silicon. 30 data centers consuming 2.2 GW total."
-    },
-    {
-      "id": "meta-columbus-oh",
-      "name": "Meta AI Data Center",
+      "id": "meta-hyperion",
+      "name": "Meta Hyperion",
       "company": "Meta",
+      "owners": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
       "location": {
-        "city": "New Albany",
-        "state": "Ohio",
-        "county": "Franklin",
-        "coordinates": { "lat": 40.0815, "lon": -82.8085 }
+        "address": "Holly Ridge, LA 71269",
+        "city": "Holly Ridge",
+        "state": "LA",
+        "coordinates": {
+          "lat": 32.52892,
+          "lon": -91.63608
+        },
+        "approximate": false
       },
-      "purpose": "AI Training (Llama Models)",
-      "status": "operational",
-      "power_capacity_mw": 500,
-      "power_source": "Grid + Solar PPA",
-      "cooling_type": "Air + Temporary High-Density Tents",
-      "gpu_count": 300000,
-      "gpu_type": "NVIDIA H100 / H200",
-      "investment_usd": 4500000000,
-      "campus_acres": 400,
-      "building_sqft": 2500000,
-      "jobs": { "permanent": 300, "construction": 3000 },
-      "timeline": {
-        "announced": "2022-06-15",
-        "construction_start": "2022-10-01",
-        "operational": "2024-09-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 4380000,
-        "water_usage_gallons_per_day": 4200000,
-        "carbon_offset_commitment": true,
-        "grid_strain": "high",
-        "power_equivalent": "Equivalent to 400,000 homes"
-      },
-      "notes": "Trains Meta's latest Llama models. Mixes traditional buildings with temporary high-density 'tents' for rapid GPU deployment."
-    },
-    {
-      "id": "meta-richland-la",
-      "name": "Meta Louisiana AI Campus",
-      "company": "Meta",
-      "location": {
-        "city": "Richland Parish",
-        "state": "Louisiana",
-        "county": "Richland",
-        "coordinates": { "lat": 32.4180, "lon": -91.7140 }
-      },
-      "purpose": "AI Training & Inference",
       "status": "under_construction",
-      "power_capacity_mw": 800,
-      "power_source": "Grid + Natural Gas",
-      "cooling_type": "Liquid Cooling",
-      "gpu_count": 500000,
-      "gpu_type": "NVIDIA B200",
-      "investment_usd": 10000000000,
-      "campus_acres": 600,
-      "building_sqft": 4000000,
-      "jobs": { "permanent": 500, "construction": 5000 },
-      "timeline": {
-        "announced": "2024-08-01",
-        "construction_start": "2024-12-01",
-        "expected_operational": "2030-01-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 7008000,
-        "water_usage_gallons_per_day": 6000000,
-        "carbon_offset_commitment": true,
-        "grid_strain": "critical",
-        "power_equivalent": "Equivalent to 640,000 homes"
-      },
-      "notes": "Massive 9-building complex. One of the largest data center projects announced globally. Expected completion by 2030."
+      "as_of": "2026-09-19",
+      "power_capacity_mw": 2786,
+      "planned_power_mw": 2786,
+      "planned_date": "2029-12-31",
+      "capital_cost_usd": 78188448000,
+      "h100_equivalents": 5239919,
+      "buildings_operating": 0,
+      "water_use_mgd": null,
+      "chip_types": [
+        "R200"
+      ],
+      "construction_start": "2024-12-20",
+      "first_power": "2028-12-31",
+      "note": "Satellite imagery shows Buildings 1-3 are complete and their cooling install nears completion. Building 4 is under construction. Building 5 roof is almost complete and cooling install continues. Building 6 roof is complete and cooling nears completion. Building 7 roof and cooling nears completion. Building 8 and cooling are under construction. There is an outline for Building 9 and cooling.",
+      "sources": [
+        {
+          "title": "Data center profile by Meta",
+          "url": "https://datacenters.atmeta.com/richland-parish-data-center/"
+        },
+        {
+          "title": "Entergy's application for generation and transmission resources",
+          "url": "https://drive.google.com/file/d/1FLY13apaHy4hI8RNVk9n_nlJpwFHtBrB/view?usp=sharing"
+        },
+        {
+          "title": "MISO update with 1.8 GW substation plan",
+          "url": "https://drive.google.com/file/d/1D4eUHwEuirNi0g3IU_xGOti3PcC8fcXi/view?usp=sharing"
+        },
+        {
+          "title": "S&P Global ratings research with 2.064 GW campus details",
+          "url": "https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101653176"
+        }
+      ]
     },
     {
-      "id": "google-council-bluffs-ia",
-      "name": "Google Council Bluffs Campus",
-      "company": "Google",
+      "id": "openai-stargate-new-mexico",
+      "name": "OpenAI Stargate New Mexico",
+      "company": "Oracle",
+      "owners": [
+        {
+          "name": "Oracle",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "confident"
+        }
+      ],
       "location": {
-        "city": "Council Bluffs",
-        "state": "Iowa",
-        "county": "Pottawattamie",
-        "coordinates": { "lat": 41.2619, "lon": -95.8608 }
+        "address": null,
+        "city": "Santa Teresa",
+        "state": "NM",
+        "coordinates": {
+          "lat": 31.87003,
+          "lon": -106.6865
+        },
+        "approximate": true
       },
-      "purpose": "AI Training & Search Infrastructure",
-      "status": "operational",
-      "power_capacity_mw": 600,
-      "power_source": "Grid + Wind PPAs",
-      "cooling_type": "Air + Evaporative",
-      "gpu_count": 200000,
-      "gpu_type": "Google TPU v5",
-      "investment_usd": 5000000000,
-      "campus_acres": 500,
-      "building_sqft": 3500000,
-      "jobs": { "permanent": 400, "construction": 4000 },
-      "timeline": {
-        "announced": "2007-06-01",
-        "construction_start": "2007-09-01",
-        "operational": "2009-01-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 5256000,
-        "water_usage_gallons_per_day": 5000000,
-        "carbon_offset_commitment": true,
-        "grid_strain": "moderate",
-        "power_equivalent": "Equivalent to 480,000 homes"
-      },
-      "notes": "Largest data center campus in the world. Continuously expanded since 2009. Major AI workload hub with TPU v5 clusters."
-    },
-    {
-      "id": "stargate-abilene-tx",
-      "name": "Stargate Abilene Data Center",
-      "company": "OpenAI / Oracle / SoftBank",
-      "location": {
-        "city": "Abilene",
-        "state": "Texas",
-        "county": "Taylor",
-        "coordinates": { "lat": 32.4487, "lon": -99.7331 }
-      },
-      "purpose": "AI Training (GPT Models)",
-      "status": "operational",
-      "power_capacity_mw": 1200,
-      "power_source": "Grid + Solar + Wind",
-      "cooling_type": "Liquid Cooling",
-      "gpu_count": 600000,
-      "gpu_type": "NVIDIA GB200",
-      "investment_usd": 100000000000,
-      "campus_acres": 800,
-      "building_sqft": 4000000,
-      "jobs": { "permanent": 1500, "construction": 10000 },
-      "timeline": {
-        "announced": "2024-01-21",
-        "construction_start": "2024-06-01",
-        "operational": "2025-09-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 10512000,
-        "water_usage_gallons_per_day": 8000000,
-        "carbon_offset_commitment": true,
-        "grid_strain": "critical",
-        "power_equivalent": "Equivalent to 960,000 homes"
-      },
-      "notes": "Part of the $500B Stargate Project. First two buildings (980k sqft, 200 MW) online Sep 2024. Scaling to 1.2 GW across 4M sqft by mid-2026. Government-backed initiative."
-    },
-    {
-      "id": "stargate-shackelford-tx",
-      "name": "Stargate Shackelford County",
-      "company": "OpenAI / Oracle / SoftBank",
-      "location": {
-        "city": "Albany",
-        "state": "Texas",
-        "county": "Shackelford",
-        "coordinates": { "lat": 32.7234, "lon": -99.2968 }
-      },
-      "purpose": "AI Training & Inference",
       "status": "under_construction",
-      "power_capacity_mw": 500,
-      "power_source": "Grid + Wind",
-      "cooling_type": "Liquid Cooling",
-      "gpu_count": 250000,
-      "gpu_type": "NVIDIA GB200",
-      "investment_usd": 20000000000,
-      "campus_acres": 400,
-      "building_sqft": 2000000,
-      "jobs": { "permanent": 500, "construction": 5000 },
-      "timeline": {
-        "announced": "2024-06-01",
-        "construction_start": "2025-03-01",
-        "expected_operational": "2026-06-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 4380000,
-        "water_usage_gallons_per_day": 4000000,
-        "carbon_offset_commitment": true,
-        "grid_strain": "high",
-        "power_equivalent": "Equivalent to 400,000 homes"
-      },
-      "notes": "Part of the Stargate Project expansion into West Texas. Leveraging wind energy resources in the region."
+      "as_of": "2026-06-22",
+      "power_capacity_mw": 2450,
+      "planned_power_mw": 2450,
+      "planned_date": "2028-12-31",
+      "capital_cost_usd": 66293500000,
+      "h100_equivalents": 5103588,
+      "buildings_operating": 0,
+      "water_use_mgd": null,
+      "chip_types": [],
+      "construction_start": "2025-10-01",
+      "first_power": "2028-12-31",
+      "note": "Construction has advanced significantly since February 2026. We observe extensive earthworks and multiple graded building pads across the campus, with structural work underway on the main data center buildings. A large solar array and water storage basins are visible on site, and two cleared areas on the western side of the campus, likely for on-site power generation. No buildings appear operational yet (no completed roofs or signs of active cooling), consistent with the projected 2028 completion.",
+      "sources": [
+        {
+          "title": "Project Jupiter Website",
+          "url": "https://projectjupitertogether.com/"
+        },
+        {
+          "title": "Stormwater Permitting",
+          "url": "https://drive.google.com/file/d/1vVKvPogq2TkeFn7ibnp0GNqz8aB4tZXz/view?usp=sharing"
+        },
+        {
+          "title": "Oracle, BorderPlex and Bloom Energy to power Project Jupiter with fuel cell technology (Apr 27, 2026)",
+          "url": "https://www.oracle.com/news/announcement/oracle-borderplex-and-bloom-energy-to-power-project-jupiter-with-fuel-cell-technology-2026-04-27/"
+        }
+      ]
     },
     {
-      "id": "msft-tmi-pa",
-      "name": "Microsoft Three Mile Island Nuclear DC",
-      "company": "Microsoft",
+      "id": "openai-stargate-shackelford",
+      "name": "OpenAI Stargate Shackelford",
+      "company": "Oracle",
+      "owners": [
+        {
+          "name": "Oracle",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "confident"
+        }
+      ],
       "location": {
-        "city": "Londonderry Township",
-        "state": "Pennsylvania",
-        "county": "Dauphin",
-        "coordinates": { "lat": 40.1533, "lon": -76.7247 }
+        "address": "175 Private Road 1604, Abilene, TX 79601, Shackelford County",
+        "city": "Shackelford County",
+        "state": "TX",
+        "coordinates": {
+          "lat": 32.70887,
+          "lon": -99.33076
+        },
+        "approximate": true
       },
-      "purpose": "AI Training & Azure Cloud",
-      "status": "announced",
-      "power_capacity_mw": 835,
-      "power_source": "Nuclear (Three Mile Island Unit 1)",
-      "cooling_type": "Water Cooling (Susquehanna River)",
-      "gpu_count": 300000,
-      "gpu_type": "NVIDIA H200 / GB200",
-      "investment_usd": 8000000000,
-      "campus_acres": 200,
-      "building_sqft": 1500000,
-      "jobs": { "permanent": 600, "construction": 3000 },
-      "timeline": {
-        "announced": "2024-09-20",
-        "expected_operational": "2028-01-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 7314600,
-        "water_usage_gallons_per_day": 2000000,
-        "carbon_offset_commitment": true,
-        "grid_strain": "low",
-        "power_equivalent": "Equivalent to 670,000 homes"
-      },
-      "notes": "Historic agreement to restart Three Mile Island Unit 1 for 20 years of dedicated nuclear power for AI. Zero-carbon baseload power. Unit 1 was not involved in the 1979 accident (that was Unit 2)."
-    },
-    {
-      "id": "aws-madison-ms",
-      "name": "AWS Madison County Complex",
-      "company": "Amazon (AWS)",
-      "location": {
-        "city": "Canton",
-        "state": "Mississippi",
-        "county": "Madison",
-        "coordinates": { "lat": 32.6126, "lon": -90.0368 }
-      },
-      "purpose": "AI Training & Cloud Services",
       "status": "under_construction",
-      "power_capacity_mw": 400,
-      "power_source": "Grid + Solar",
-      "cooling_type": "Air + Evaporative",
-      "gpu_count": 200000,
-      "gpu_type": "Amazon Trainium 2 / NVIDIA H100",
-      "investment_usd": 10000000000,
-      "campus_acres": 800,
-      "building_sqft": 2500000,
-      "jobs": { "permanent": 1000, "construction": 3000 },
-      "timeline": {
-        "announced": "2024-01-15",
-        "construction_start": "2024-06-01",
-        "expected_operational": "2027-01-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 3504000,
-        "water_usage_gallons_per_day": 3000000,
-        "carbon_offset_commitment": true,
-        "grid_strain": "high",
-        "power_equivalent": "Equivalent to 320,000 homes"
-      },
-      "notes": "$10B data center complex in Madison County announced 2024. Part of major AWS Mississippi expansion."
+      "as_of": "2026-09-04",
+      "power_capacity_mw": 1960,
+      "planned_power_mw": 1960,
+      "planned_date": "2028-11-11",
+      "capital_cost_usd": 53034800000,
+      "h100_equivalents": 4562911,
+      "buildings_operating": 0,
+      "water_use_mgd": null,
+      "chip_types": [],
+      "construction_start": "2025-08-01",
+      "first_power": "2027-08-15",
+      "note": "Buildings 1-5 shells complete and fully roofed. Buildings 1-3 appear to be actively installing cooling and backup generators nearby. The pads for Buildings 6-10 to the north have also been visibly cleared, with foundations for Buildings 6 and 7 underway.",
+      "sources": [
+        {
+          "title": "Vantage data center page with power capacity, number of buildings, and first building timeline",
+          "url": "https://vantage-dc.com/data-center-locations/north-america/shackelford-county-tx"
+        },
+        {
+          "title": "OpenAI Stargate expansion announcement mentioning Shackelford site",
+          "url": "https://openai.com/index/five-new-stargate-sites/"
+        },
+        {
+          "title": "Vantage LinkedIn post connecting the data center to OpenAI Stargate",
+          "url": "https://web.archive.org/web/20260226203340/https://www.linkedin.com/posts/vantage-data-centers_ai-digitalinfrastructure-stargate-activity-7405254667062124544-FOcd/?rcm=ACoAAAmuuF4BvsgagH4Z8-Z8-0LaBPPY6467cAs"
+        },
+        {
+          "title": "TDLR filing for first building (other buildings are also on TDLR)",
+          "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026024094"
+        }
+      ]
     },
     {
-      "id": "aws-warren-ms",
-      "name": "AWS Warren County Campus",
-      "company": "Amazon (AWS)",
+      "id": "colossus-2",
+      "name": "Colossus 2",
+      "company": "SpaceXAI",
+      "owners": [
+        {
+          "name": "SpaceXAI",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Anthropic",
+          "confidence": "confident"
+        },
+        {
+          "name": "Cursor",
+          "confidence": "confident"
+        },
+        {
+          "name": "SpaceXAI",
+          "confidence": "confident"
+        },
+        {
+          "name": "Reflection",
+          "confidence": "confident"
+        }
+      ],
       "location": {
-        "city": "Vicksburg",
-        "state": "Mississippi",
-        "county": "Warren",
-        "coordinates": { "lat": 32.3526, "lon": -90.8779 }
-      },
-      "purpose": "AI Cloud Services",
-      "status": "under_construction",
-      "power_capacity_mw": 200,
-      "power_source": "Grid",
-      "cooling_type": "Air + Evaporative",
-      "gpu_count": 100000,
-      "gpu_type": "Amazon Trainium 2",
-      "investment_usd": 3000000000,
-      "campus_acres": 300,
-      "building_sqft": 1000000,
-      "jobs": { "permanent": 200, "construction": 2000 },
-      "timeline": {
-        "announced": "2024-04-01",
-        "construction_start": "2024-09-01",
-        "expected_operational": "2027-06-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 1752000,
-        "water_usage_gallons_per_day": 2000000,
-        "carbon_offset_commitment": true,
-        "grid_strain": "moderate",
-        "power_equivalent": "Equivalent to 160,000 homes"
-      },
-      "notes": "$3B campus in Warren County. Part of broader AWS Mississippi investment strategy."
-    },
-    {
-      "id": "google-armstrong-tx",
-      "name": "Google Armstrong County Campus",
-      "company": "Google",
-      "location": {
-        "city": "Claude",
-        "state": "Texas",
-        "county": "Armstrong",
-        "coordinates": { "lat": 34.8601, "lon": -101.3632 }
-      },
-      "purpose": "AI Training (Gemini Models)",
-      "status": "under_construction",
-      "power_capacity_mw": 400,
-      "power_source": "Grid + Wind + Solar",
-      "cooling_type": "Liquid Cooling",
-      "gpu_count": 200000,
-      "gpu_type": "Google TPU v6",
-      "investment_usd": 6000000000,
-      "campus_acres": 500,
-      "building_sqft": 2000000,
-      "jobs": { "permanent": 300, "construction": 3500 },
-      "timeline": {
-        "announced": "2024-04-01",
-        "construction_start": "2025-01-01",
-        "expected_operational": "2027-01-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 3504000,
-        "water_usage_gallons_per_day": 3500000,
-        "carbon_offset_commitment": true,
-        "grid_strain": "moderate",
-        "power_equivalent": "Equivalent to 320,000 homes"
-      },
-      "notes": "Part of Google's Texas expansion initiative. Three new campuses planned across Armstrong and Haskell counties."
-    },
-    {
-      "id": "google-haskell-tx",
-      "name": "Google Haskell County Campus",
-      "company": "Google",
-      "location": {
-        "city": "Haskell",
-        "state": "Texas",
-        "county": "Haskell",
-        "coordinates": { "lat": 33.1576, "lon": -99.7337 }
-      },
-      "purpose": "AI Training & Cloud",
-      "status": "announced",
-      "power_capacity_mw": 600,
-      "power_source": "Grid + Renewables",
-      "cooling_type": "Liquid Cooling",
-      "gpu_count": 300000,
-      "gpu_type": "Google TPU v6",
-      "investment_usd": 8000000000,
-      "campus_acres": 700,
-      "building_sqft": 3000000,
-      "jobs": { "permanent": 400, "construction": 4000 },
-      "timeline": {
-        "announced": "2024-04-01",
-        "expected_operational": "2028-01-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 5256000,
-        "water_usage_gallons_per_day": 5000000,
-        "carbon_offset_commitment": true,
-        "grid_strain": "high",
-        "power_equivalent": "Equivalent to 480,000 homes"
-      },
-      "notes": "Two campus sites in Haskell County. Part of Google's West Texas AI infrastructure expansion."
-    },
-    {
-      "id": "xai-memphis-tn",
-      "name": "xAI Colossus Supercomputer",
-      "company": "xAI (Elon Musk)",
-      "location": {
+        "address": "5420 Tulane Rd, Memphis, TN 38109",
         "city": "Memphis",
-        "state": "Tennessee",
-        "county": "Shelby",
-        "coordinates": { "lat": 35.1495, "lon": -90.0490 }
+        "state": "TN",
+        "coordinates": {
+          "lat": 34.99949,
+          "lon": -90.04298
+        },
+        "approximate": false
       },
-      "purpose": "AI Training (Grok Models)",
       "status": "operational",
-      "power_capacity_mw": 150,
-      "power_source": "Grid + Natural Gas Turbines",
-      "cooling_type": "Liquid Cooling",
-      "gpu_count": 100000,
-      "gpu_type": "NVIDIA H100",
-      "investment_usd": 3000000000,
-      "campus_acres": 100,
-      "building_sqft": 800000,
-      "jobs": { "permanent": 150, "construction": 1000 },
-      "timeline": {
-        "announced": "2024-06-01",
-        "construction_start": "2024-06-15",
-        "operational": "2024-09-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 1314000,
-        "water_usage_gallons_per_day": 1000000,
-        "carbon_offset_commitment": false,
-        "grid_strain": "high",
-        "power_equivalent": "Equivalent to 120,000 homes"
-      },
-      "notes": "Built in record 122 days. 100,000 H100 GPUs in a single cluster. Controversial natural gas turbine use prompted environmental concerns and local opposition."
+      "as_of": "2026-10-28",
+      "power_capacity_mw": 1680,
+      "planned_power_mw": 2395,
+      "planned_date": "2027-03-05",
+      "capital_cost_usd": 47200972000,
+      "h100_equivalents": 1475493,
+      "buildings_operating": 3,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B200",
+        "B300"
+      ],
+      "construction_start": "2025-02-28",
+      "first_power": "2025-10-19",
+      "note": "Building 3's second 6x24 array, south of the building, is complete, increasing its operational capacity. Building 1's mobile chillers have dropped from 224 to 138, lowering its cooling-based estimate. Building 2's second 6x24 fan array, west of the first, is complete, and its mobile chiller count was slightly reduced from 153 to 148. Building 4 has one completed 6x24 array and a second under construction, with battery storage being built south of it. Building 5 has two 6x24 arrays under construction north of the building, with battery storage being built on its east and west sides. We count only Buildings 1-3 as operational. At the Stanton Road power plant, nine Solar Titan 350 and 17 ProEnergy 6000 permanent turbines are now installed and four temporary units seem to have been removed.",
+      "sources": [
+        {
+          "title": "WSJ profile of the Colossus data centers",
+          "url": "https://www.wsj.com/tech/elon-musk-xai-memphis-tennessee-power-dec4c70d"
+        },
+        {
+          "title": "Final GPU count reported by Elon Musk",
+          "url": "https://x.com/elonmusk/status/1947701807389515912"
+        },
+        {
+          "title": "MLGW update mentioning power requests for Colossus 2",
+          "url": "https://www.mlgw.com/images/content/files/pdf/new/5-5-25%20xAI%20Update.pdf#page=4"
+        },
+        {
+          "title": "SpaceX-Cursor partnership to use Colossus",
+          "url": "https://x.com/SpaceX/status/2046713419978453374"
+        },
+        {
+          "title": "Anthropic to use Colossus 2 from June 2026",
+          "url": "https://x.com/nottombrown/status/2057194829986300375"
+        },
+        {
+          "title": "SpaceX S-1 filing, mentioning exact compute and power for Colossus 2",
+          "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
+        },
+        {
+          "title": "Reflection announces compute agreement with SpaceXAI",
+          "url": "https://lnkd.in/p/eKekjxXm"
+        }
+      ]
     },
     {
-      "id": "aws-nova-va",
-      "name": "AWS Northern Virginia Hub",
-      "company": "Amazon (AWS)",
-      "location": {
-        "city": "Ashburn",
-        "state": "Virginia",
-        "county": "Loudoun",
-        "coordinates": { "lat": 39.0438, "lon": -77.4874 }
-      },
-      "purpose": "AI Cloud Services & Training",
-      "status": "operational",
-      "power_capacity_mw": 1500,
-      "power_source": "Grid + Nuclear + Solar PPAs",
-      "cooling_type": "Air + Liquid Hybrid",
-      "gpu_count": 500000,
-      "gpu_type": "NVIDIA H100 / Trainium",
-      "investment_usd": 35000000000,
-      "campus_acres": 2000,
-      "building_sqft": 8000000,
-      "jobs": { "permanent": 3000, "construction": 15000 },
-      "timeline": {
-        "announced": "2006-01-01",
-        "operational": "2006-08-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 13140000,
-        "water_usage_gallons_per_day": 12000000,
-        "carbon_offset_commitment": true,
-        "grid_strain": "critical",
-        "power_equivalent": "Equivalent to 1,200,000 homes"
-      },
-      "notes": "Heart of 'Data Center Alley' in Loudoun County. Virginia data centers consume 26% of state electricity. Expected to drive residential bills up $172/month by 2039."
-    },
-    {
-      "id": "msft-nova-va",
-      "name": "Microsoft Azure Virginia Campus",
-      "company": "Microsoft",
-      "location": {
-        "city": "Leesburg",
-        "state": "Virginia",
-        "county": "Loudoun",
-        "coordinates": { "lat": 39.1157, "lon": -77.5636 }
-      },
-      "purpose": "Azure AI & OpenAI Services",
-      "status": "operational",
-      "power_capacity_mw": 800,
-      "power_source": "Grid + Nuclear PPA",
-      "cooling_type": "Liquid Cooling",
-      "gpu_count": 300000,
-      "gpu_type": "NVIDIA H100 / H200",
-      "investment_usd": 15000000000,
-      "campus_acres": 500,
-      "building_sqft": 3500000,
-      "jobs": { "permanent": 1200, "construction": 6000 },
-      "timeline": {
-        "announced": "2010-01-01",
-        "operational": "2011-06-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 7008000,
-        "water_usage_gallons_per_day": 6500000,
-        "carbon_offset_commitment": true,
-        "grid_strain": "critical",
-        "power_equivalent": "Equivalent to 640,000 homes"
-      },
-      "notes": "Major Azure region for OpenAI model hosting. Part of Virginia's massive data center corridor."
-    },
-    {
-      "id": "google-midlothian-tx",
-      "name": "Google Midlothian Data Center",
-      "company": "Google",
-      "location": {
-        "city": "Midlothian",
-        "state": "Texas",
-        "county": "Ellis",
-        "coordinates": { "lat": 32.4824, "lon": -96.9945 }
-      },
-      "purpose": "AI Training & Cloud",
-      "status": "operational",
-      "power_capacity_mw": 375,
-      "power_source": "Grid + Wind PPAs",
-      "cooling_type": "Air + Evaporative",
-      "gpu_count": 150000,
-      "gpu_type": "Google TPU v5 / NVIDIA H100",
-      "investment_usd": 3000000000,
-      "campus_acres": 350,
-      "building_sqft": 2000000,
-      "jobs": { "permanent": 300, "construction": 2500 },
-      "timeline": {
-        "announced": "2019-06-01",
-        "construction_start": "2020-01-01",
-        "operational": "2022-06-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 3285000,
-        "water_usage_gallons_per_day": 3200000,
-        "carbon_offset_commitment": true,
-        "grid_strain": "moderate",
-        "power_equivalent": "Equivalent to 300,000 homes"
-      },
-      "notes": "Major Google campus south of Dallas. Continuously expanded for AI workloads."
-    },
-    {
-      "id": "coreweave-nj",
-      "name": "CoreWeave NJ GPU Cloud Center",
-      "company": "CoreWeave",
-      "location": {
-        "city": "Weehawken",
-        "state": "New Jersey",
-        "county": "Hudson",
-        "coordinates": { "lat": 40.7690, "lon": -74.0208 }
-      },
-      "purpose": "AI GPU Cloud (Multi-tenant)",
-      "status": "operational",
-      "power_capacity_mw": 100,
-      "power_source": "Grid",
-      "cooling_type": "Liquid Cooling",
-      "gpu_count": 50000,
-      "gpu_type": "NVIDIA H100 / H200",
-      "investment_usd": 2000000000,
-      "campus_acres": 50,
-      "building_sqft": 500000,
-      "jobs": { "permanent": 200, "construction": 500 },
-      "timeline": {
-        "announced": "2023-06-01",
-        "construction_start": "2023-09-01",
-        "operational": "2024-03-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 876000,
-        "water_usage_gallons_per_day": 500000,
-        "carbon_offset_commitment": false,
-        "grid_strain": "moderate",
-        "power_equivalent": "Equivalent to 80,000 homes"
-      },
-      "notes": "Major AI GPU cloud provider. Raised $23B+ in funding. Primary infrastructure partner for many AI startups."
-    },
-    {
-      "id": "meta-mesa-az",
-      "name": "Meta Mesa Data Center",
+      "id": "qts-cedar-rapids",
+      "name": "QTS Cedar Rapids",
       "company": "Meta",
+      "owners": [
+        {
+          "name": "Meta",
+          "confidence": "speculative"
+        }
+      ],
+      "users": [
+        {
+          "name": "Meta",
+          "confidence": "speculative"
+        }
+      ],
       "location": {
-        "city": "Mesa",
-        "state": "Arizona",
-        "county": "Maricopa",
-        "coordinates": { "lat": 33.4152, "lon": -111.8315 }
+        "address": "6200 76th Ave SW, Fairfax, IA 52228",
+        "city": "Fairfax",
+        "state": "IA",
+        "coordinates": {
+          "lat": 41.90559,
+          "lon": -91.75108
+        },
+        "approximate": false
       },
-      "purpose": "AI Training & Social Media Infrastructure",
+      "status": "under_construction",
+      "as_of": "2026-10-23",
+      "power_capacity_mw": 1587,
+      "planned_power_mw": 1587,
+      "planned_date": "2027-11-15",
+      "capital_cost_usd": 42920306000,
+      "h100_equivalents": 2250549,
+      "buildings_operating": 0,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B300",
+        "R200"
+      ],
+      "construction_start": "2024-12-01",
+      "first_power": "2026-12-31",
+      "note": "Buildings 1–3 look externally complete, with the air-cooled chillers fully installed, and surrounding yard work cleared. The many cars and trucks parked beside the buildings suggest commissioning is still underway, so we’re not counting any buildings operational yet. Buildings 4-6 shells appear complete, and Building 7 is nearly 90% roofed. This is based on high-resolution satellite imagery from this date.",
+      "sources": [
+        {
+          "title": "MISO new load announcements, including 616 MW in Cedar Rapids for a \"Shell Corp\" called SNA LLC.",
+          "url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+        },
+        {
+          "title": "Article by The Gazette featuring a rendering of Building 2 and 3",
+          "url": "https://www.thegazette.com/business/fast-start-to-cedar-rapids-data-center-projects/"
+        },
+        {
+          "title": "Article by Corridor Business Journal featuring a rendering of Buildings 1-3",
+          "url": "https://corridorbusiness.com/scope-of-qts-data-project-in-cedar-rapids-continuing-to-grow/"
+        },
+        {
+          "title": "Post by GLD Commercial featuring a map with land assigned to QTS in Big Cedar Industrial Center",
+          "url": "https://www.gldcommercial.com/google-and-qts-data/"
+        },
+        {
+          "title": "Post by SemiAnalysis claiming Meta is the tenant for QTS Cedar Rapids",
+          "url": "https://newsletter.semianalysis.com/p/meta-compute-everyone-wants-to-be"
+        },
+        {
+          "title": "Meta job posting for Leased Facility Engineer in Cedar Rapids, evidence that Meta is the tenant (archived)",
+          "url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+        }
+      ]
+    },
+    {
+      "id": "openai-stargate-michigan",
+      "name": "OpenAI Stargate Michigan",
+      "company": "Oracle",
+      "owners": [
+        {
+          "name": "Oracle",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": null,
+        "city": "Saline Township",
+        "state": "MI",
+        "coordinates": {
+          "lat": 42.12451,
+          "lon": -83.83857
+        },
+        "approximate": true
+      },
+      "status": "under_construction",
+      "as_of": "2026-03-12",
+      "power_capacity_mw": 1383,
+      "planned_power_mw": 1383,
+      "planned_date": "2028-12-31",
+      "capital_cost_usd": 37427416000,
+      "h100_equivalents": 2880243,
+      "buildings_operating": 0,
+      "water_use_mgd": null,
+      "chip_types": [],
+      "construction_start": "2025-12-04",
+      "first_power": "2028-12-31",
+      "note": "Groundwork is visible for Building 1, at the left end of the site.",
+      "sources": [
+        {
+          "title": "Related Digital website for this site",
+          "url": "https://www.related-digital.com/michigan"
+        },
+        {
+          "title": "Michigan Public Service Commission Energy Contract Approval, reports 1,383 MW as the site capacity",
+          "url": "https://www.michigan.gov/mpsc/commission/news-releases/2025/12/18/mpsc-approves-dte-electric-energy-contracts-for-data-center"
+        },
+        {
+          "title": "Air Permitting, calls the site Project Mitten, includes site map",
+          "url": "https://drive.google.com/file/d/16ZucHKYmld7dLApSXNtbknOyagSn5E-r/view?usp=sharing"
+        },
+        {
+          "title": "DTE Electric’s contract approval",
+          "url": "https://mi-psc.my.site.com/sfc/servlet.shepherd/version/download/068cs00001MH71XAAT"
+        },
+        {
+          "title": "Website with more details for locals about the site",
+          "url": "https://www.thesalinebarn.com/"
+        }
+      ]
+    },
+    {
+      "id": "openai-stargate-wisconsin",
+      "name": "OpenAI Stargate Wisconsin",
+      "company": "Oracle",
+      "owners": [
+        {
+          "name": "Oracle",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": null,
+        "city": "Port Washington",
+        "state": "WI",
+        "coordinates": {
+          "lat": 43.38855,
+          "lon": -87.86928
+        },
+        "approximate": true
+      },
+      "status": "under_construction",
+      "as_of": "2026-07-24",
+      "power_capacity_mw": 1300,
+      "planned_power_mw": 1300,
+      "planned_date": "2028-12-31",
+      "capital_cost_usd": 34169564000,
+      "h100_equivalents": 2627590,
+      "buildings_operating": 0,
+      "water_use_mgd": null,
+      "chip_types": [],
+      "construction_start": "2026-01-02",
+      "first_power": "2028-12-31",
+      "note": "Construction continues, Buildings 1 and 2 appear roughly halfway roofed, and building 3 foundation is halfway done.",
+      "sources": [
+        {
+          "title": "Data center page on Vantage website",
+          "url": "https://vantage-dc.com/data-center-locations/north-america/port-washington-wisconsin"
+        },
+        {
+          "title": "Environmental Analysis Summary",
+          "url": "https://drive.google.com/file/d/1ft2ZzqAYZtsTqMwyML4eo_EFYuclVxE6/view?usp=sharing"
+        }
+      ]
+    },
+    {
+      "id": "goodnight",
+      "name": "Goodnight",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": "speculative"
+        }
+      ],
+      "users": [
+        {
+          "name": "Google DeepMind",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "10001 Lima Rd, Claude, TX 79019",
+        "city": "Goodnight",
+        "state": "TX",
+        "coordinates": {
+          "lat": 35.03449,
+          "lon": -101.1862
+        },
+        "approximate": true
+      },
+      "status": "under_construction",
+      "as_of": "2026-09-20",
+      "power_capacity_mw": 1294,
+      "planned_power_mw": 1294,
+      "planned_date": "2027-10-01",
+      "capital_cost_usd": 38109292000,
+      "h100_equivalents": 2278929,
+      "buildings_operating": 0,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B300",
+        "R200"
+      ],
+      "construction_start": "2025-05-19",
+      "first_power": "2027-03-15",
+      "note": "Progress is made on all buildings. Buildings 1 and 2 now have fully installed cooling units. Both are also in the process of adding backup generators on their periphery. Collections of BESSUPS have been added around the site and west of the buildings we also see the foundations for a gas power generation facility, both of these developments follow the plans outlined in this regulatory document. Given the amount of construction still surrounding Buildings 1 and 2, their full operability by the end of 2026 seems unlikely, as such we push their timeframe another three months.",
+      "sources": [
+        {
+          "title": "Amended tax abatement agreement, with updated blueprints on p.46",
+          "url": "https://www.co.armstrong.tx.us/upload/page/5361/Amended_Restated_Consolidated%20Second%20Property%20Tax%20Abatement%20Agreement%20%20GNDC1_ArmstrongCounty.pdf"
+        },
+        {
+          "title": "Original tax abatement agreement, with original blueprints and specs on the last page",
+          "url": "https://drive.google.com/file/d/1ky5HhuhU8_JADNB2GziWa4WDRbTU4qtO/view?usp=sharing"
+        },
+        {
+          "title": "TABS database, with \"Llano\" data centers in the city of Claude",
+          "url": "https://www.tdlr.texas.gov/TABS/Search/"
+        },
+        {
+          "title": "Press release reports Google investing in a new data center in Armstrong County",
+          "url": "https://www.reuters.com/business/google-invest-40-billion-new-data-centers-texas-bloomberg-news-reports-2025-11-14/"
+        },
+        {
+          "title": "Clean Air Act Initial Prevention of Significant Deterioration permit application.",
+          "url": "https://drive.google.com/file/d/1sI8t1MzjDTAEnn-yY4zv3SiiTCpruzSQ/view?usp=drive_link"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-amazon-new-carlisle",
+      "name": "Anthropic-Amazon New Carlisle",
+      "company": "Amazon",
+      "owners": [
+        {
+          "name": "Amazon",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Anthropic",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "55001 Larrison Blvd, New Carlisle, IN 46552",
+        "city": "New Carlisle",
+        "state": "IN",
+        "coordinates": {
+          "lat": 41.69377,
+          "lon": -86.46052
+        },
+        "approximate": false
+      },
       "status": "operational",
-      "power_capacity_mw": 300,
-      "power_source": "Grid + Solar",
-      "cooling_type": "Evaporative + Air",
-      "gpu_count": 150000,
-      "gpu_type": "NVIDIA A100 / H100",
-      "investment_usd": 2000000000,
-      "campus_acres": 450,
-      "building_sqft": 1800000,
-      "jobs": { "permanent": 200, "construction": 2000 },
-      "timeline": {
-        "announced": "2018-01-01",
-        "construction_start": "2018-06-01",
-        "operational": "2020-01-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 2628000,
-        "water_usage_gallons_per_day": 3800000,
-        "carbon_offset_commitment": true,
-        "grid_strain": "moderate",
-        "power_equivalent": "Equivalent to 240,000 homes"
-      },
-      "notes": "Located in Arizona drought zone. Significant water usage in water-stressed region. Being expanded for AI workloads."
+      "as_of": "2026-10-19",
+      "power_capacity_mw": 1244,
+      "planned_power_mw": 2310,
+      "planned_date": "2028-03-17",
+      "capital_cost_usd": 39283634000,
+      "h100_equivalents": 818428,
+      "buildings_operating": 18,
+      "water_use_mgd": 21.0,
+      "chip_types": [
+        "Trainium2"
+      ],
+      "construction_start": "2024-02-09",
+      "first_power": "2025-06-23",
+      "note": "Buildings 17-18 are operational. This is an estimate based on a rule of thumb of \"operational 5 months after roof is complete\", assuming the roofs took one more month after 2025-12-23. Also added four more months to account for commissioning and adjacent cooling units not being complete yet.",
+      "sources": [
+        {
+          "title": "Air Construction Permit application for the northern portion",
+          "url": "https://drive.google.com/file/d/1BKiTFNUk2KDaUaiHG7fz0KlkNSBTHzbb/view?usp=sharing"
+        },
+        {
+          "title": "Backup diesel generator referenced in the permit",
+          "url": "https://www.cat.com/en_US/products/new/power-systems/electric-power/diesel-generator-sets/117341.html"
+        },
+        {
+          "title": "Announcement of Project Rainier coming online",
+          "url": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster"
+        },
+        {
+          "title": "Air permit for Buildings 19-32, suggesting expansion to 2.3 GW total facility power",
+          "url": "https://t.co/HsAO7oyKa2"
+        }
+      ]
     },
     {
-      "id": "stargate-lordstown-oh",
-      "name": "Stargate Lordstown Data Center",
-      "company": "OpenAI / Oracle / SoftBank",
+      "id": "openai-stargate-milam",
+      "name": "OpenAI Stargate Milam",
+      "company": "Softbank",
+      "owners": [
+        {
+          "name": "Softbank",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "confident"
+        }
+      ],
       "location": {
-        "city": "Lordstown",
-        "state": "Ohio",
-        "county": "Trumbull",
-        "coordinates": { "lat": 41.1665, "lon": -80.8673 }
+        "address": null,
+        "city": "Milam County",
+        "state": "TX",
+        "coordinates": {
+          "lat": 30.76268,
+          "lon": -96.99817
+        },
+        "approximate": true
       },
-      "purpose": "AI Training & Inference",
-      "status": "announced",
+      "status": "under_construction",
+      "as_of": "2026-03-23",
+      "power_capacity_mw": 1200,
+      "planned_power_mw": 1200,
+      "planned_date": "2028-12-31",
+      "capital_cost_usd": 32464874000,
+      "h100_equivalents": 2496210,
+      "buildings_operating": 0,
+      "water_use_mgd": null,
+      "chip_types": [],
+      "construction_start": "2025-09-27",
+      "first_power": "2028-12-31",
+      "note": "Steel framing and roofing is underway for Building 1.",
+      "sources": [
+        {
+          "title": "Data Center Dynamics article on the site",
+          "url": "https://www.datacenterdynamics.com/en/news/softbanks-sb-energy-to-build-and-operate-openais-12gw-stargate-data-center-in-milam-county-texas/"
+        },
+        {
+          "title": "SB Energy article, source for 1.2 GW capacity",
+          "url": "https://sbenergy.com/openai-and-softbank-group-partner-with-sb-energy/"
+        },
+        {
+          "title": "TDLR page for the first building of the site, indicating construction completion date",
+          "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026017746"
+        }
+      ]
+    },
+    {
+      "id": "openai-stargate-abilene",
+      "name": "OpenAI Stargate Abilene",
+      "company": "Oracle",
+      "owners": [
+        {
+          "name": "Oracle",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "5502 Spinks Rd, Abilene, TX 79601",
+        "city": "Abilene",
+        "state": "TX",
+        "coordinates": {
+          "lat": 32.49423,
+          "lon": -99.8009
+        },
+        "approximate": true
+      },
+      "status": "operational",
+      "as_of": "2026-11-01",
+      "power_capacity_mw": 1154,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 31214768000,
+      "h100_equivalents": 1018696,
+      "buildings_operating": 8,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B200",
+        "B300"
+      ],
+      "construction_start": "2024-05-31",
+      "first_power": "2025-09-26",
+      "note": "Buildings 7-8 are estimated to be operational. On March 24, Building 8 roughly looked like where Building 3 was in September. Building 3 is estimated to be operational in April, 7 months later. This naively suggests Building 8 will be operational by early November, 7 months after March 24. Oracle gave no date for the last two buildings on its September 10 call.",
+      "sources": [
+        {
+          "title": "Crusoe 2024 Impact Report, with details on Abilene",
+          "url": "https://drive.google.com/file/d/1oHWA9vmpvFOh-LvDy5fgq_wq5ITuxd1r/view?usp=sharing"
+        },
+        {
+          "title": "Air Permit Application for buildings 1-2, featuring blueprints on p.157",
+          "url": "https://drive.google.com/file/d/1FgfX6hqojlBtqNXJHjzJmnwWAMx4_M0b/view?usp=sharing"
+        },
+        {
+          "title": "Mortensen’s profile of the project, with details of substations",
+          "url": "https://www.mortenson.com/projects/abilene-data-center-development"
+        }
+      ]
+    },
+    {
+      "id": "meta-prometheus",
+      "name": "Meta Prometheus",
+      "company": "Meta",
+      "owners": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "1 Community Cir, New Albany, OH 43054",
+        "city": "New Albany",
+        "state": "OH",
+        "coordinates": {
+          "lat": 40.06521,
+          "lon": -82.74973
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-11-30",
+      "power_capacity_mw": 1083,
+      "planned_power_mw": 1848,
+      "planned_date": "2027-09-30",
+      "capital_cost_usd": 31555706000,
+      "h100_equivalents": 962035,
+      "buildings_operating": 19,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B200",
+        "B300"
+      ],
+      "construction_start": "2022-04-14",
+      "first_power": "2025-07-01",
+      "note": "We estimate Socrates South is fully operational, enabling Buildings 11-12. Socrates North is partially operational: thermal drone footage from RAAD on 2026-12-01 shows 3 Solar Titan 130 and 1 Solar Titan 250 turbines running (~73 MW of nameplate capacity, about 36% of the plant's 200 MW rating), enough partial power for about 2 of the 6 tents in Buildings 16-21. Williams' Q3 2026 10-Q expected Socrates North in service later in Q4 2026. We estimate EdgeConneX's Phase I (Building 32), a warehouse conversion, is operational on its off-grid 120 MW PowerConneX 1 gas plant, based on the plant's first engine set being scheduled for September 2026. We count its full 80 MW of IT capacity, although the plant is not scheduled to have all its engines running until February 2027.",
+      "sources": [
+        {
+          "title": "Meta blog post with details on Prometheus",
+          "url": "https://engineering.fb.com/2025/09/29/data-infrastructure/metas-infrastructure-evolution-and-the-advent-of-ai/"
+        },
+        {
+          "title": "New Albany Business Park land use map",
+          "url": "https://drive.google.com/file/d/1Wb_BBVOnhu5UCQ8Q5d6iRIG9K_vigD8A/view?usp=sharing"
+        },
+        {
+          "title": "Letter on Socrates South Power Generation Project",
+          "url": "https://drive.google.com/file/d/1OMbFbdNGPmfSkwVWqOAK-5pOufiKQBu1/view?usp=sharing"
+        }
+      ]
+    },
+    {
+      "id": "crusoe-abilene-expansion",
+      "name": "Crusoe Abilene Expansion",
+      "company": "Microsoft",
+      "owners": [
+        {
+          "name": "Microsoft",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Microsoft",
+          "confidence": "likely"
+        }
+      ],
+      "location": {
+        "address": "5502 Spinks Rd, Abilene, TX 79601",
+        "city": "Abilene",
+        "state": "TX",
+        "coordinates": {
+          "lat": 32.49423,
+          "lon": -99.8009
+        },
+        "approximate": true
+      },
+      "status": "under_construction",
+      "as_of": "2026-01-15",
+      "power_capacity_mw": 941,
+      "planned_power_mw": 941,
+      "planned_date": "2027-11-11",
+      "capital_cost_usd": 25456704000,
+      "h100_equivalents": 1707933,
+      "buildings_operating": 0,
+      "water_use_mgd": null,
+      "chip_types": [],
+      "construction_start": "2025-11-02",
+      "first_power": "2027-09-17",
+      "note": "Land clearing continues.",
+      "sources": [
+        {
+          "title": "Bloomberg reporting that Oracle and OpenAI pulled out of expanding to these buildings, NVIDIA and Meta might replace them",
+          "url": "https://www.bloomberg.com/news/articles/2026-03-06/oracle-and-openai-end-plans-to-expand-flagship-data-center"
+        },
+        {
+          "title": "Air Permit Application for the buildings, featuring blueprints on p.391",
+          "url": "https://www.tceq.texas.gov/assets/public/permitting/air/reports/applications/400428-ac.pdf"
+        },
+        {
+          "title": "Aterio",
+          "url": "https://www.aterio.io/blog/stargate-files-for-phase-3-expansion-in-abilene"
+        },
+        {
+          "title": "Partnership Announcement with Microsoft",
+          "url": "https://x.com/mustafasuleyman/status/2037547756320141587"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-fairwater-atlanta",
+      "name": "Microsoft Fairwater Atlanta",
+      "company": "Microsoft",
+      "owners": [
+        {
+          "name": "Microsoft",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "likely"
+        },
+        {
+          "name": "Microsoft",
+          "confidence": "likely"
+        }
+      ],
+      "location": {
+        "address": "1435 Hwy 54 W, Fayetteville, GA 30214",
+        "city": "Fayetteville",
+        "state": "GA",
+        "coordinates": {
+          "lat": 33.44534,
+          "lon": -84.52545
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-06-14",
+      "power_capacity_mw": 859,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 24092952000,
+      "h100_equivalents": 768769,
+      "buildings_operating": 4,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B200"
+      ],
+      "construction_start": "2023-04-09",
+      "first_power": "2025-10-14",
+      "note": "Building 3 and 4 are operational.",
+      "sources": [
+        {
+          "title": "2023 Air Permit application",
+          "url": "https://drive.google.com/file/d/1p7aY9syz319IcEuyukgIIvzmhTNKRS6p/view?usp=sharing"
+        },
+        {
+          "title": "YouTube video with aerial views",
+          "url": "https://www.youtube.com/watch?v=44eWesI-174"
+        },
+        {
+          "title": "OpenAI article mentioning they use Microsoft's Fairwater supercomputers",
+          "url": "https://openai.com/index/mrc-supercomputer-networking/"
+        },
+        {
+          "title": "Bloomberg article",
+          "url": "https://www.bloomberg.com/news/features/2024-12-08/georgia-s-blackstone-backed-qts-data-center-hits-resistance-over-ai-power-needs"
+        }
+      ]
+    },
+    {
+      "id": "google-cedar-rapids",
+      "name": "Google Cedar Rapids",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Google DeepMind",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "5800 EDGEWOOD RD SW CEDAR RAPIDS, IA 52404",
+        "city": "Cedar Rapids",
+        "state": "IA",
+        "coordinates": {
+          "lat": 41.92195,
+          "lon": -91.71563
+        },
+        "approximate": false
+      },
+      "status": "under_construction",
+      "as_of": "2026-10-23",
+      "power_capacity_mw": 698,
+      "planned_power_mw": 698,
+      "planned_date": "2029-03-23",
+      "capital_cost_usd": 22047324000,
+      "h100_equivalents": 2484032,
+      "buildings_operating": 0,
+      "water_use_mgd": null,
+      "chip_types": [],
+      "construction_start": "2024-05-01",
+      "first_power": "2026-12-31",
+      "note": "Building 1 looks almost externally complete, with cooling towers and water tanks installed, and a finished substation. However, only about half of its backup generators are installed. This is unchanged since December 2025, which suggests Google may install the remaining generators as Building 1 comes online, likely in phases. Building 2 is still under construction, with cooling and backup power equipment being installed on both sides. Building 3 has a finished roof but no cooling towers yet. The cleared lot south of Building 3, which is reserved for Building 4, is in use as a laydown yard. This is based on high-resolution satellite imagery from this date.",
+      "sources": [
+        {
+          "title": "MISO new load announcements",
+          "url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+        },
+        {
+          "title": "Permit application",
+          "url": "https://www.govonlinesaas.com/LCPH/EasyAir/Public/EnSuite/Shared/Pages/util/StreamDoc.ashx?id=260&type=attachment"
+        }
+      ]
+    },
+    {
+      "id": "meta-bowling-green",
+      "name": "Meta Bowling Green",
+      "company": "Meta",
+      "owners": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "12356 Middleton Pike, Bowling Green, OH 43402",
+        "city": "Bowling Green",
+        "state": "OH",
+        "coordinates": {
+          "lat": 41.45827,
+          "lon": -83.63622
+        },
+        "approximate": false
+      },
+      "status": "under_construction",
+      "as_of": "2026-07-30",
+      "power_capacity_mw": 570,
+      "planned_power_mw": 570,
+      "planned_date": "2028-01-01",
+      "capital_cost_usd": 15986204000,
+      "h100_equivalents": 855159,
+      "buildings_operating": 0,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B300",
+        "R200"
+      ],
+      "construction_start": "2024-11-01",
+      "first_power": "2027-02-01",
+      "note": "Roofs of Buildings 1 and 2 are more than halfway complete. All chillers for both buildings are visible. Construction on Buildings 3 and 4 has begun, with outlines laid. Construction on the Apollo Power Generation Project (a BTM power plant built just to the east of the data center) is in progress, with foundations poured and generation equipment being set in place.",
+      "sources": [
+        {
+          "title": "Meta letter to Middleton Township",
+          "url": "https://drive.google.com/drive/folders/12Cz7AlZt4fJfWevNAWTfq8IyLfNHpajz"
+        },
+        {
+          "title": "Construction notice for new transmission lines to data center substation",
+          "url": "https://drive.google.com/file/d/1YBuaFsslxCAZxlJtSI0rXfNsFqddwaHN/view?usp=sharing"
+        },
+        {
+          "title": "Ohio Power Siting Board announcement",
+          "url": "https://archive.ph/lqgZw"
+        },
+        {
+          "title": "Apollo Power Generation Project Letter of Notice Appendix A, with a project timeline",
+          "url": "https://drive.google.com/file/d/1L154XKyiHqRzeZj36zqMRkjdG7QIFL41/view?usp=drive_link"
+        }
+      ]
+    },
+    {
+      "id": "google-pryor-north",
+      "name": "Google Pryor (North)",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Google DeepMind",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "4581 Webb St, Pryor, OK 74361",
+        "city": "Pryor",
+        "state": "OK",
+        "coordinates": {
+          "lat": 36.24117,
+          "lon": -95.33004
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-09-06",
+      "power_capacity_mw": 442,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 13940576000,
+      "h100_equivalents": 636685,
+      "buildings_operating": 2,
+      "water_use_mgd": null,
+      "chip_types": [
+        "TPU v5p",
+        "TPU v5e"
+      ],
+      "construction_start": "2019-08-01",
+      "first_power": "2024-07-19",
+      "note": "Building 2 is operational, confirmed via RAAD drone imagery of spinning cooling tower fans on September 8th.",
+      "sources": [
+        {
+          "title": "Google announces expansion of Pryor facility",
+          "url": "https://blog.google/inside-google/company-announcements/google-american-innovation-oklahoma/"
+        },
+        {
+          "title": "Google 2025 Environmental Report",
+          "url": "https://sustainability.google/reports/google-2025-environmental-report/"
+        },
+        {
+          "title": "News of a 9 exaflop TPUv4 cluster in the Pryor data center, launched in 2022",
+          "url": "https://techcrunch.com/2022/05/11/google-launches-a-9-exaflop-cluster-of-cloud-tpu-v4-pods-into-public-preview/"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-fairwater-wisconsin",
+      "name": "Microsoft Fairwater Wisconsin",
+      "company": "Microsoft",
+      "owners": [
+        {
+          "name": "Microsoft",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "likely"
+        },
+        {
+          "name": "Microsoft",
+          "confidence": "likely"
+        }
+      ],
+      "location": {
+        "address": "4800 90th St, Mount Pleasant, WI 53403",
+        "city": "Mount Pleasant",
+        "state": "WI",
+        "coordinates": {
+          "lat": 42.67489,
+          "lon": -87.89485
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-10-23",
+      "power_capacity_mw": 442,
+      "planned_power_mw": 2816,
+      "planned_date": "2030-03-30",
+      "capital_cost_usd": 13978458000,
+      "h100_equivalents": 445680,
+      "buildings_operating": 1,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B200"
+      ],
+      "construction_start": "2023-07-14",
+      "first_power": "2026-04-16",
+      "note": "Building 2’s roof is complete and most of its cooling equipment is installed, with framing in place for the remaining fans. In Area 2, site preparation and foundation work continue, and the northern substation is further along than in May. Microsoft has since reduced the plan from nine to seven larger buildings.",
+      "sources": [
+        {
+          "title": "Microsoft blog with engineering details",
+          "url": "https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/"
+        },
+        {
+          "title": "Microsoft blog with more general information",
+          "url": "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/"
+        },
+        {
+          "title": "October 2026 update with plans and approximate timelines",
+          "url": "https://local.microsoft.com/wp-content/uploads/2026/06/Boards-Mount-Pleasant-6.2.pdf"
+        },
+        {
+          "title": "OpenAI article mentioning they use Microsoft's Fairwater supercomputers",
+          "url": "https://openai.com/index/mrc-supercomputer-networking/"
+        }
+      ]
+    },
+    {
+      "id": "colossus-1",
+      "name": "Colossus 1",
+      "company": "SpaceXAI",
+      "owners": [
+        {
+          "name": "SpaceXAI",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Anthropic",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "3231 Riverport Rd, Memphis, TN 38109",
+        "city": "Memphis",
+        "state": "TN",
+        "coordinates": {
+          "lat": 35.05968,
+          "lon": -90.15763
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-06-15",
+      "power_capacity_mw": 425,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 12879880000,
+      "h100_equivalents": 275796,
+      "buildings_operating": 1,
+      "water_use_mgd": null,
+      "chip_types": [
+        "H100",
+        "H200",
+        "B200"
+      ],
+      "construction_start": null,
+      "first_power": "2024-08-11",
+      "note": "No major changes to the data center since February. Solar panels have been placed next to the facility.",
+      "sources": [
+        {
+          "title": "May 2025 Electricity Provider Disclosure",
+          "url": "https://drive.google.com/file/d/17WAFThn95X85ebzA_e19R1zYycwFzAl2/view?usp=sharing"
+        },
+        {
+          "title": "July 2025 Permit for Gas Turbines",
+          "url": "https://www.scribd.com/document/883601734/01156-01PC-070225-Permit"
+        },
+        {
+          "title": "Southern Environmental Law Center Gas Permit Appeal, with additional satellite images",
+          "url": "https://cdn.arstechnica.net/wp-content/uploads/2025/07/NAACP-and-YGGs-xAI-Air-Permit-Appeal-7-15-2025.pdf"
+        },
+        {
+          "title": "Disclosure on X (formerly Twitter) by Elon Musk of the breakdown of GPUs",
+          "url": "https://archive.is/oHQSA"
+        },
+        {
+          "title": "Anthropic announcement",
+          "url": "https://www.anthropic.com/news/higher-limits-spacex"
+        }
+      ]
+    },
+    {
+      "id": "qts-eagle-mountain",
+      "name": "QTS Eagle Mountain",
+      "company": "Meta",
+      "owners": [
+        {
+          "name": "Meta",
+          "confidence": "speculative"
+        }
+      ],
+      "users": [
+        {
+          "name": "Meta",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "652 E Hyperscale Way, Eagle Mountain, UT 84013",
+        "city": "Eagle Mountain",
+        "state": "UT",
+        "coordinates": {
+          "lat": 40.26888,
+          "lon": -112.0342
+        },
+        "approximate": true
+      },
+      "status": "under_construction",
+      "as_of": "2026-05-02",
+      "power_capacity_mw": 411,
+      "planned_power_mw": 411,
+      "planned_date": "2027-07-01",
+      "capital_cost_usd": 11516128000,
+      "h100_equivalents": 346968,
+      "buildings_operating": 0,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B300"
+      ],
+      "construction_start": "2024-04-01",
+      "first_power": "2026-12-31",
+      "note": "Building 1 roof finished. Satellite imagery shows construction vehicles and concrete pads with no air cooled chiller units indicating Buildings 1 and 2 cooling install continues. On the other side of each building, emergency generator install continues as well.",
+      "sources": [
+        {
+          "title": "QTS Eagle Mountain website",
+          "url": "https://q.com/data-centers/eagle-mountain/"
+        },
+        {
+          "title": "DEQ Approval listing emergency generators",
+          "url": "https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application/pdf"
+        }
+      ]
+    },
+    {
+      "id": "google-new-albany",
+      "name": "Google New Albany",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Google DeepMind",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "1101 Beech Rd SW, New Albany, OH 43054",
+        "city": "New Albany",
+        "state": "OH",
+        "coordinates": {
+          "lat": 40.07005,
+          "lon": -82.75404
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-05-18",
       "power_capacity_mw": 400,
-      "power_source": "Grid + Nuclear (nearby plants)",
-      "cooling_type": "Liquid Cooling",
-      "gpu_count": 200000,
-      "gpu_type": "NVIDIA GB200",
-      "investment_usd": 15000000000,
-      "campus_acres": 500,
-      "building_sqft": 2000000,
-      "jobs": { "permanent": 600, "construction": 4000 },
-      "timeline": {
-        "announced": "2024-01-21",
-        "expected_operational": "2027-06-01"
-      },
-      "environmental_impact": {
-        "annual_electricity_mwh": 3504000,
-        "water_usage_gallons_per_day": 3000000,
-        "carbon_offset_commitment": true,
-        "grid_strain": "high",
-        "power_equivalent": "Equivalent to 320,000 homes"
-      },
-      "notes": "Built on former Lordstown Motors factory site. Part of the Stargate Project expansion. Leveraging proximity to nuclear power plants."
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 12614706000,
+      "h100_equivalents": 323901,
+      "buildings_operating": 4,
+      "water_use_mgd": null,
+      "chip_types": [
+        "TPU v5e",
+        "TPU v5p",
+        "TPU v6e"
+      ],
+      "construction_start": "2021-03-01",
+      "first_power": "2024-04-20",
+      "note": "Building 5 has all cooling towers installed, and all other components look complete, but there is still light work around the building. Based on that, we estimate 3 more months until operational.",
+      "sources": [
+        {
+          "title": "Draft basis of air permit for Google Omaha, a similar data center",
+          "url": "https://drive.google.com/file/d/1KN7o-wQOyt1UEud8wpM8PymXJF479r0n/view?usp=sharing"
+        },
+        {
+          "title": "2025 Environmental Report",
+          "url": "https://sustainability.google/reports/google-2025-environmental-report/"
+        }
+      ]
     },
     {
-      "id": "stargate-dona-ana-nm",
-      "name": "Stargate Doña Ana County",
-      "company": "OpenAI / Oracle / SoftBank",
+      "id": "coreweave-denton-tx",
+      "name": "CoreWeave Denton TX",
+      "company": "CoreWeave",
+      "owners": [
+        {
+          "name": "CoreWeave",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "likely"
+        }
+      ],
       "location": {
-        "city": "Las Cruces",
-        "state": "New Mexico",
-        "county": "Doña Ana",
-        "coordinates": { "lat": 32.3199, "lon": -106.7637 }
+        "address": "8171 Jim Christal Rd, Denton, TX 76207",
+        "city": "Denton",
+        "state": "TX",
+        "coordinates": {
+          "lat": 33.21934,
+          "lon": -97.19629
+        },
+        "approximate": true
       },
-      "purpose": "AI Training",
-      "status": "announced",
+      "status": "operational",
+      "as_of": "2026-09-01",
+      "power_capacity_mw": 367,
+      "planned_power_mw": 395,
+      "planned_date": "2027-05-31",
+      "capital_cost_usd": 9925084000,
+      "h100_equivalents": 252653,
+      "buildings_operating": 7,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B200"
+      ],
+      "construction_start": null,
+      "first_power": "2025-05-31",
+      "note": "Building 8 interior fit-out scheduled to begin. TDLR project TABS2026028247 schedules a $110M interior fit-out of the existing 27,678.22 sq ft Building A as a data hall beginning September 1, 2026.",
+      "sources": [
+        {
+          "title": "Core Scientific - CoreWeave Announce 1.2B expansion in Denton, TX",
+          "url": "https://investors.corescientific.com/news-events/press-releases/detail/110/core-scientific-and-coreweave-announce-1-2-billion-expansion-at-denton-tx-site"
+        },
+        {
+          "title": "Core Scientific - Denton Datacenter Official Site",
+          "url": "https://corescientific.com/high-density-data-centers/denton-texas/"
+        },
+        {
+          "title": "TMF - Core Scientific Q4 2025 Earnings Transcript",
+          "url": "https://www.fool.com/earnings/call-transcripts/2026/03/02/core-scientific-corz-q4-2025-earnings-transcript/"
+        },
+        {
+          "title": "WSJ - plans to rent to OpenAI",
+          "url": "https://www.wsj.com/tech/ai/coreweave-stock-market-ai-bubble-a3c8c321"
+        }
+      ]
+    },
+    {
+      "id": "google-columbus",
+      "name": "Google Columbus",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Google DeepMind",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "5076 S High St, Columbus, OH 43207",
+        "city": "Columbus",
+        "state": "OH",
+        "coordinates": {
+          "lat": 39.86145,
+          "lon": -83.00399
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-08-05",
+      "power_capacity_mw": 364,
+      "planned_power_mw": 464,
+      "planned_date": "2027-07-01",
+      "capital_cost_usd": 11478246000,
+      "h100_equivalents": 331986,
+      "buildings_operating": 4,
+      "water_use_mgd": null,
+      "chip_types": [
+        "TPU v5e",
+        "TPU v5p",
+        "TPU v6e",
+        "TPU v7"
+      ],
+      "construction_start": "2021-10-01",
+      "first_power": "2024-04-01",
+      "note": "Confirmation that Building 4 is complete. Building 5 has progressed since February, with a complete roof, all backup generators in place, and five cooling towers in place.",
+      "sources": [
+        {
+          "title": "DCD article detailing early work beginning on the site",
+          "url": "https://www.datacenterdynamics.com/en/news/google-breaks-ground-on-columbus-ohio-data-center/"
+        },
+        {
+          "title": "Transmission line construction notice; details current site capacity, expansion, and maximum future site capacity",
+          "url": "https://www.aeptransmission.com/ohio/docs/Hartman%20Farms%20Extension%20No.%202%20138%20kV%20Transmission%20Line%20Project%20Construction%20Notice.pdf"
+        }
+      ]
+    },
+    {
+      "id": "amazon-madison-mega-site",
+      "name": "Amazon Madison Mega Site",
+      "company": "Amazon",
+      "owners": [
+        {
+          "name": "Amazon",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Anthropic",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "Amazon Data Services Inc, Madison Mega Site Nissan Parkway and Highway 22 Canton, Mississippi Madison County",
+        "city": "Canton",
+        "state": "MS",
+        "coordinates": {
+          "lat": 32.58191,
+          "lon": -90.05088
+        },
+        "approximate": true
+      },
+      "status": "operational",
+      "as_of": "2026-06-04",
+      "power_capacity_mw": 341,
+      "planned_power_mw": 819,
+      "planned_date": "2028-03-15",
+      "capital_cost_usd": 10758488000,
+      "h100_equivalents": 214348,
+      "buildings_operating": 5,
+      "water_use_mgd": null,
+      "chip_types": [
+        "Trainium2"
+      ],
+      "construction_start": "2023-10-02",
+      "first_power": "2025-06-23",
+      "note": "Buildings 6 and 7 roof completed. Building 8 roof nearly completed. Building 9 roof half way up. No new operational buildings.",
+      "sources": [
+        {
+          "title": "Air Construction Permit",
+          "url": "https://drive.google.com/file/d/1lhSF8TBA7fNWsN4Onj-nfL7X_-BN573r/view?usp=sharing"
+        },
+        {
+          "title": "Backup diesel generator referenced in the permit",
+          "url": "https://www.cat.com/en_US/products/new/power-systems/electric-power/diesel-generator-sets/117341.html"
+        },
+        {
+          "title": "New York Times article on Project Rainier",
+          "url": "https://www.nytimes.com/2025/06/24/technology/amazon-ai-data-centers.html"
+        },
+        {
+          "title": "SemiAnalysis article with imagery of Canton they have labeled as being an Amazon-Anthropic collaboration",
+          "url": "https://newsletter.semianalysis.com/p/amazons-ai-resurgence-aws-anthropics-multi-gigawatt-trainium-expansion"
+        }
+      ]
+    },
+    {
+      "id": "qts-richmond-1",
+      "name": "QTS Richmond 1",
+      "company": null,
+      "owners": [],
+      "users": [],
+      "location": {
+        "address": "6000 Technology Blvd, Sandston, VA 23150",
+        "city": "Sandston",
+        "state": "VA",
+        "coordinates": {
+          "lat": 37.48882,
+          "lon": -77.24749
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-02-13",
+      "power_capacity_mw": 333,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 9015916000,
+      "h100_equivalents": 242547,
+      "buildings_operating": 5,
+      "water_use_mgd": null,
+      "chip_types": [],
+      "construction_start": "2023-09-01",
+      "first_power": "2024-01-29",
+      "note": "No changes to the site since December 2025.",
+      "sources": [
+        {
+          "title": "Richmond 1 factsheet",
+          "url": "https://qtsdatacenters.com/data-centers/richmond-1/"
+        },
+        {
+          "title": "Environmental permit detailing power generation",
+          "url": "https://www.deq.virginia.gov/home/showpublisheddocument/25650/638627871515730000"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-river-bend",
+      "name": "Anthropic River Bend",
+      "company": "AI XPV Platform",
+      "owners": [
+        {
+          "name": "AI XPV Platform",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Anthropic",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "PM7P+P3, St. Francisville, LA 70775",
+        "city": "St. Francisville",
+        "state": "LA",
+        "coordinates": {
+          "lat": 30.71431,
+          "lon": -91.31481
+        },
+        "approximate": false
+      },
+      "status": "under_construction",
+      "as_of": "2026-10-09",
+      "power_capacity_mw": 330,
+      "planned_power_mw": 330,
+      "planned_date": "2027-12-31",
+      "capital_cost_usd": 9281090000,
+      "h100_equivalents": 341587,
+      "buildings_operating": 0,
+      "water_use_mgd": null,
+      "chip_types": [
+        "TPU v7"
+      ],
+      "construction_start": "2025-09-01",
+      "first_power": "2027-09-30",
+      "note": "Building 1 construction appears well underway, with roughly 90% of the roof in place. Construction of the power substations to the north also appears well underway, but neither seem finished yet. This is based on high-resolution satellite imagery from this date.",
+      "sources": [
+        {
+          "title": "Hut 8 announces the 245 MW lease with Fluidstack",
+          "url": "https://www.prnewswire.com/news-releases/hut-8-signs-15-year-245-mw-ai-data-center-lease-at-river-bend-campus-with-total-contract-value-of-7-0-billion-302644600.html"
+        },
+        {
+          "title": "Hut 8 announces its partnership with Anthropic and Fluidstack",
+          "url": "https://canada.hut8.com/resources/press-releases/hut-8-announces-ai-infrastructure-partnership-with-anthropic-and-fluidstack"
+        },
+        {
+          "title": "Hut 8 bond filing with power and project details",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001964789/000110465926053247/tm2613163d1_8k.htm"
+        },
+        {
+          "title": "Axios site tour, with building and data hall details",
+          "url": "https://www.axios.com/local/new-orleans/2026/10/07/data-center-louisiana-hut-8-anthropic"
+        },
+        {
+          "title": "The Advocate on construction progress and Phase II plans",
+          "url": "https://www.theadvocate.com/baton_rouge/news/communities/west_feliciana/st-francisville-data-center-construction-river-bend-hut8/article_4e6499a4-39b5-4137-9a32-b1bfd37a4dc4.html"
+        },
+        {
+          "title": "Jacobs press release with the data hall schedule",
+          "url": "https://s205.q4cdn.com/384284279/files/doc_news/Jacobs-Appointed-Engineering-Procurement-and-Construction-Management-Lead-for-Hut-8-AI-Data-Center-2026.pdf"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-barber-lake",
+      "name": "Anthropic Barber Lake",
+      "company": "Cipher Mining",
+      "owners": [
+        {
+          "name": "Cipher Mining",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Anthropic",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": null,
+        "city": "Colorado City",
+        "state": "TX",
+        "coordinates": {
+          "lat": 32.39303,
+          "lon": -100.8635
+        },
+        "approximate": true
+      },
+      "status": "under_construction",
+      "as_of": "2026-07-30",
       "power_capacity_mw": 300,
-      "power_source": "Grid + Solar",
-      "cooling_type": "Liquid Cooling",
-      "gpu_count": 150000,
-      "gpu_type": "NVIDIA GB200",
-      "investment_usd": 10000000000,
-      "campus_acres": 400,
-      "building_sqft": 1500000,
-      "jobs": { "permanent": 400, "construction": 3000 },
-      "timeline": {
-        "announced": "2024-01-21",
-        "expected_operational": "2028-01-01"
+      "planned_power_mw": 300,
+      "planned_date": "2027-04-30",
+      "capital_cost_usd": 7841574000,
+      "h100_equivalents": 288530,
+      "buildings_operating": 0,
+      "water_use_mgd": null,
+      "chip_types": [
+        "TPU v7"
+      ],
+      "construction_start": "2025-09-18",
+      "first_power": "2026-12-30",
+      "note": "Building 1 shell is complete, with rooftop units installed, and most air-cooled chillers in place in a ground yard to the north. Most of the 120 backup diesel generators are also in place. Substantial progress since Nov 2025, still under construction and not yet energized.",
+      "sources": [
+        {
+          "title": "Cipher signs 168 MW AI hosting deal with Fluidstack, Google backs it (Sep 2025)",
+          "url": "https://www.globenewswire.com/news-release/2025/09/25/3156107/0/en/Cipher-Mining-Signs-168-MW-10-Year-AI-Hosting-Agreement-with-Fluidstack.html"
+        },
+        {
+          "title": "Cipher adds 56 MW gross to reach 300 MW at Barber Lake (Nov 2025)",
+          "url": "https://www.globenewswire.com/news-release/2025/11/20/3191801/0/en/Cipher-Mining-Signs-Additional-56-MW-10-Year-AI-Hosting-Agreement-with-Fluidstack.html"
+        },
+        {
+          "title": "Cipher 8-K exhibit: 207 MW total critical IT load (SEC, Nov 2025)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_ex9901.htm"
+        },
+        {
+          "title": "Anthropic to expand use of Google Cloud TPUs (Oct 2025)",
+          "url": "https://www.googlecloudpresscorner.com/2025-10-23-Anthropic-to-Expand-Use-of-Google-Cloud-TPUs-and-Services"
+        },
+        {
+          "title": "Anthropic $50B US AI infrastructure with Fluidstack (Nov 2025)",
+          "url": "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure"
+        },
+        {
+          "title": "DCD: Cipher secures Fluidstack as customer, Google as investor",
+          "url": "https://www.datacenterdynamics.com/en/news/cipher-mining-secures-fluidstack-as-a-customer-and-google-as-an-investor/"
+        },
+        {
+          "title": "Air quality permit listing 60 x 3 MW plus 60 x 3.1MW backup generators",
+          "url": "https://drive.google.com/file/d/1hzNlH8549ppuCwvKfMo--3PsD-hYBJDa/view?usp=sharing"
+        }
+      ]
+    },
+    {
+      "id": "openai-stargate-lordstown",
+      "name": "OpenAI Stargate Lordstown",
+      "company": "Softbank",
+      "owners": [
+        {
+          "name": "Softbank",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "2300 Hallock Young Rd, Warren, OH 44481",
+        "city": "Warren",
+        "state": "OH",
+        "coordinates": {
+          "lat": 41.14372,
+          "lon": -80.88329
+        },
+        "approximate": false
       },
-      "environmental_impact": {
-        "annual_electricity_mwh": 2628000,
-        "water_usage_gallons_per_day": 2500000,
-        "carbon_offset_commitment": true,
-        "grid_strain": "moderate",
-        "power_equivalent": "Equivalent to 240,000 homes"
+      "status": "under_construction",
+      "as_of": "2026-07-30",
+      "power_capacity_mw": 300,
+      "planned_power_mw": 300,
+      "planned_date": "2027-03-01",
+      "capital_cost_usd": 8106748000,
+      "h100_equivalents": 545730,
+      "buildings_operating": 0,
+      "water_use_mgd": null,
+      "chip_types": [],
+      "construction_start": "2025-10-12",
+      "first_power": "2027-03-01",
+      "note": "Active construction visible on and around the datacenter, with the roofing mostly in place. This is based on satellite imagery. No buildings operational yet.",
+      "sources": [
+        {
+          "title": "Announcement of 5 new Stargate sites mentioning Lordstown",
+          "url": "https://www.datacenterdynamics.com/en/news/openai-announces-five-more-us-stargate-data-centers-with-oracle-and-softbank/"
+        },
+        {
+          "title": "Water Quality Permitting stating that “manufacturing and assembly” is the main purpose of the construction",
+          "url": "https://drive.google.com/file/d/1VfWvb9unUXZs3u4zwBjZjQwtsu91y8i9/view?usp=drivesdk"
+        },
+        {
+          "title": "Stormwater Permitting",
+          "url": "https://drive.google.com/file/d/1xl4Ql2jdmKhcYFhn43ymM2TJ56Z8cInL/view?usp=drivesdk"
+        }
+      ]
+    },
+    {
+      "id": "google-bristow",
+      "name": "Google Bristow",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": null
+        }
+      ],
+      "users": [
+        {
+          "name": "Google DeepMind",
+          "confidence": null
+        }
+      ],
+      "location": {
+        "address": "13001 Rollins Ford Road, Bristow, VA 20136",
+        "city": "Bristow",
+        "state": "VA",
+        "coordinates": {
+          "lat": 38.78254,
+          "lon": -77.57972
+        },
+        "approximate": false
       },
-      "notes": "Part of the Stargate Project. Located in arid Southwest with water stress concerns. Near White Sands Missile Range."
+      "status": "operational",
+      "as_of": "2026-05-20",
+      "power_capacity_mw": 286,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 9015916000,
+      "h100_equivalents": 209861,
+      "buildings_operating": 3,
+      "water_use_mgd": null,
+      "chip_types": [
+        "TPU v5e",
+        "TPU v5p",
+        "TPU v6e",
+        "TPU v7"
+      ],
+      "construction_start": "2021-07-01",
+      "first_power": "2024-04-29",
+      "note": "Building 3 is operational, based off of colored motion artifacts from cooling towers.",
+      "sources": [
+        {
+          "title": "Google Environmental Report",
+          "url": "https://sustainability.google/reports/google-2026-environmental-report/"
+        }
+      ]
+    },
+    {
+      "id": "google-council-bluffs-east",
+      "name": "Google Council Bluffs (East)",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Google DeepMind",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "10410 Bunge Ave, Council Bluffs, IA 51503",
+        "city": "Council Bluffs",
+        "state": "IA",
+        "coordinates": {
+          "lat": 41.17207,
+          "lon": -95.8015
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-07-07",
+      "power_capacity_mw": 284,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 8978034000,
+      "h100_equivalents": 255685,
+      "buildings_operating": 3,
+      "water_use_mgd": null,
+      "chip_types": [
+        "TPU v5e",
+        "TPU v6e",
+        "TPU v5p",
+        "TPU v7"
+      ],
+      "construction_start": "2022-09-06",
+      "first_power": "2024-11-19",
+      "note": "Building 3 is operational. 7 cooling towers were finally installed despite being more spread out compared to the first two buildings. Cooling towers models vary slightly between buildings. Ground clearing to the southwest seems to be setting up for two more buildings.",
+      "sources": [
+        {
+          "title": "Construction permit application form with site address",
+          "url": "https://programs.iowadnr.gov/easyair/Public/EnSuite/Shared/Pages/Util/ServerRptViewer.aspx?sr=/IDNR/Reports/EASY/RPT_Construction_Application_A_GEN&SUBMISSION_RID=67330&SUB_FORM_RID=148293"
+        },
+        {
+          "title": "Construction permit application form with backup generator data",
+          "url": "https://programs.iowadnr.gov/easyair/Public/EnSuite/Shared/Pages/Util/ServerRptViewer.aspx?sr=/IDNR/Reports/EASY/RPT_Construction_Application_E_EU&SUBMISSION_RID=67330&SUB_FORM_RID=148297"
+        }
+      ]
+    },
+    {
+      "id": "google-omaha",
+      "name": "Google Omaha",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Google DeepMind",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "11110 State St, Omaha, NE 68142",
+        "city": "Omaha",
+        "state": "NE",
+        "coordinates": {
+          "lat": 41.34275,
+          "lon": -96.09151
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-06-30",
+      "power_capacity_mw": 284,
+      "planned_power_mw": 474,
+      "planned_date": "2028-07-23",
+      "capital_cost_usd": 8978034000,
+      "h100_equivalents": 198585,
+      "buildings_operating": 3,
+      "water_use_mgd": null,
+      "chip_types": [
+        "TPU v5e",
+        "TPU v5p",
+        "TPU v6e",
+        "TPU v7"
+      ],
+      "construction_start": "2021-11-25",
+      "first_power": "2024-04-08",
+      "note": "Building 3 is operational (estimate). Based on there being minimal construction work as of May 15.",
+      "sources": [
+        {
+          "title": "Draft basis of air permit with details of cooling towers",
+          "url": "https://drive.google.com/file/d/1KN7o-wQOyt1UEud8wpM8PymXJF479r0n/view?usp=sharing"
+        },
+        {
+          "title": "2025 Environmental Report",
+          "url": "https://sustainability.google/reports/google-2025-environmental-report/"
+        }
+      ]
+    },
+    {
+      "id": "google-papillion",
+      "name": "Google Papillion",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Google DeepMind",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "14651-15249 Gold Coast Rd 68138 Papillion Nebraska, USA",
+        "city": "Papillion",
+        "state": "NE",
+        "coordinates": {
+          "lat": 41.13639,
+          "lon": -96.14694
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-05-04",
+      "power_capacity_mw": 284,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 8978034000,
+      "h100_equivalents": 100556,
+      "buildings_operating": 3,
+      "water_use_mgd": null,
+      "chip_types": [
+        "TPU v4",
+        "TPU v5e",
+        "TPU v5p"
+      ],
+      "construction_start": "2020-03-04",
+      "first_power": "2023-01-23",
+      "note": "Building 4 shell mostly complete, Building 5 steel framing is underway.",
+      "sources": [
+        {
+          "title": "Draft basis of air permit with details of cooling towers",
+          "url": "https://drive.google.com/file/d/1nONzuLnpMPST0bOINDKXmSZ0ANlynYY0/view?usp=sharing"
+        },
+        {
+          "title": "2025 Environmental Report",
+          "url": "https://sustainability.google/reports/google-2025-environmental-report/"
+        }
+      ]
+    },
+    {
+      "id": "amazon-ridgeland",
+      "name": "Amazon Ridgeland",
+      "company": "Amazon",
+      "owners": [
+        {
+          "name": "Amazon",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Anthropic",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "1626 County Line Road Ridgeland, Mississippi",
+        "city": "Ridgeland",
+        "state": "MS",
+        "coordinates": {
+          "lat": 32.39954,
+          "lon": -90.12049
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-05-15",
+      "power_capacity_mw": 273,
+      "planned_power_mw": 1008,
+      "planned_date": "2028-09-29",
+      "capital_cost_usd": 8637096000,
+      "h100_equivalents": 171299,
+      "buildings_operating": 4,
+      "water_use_mgd": null,
+      "chip_types": [
+        "Trainium2"
+      ],
+      "construction_start": "2024-02-24",
+      "first_power": "2026-05-15",
+      "note": "Buildings 1-4 are operational, based on the buildings shells and backup generators and most of the landscaping looking complete. Building 5 roof is complete but still lacks cooling equipment.",
+      "sources": [
+        {
+          "title": "Air Construction Permit",
+          "url": "https://drive.google.com/file/d/1dQ5Pxl7rQAHLvHoTYrpOX32WAolo46d7/view?usp=sharing"
+        },
+        {
+          "title": "Permit review document",
+          "url": "https://drive.google.com/file/d/1myQ6BYqqzcfsWwv41tufHobvA8T3qo_d/view?usp=sharing"
+        },
+        {
+          "title": "Backup diesel generator referenced in the permit",
+          "url": "https://www.cat.com/en_US/products/new/power-systems/electric-power/diesel-generator-sets/117341.html"
+        },
+        {
+          "title": "New York Times article on Project Rainier",
+          "url": "https://www.nytimes.com/2025/06/24/technology/amazon-ai-data-centers.html"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-goodyear",
+      "name": "Microsoft Goodyear",
+      "company": "Microsoft",
+      "owners": [
+        {
+          "name": "Microsoft",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "likely"
+        },
+        {
+          "name": "Microsoft",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "14250 W Broadway Rd, Goodyear, AZ 85338",
+        "city": "Goodyear",
+        "state": "AZ",
+        "coordinates": {
+          "lat": 33.40899,
+          "lon": -112.3647
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-04-27",
+      "power_capacity_mw": 263,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 7652164000,
+      "h100_equivalents": 205154,
+      "buildings_operating": 4,
+      "water_use_mgd": null,
+      "chip_types": [
+        "H100",
+        "B200"
+      ],
+      "construction_start": "2021-06-21",
+      "first_power": "2023-04-24",
+      "note": "Foundations appear to be underway for Building 5 and 6, just north of Building 4.",
+      "sources": [
+        {
+          "title": "Maricopa County map",
+          "url": "https://gis.maricopa.gov/aqd/recordsviewer/#"
+        },
+        {
+          "title": "Dust control permit",
+          "url": "https://edms.maricopa.gov/aq/api/Document/AQizTh7Ek3Odb1UYnAFQc%C3%81Z0k59aCsu4%C3%890gw6xcPqnhTfYtG7scD%C3%89BewWyX4qdzXFk%C3%81xL9%C3%89VthN71ODAxZuKKeU%3D/"
+        },
+        {
+          "title": "SemiAnalysis article",
+          "url": "https://newsletter.semianalysis.com/p/microsofts-ai-strategy-deconstructed"
+        }
+      ]
+    },
+    {
+      "id": "aws-new-albany",
+      "name": "AWS New Albany",
+      "company": "Amazon",
+      "owners": [
+        {
+          "name": "Amazon",
+          "confidence": "confident"
+        }
+      ],
+      "users": [],
+      "location": {
+        "address": "13360 Miller Rd NW",
+        "city": "New Albany",
+        "state": "OH",
+        "coordinates": {
+          "lat": 40.11031,
+          "lon": -82.68234
+        },
+        "approximate": true
+      },
+      "status": "operational",
+      "as_of": "2026-05-18",
+      "power_capacity_mw": 255,
+      "planned_power_mw": 405,
+      "planned_date": "2027-07-01",
+      "capital_cost_usd": 8068866000,
+      "h100_equivalents": 201112,
+      "buildings_operating": 9,
+      "water_use_mgd": null,
+      "chip_types": [
+        "Trainium2",
+        "H100",
+        "H200",
+        "B200"
+      ],
+      "construction_start": "2022-06-01",
+      "first_power": "2024-12-01",
+      "note": "Satellite imagery shows Building 1 in the northern campus still appears structurally finished, with no visible change from the prior two months, but we're still not counting it operational due to visible construction work around the perimeter. Buildings 2-3 still have nearby generators/cooling equipment being installed, and Building 4 is only roughly 80% roofed. Eastern campus Buildings 5-9 remain operational. Middle campus Buildings 10, 12, 13, and 14 remain operational; Building 11 is still installing backup generators and is not counted.",
+      "sources": [
+        {
+          "title": "City of New Albany Project Updates",
+          "url": "https://newalbanyohio.org/community-development/project-updates/"
+        },
+        {
+          "title": "New Albany Community Development Report - Dec. 2024",
+          "url": "https://newalbanyohio.org/wp-content/uploads/2025/01/CD-2024-12.pdf"
+        },
+        {
+          "title": "New Albany Community Development Report - Aug. 2025",
+          "url": "https://newalbanyohio.org/wp-content/uploads/2025/09/CD-2025-08.pdf"
+        },
+        {
+          "title": "Article reporting first signing of the project",
+          "url": "https://www.wosu.org/politics-government/2023-09-20/new-albany-city-council-approves-tax-break-deal-for-3-5-billion-amazon-data-center-project"
+        }
+      ]
+    },
+    {
+      "id": "qts-richmond-2",
+      "name": "QTS Richmond 2",
+      "company": null,
+      "owners": [],
+      "users": [],
+      "location": {
+        "address": "6030–6070 Technology Blvd, Sandston, VA 23150",
+        "city": "Sandston",
+        "state": "VA",
+        "coordinates": {
+          "lat": 37.48656,
+          "lon": -77.24244
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-05-14",
+      "power_capacity_mw": 252,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 6818760000,
+      "h100_equivalents": 182921,
+      "buildings_operating": 5,
+      "water_use_mgd": null,
+      "chip_types": [],
+      "construction_start": "2022-04-01",
+      "first_power": "2025-02-04",
+      "note": "Building 5 is estimated to be operational, based on the previous entry.",
+      "sources": [
+        {
+          "title": "Richmond 2 factsheet",
+          "url": "https://qtsdatacenters.com/data-centers/richmond-1/"
+        },
+        {
+          "title": "Environmental permit detailing power generation",
+          "url": "https://www.deq.virginia.gov/home/showpublisheddocument/25650/638627871515730000"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-lake-mariner",
+      "name": "Anthropic Lake Mariner",
+      "company": "AI XPV Platform",
+      "owners": [
+        {
+          "name": "AI XPV Platform",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Anthropic",
+          "confidence": "likely"
+        }
+      ],
+      "location": {
+        "address": "7725 Lake Rd, Barker, NY 14012",
+        "city": "Barker",
+        "state": "NY",
+        "coordinates": {
+          "lat": 43.34894,
+          "lon": -78.60336
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-10-31",
+      "power_capacity_mw": 245,
+      "planned_power_mw": 441,
+      "planned_date": "2027-03-31",
+      "capital_cost_usd": 7955220000,
+      "h100_equivalents": 292830,
+      "buildings_operating": 2,
+      "water_use_mgd": 0.0,
+      "chip_types": [
+        "TPU v7"
+      ],
+      "construction_start": "2025-06-11",
+      "first_power": "2026-05-31",
+      "note": "Building 2 (AKA CB4) is operational. On February 26, Terawulf stated that CB4 was expected to be energized by Q3 2026.",
+      "sources": [
+        {
+          "title": "Terawulf press release with details and timeline for Buildings 1-5",
+          "url": "https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results"
+        },
+        {
+          "title": "DCD article suggesting that Fluidstack will deploy Google TPUs at Lake Mariner",
+          "url": "https://www.datacenterdynamics.com/en/news/google-offers-its-tpus-to-ai-cloud-providers-report/"
+        },
+        {
+          "title": "Announcement of Anthropic-Fluidstack partnership, including data center(s) in New York",
+          "url": "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "meta-qts-hillsboro-2",
+      "name": "Meta-QTS Hillsboro 2",
+      "company": "Meta",
+      "owners": [
+        {
+          "name": "Meta",
+          "confidence": "likely"
+        }
+      ],
+      "users": [
+        {
+          "name": "Meta",
+          "confidence": "likely"
+        }
+      ],
+      "location": {
+        "address": "4755 NE Huffman St, Hillsboro, OR 97124",
+        "city": "Hillsboro",
+        "state": "OR",
+        "coordinates": {
+          "lat": 45.55695,
+          "lon": -122.93194
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-04-17",
+      "power_capacity_mw": 243,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 6818760000,
+      "h100_equivalents": 123839,
+      "buildings_operating": 4,
+      "water_use_mgd": null,
+      "chip_types": [
+        "H100"
+      ],
+      "construction_start": "2021-04-01",
+      "first_power": "2023-08-02",
+      "note": "All four buildings are operational.",
+      "sources": [
+        {
+          "title": "QTS Hillsboro 2 data center announcement",
+          "url": "https://q.com/data-centers/hillsboro-2/"
+        },
+        {
+          "title": "QTS and Meta sign an agreement with PGE for a 120MWac solar installation",
+          "url": "https://q.com/news/avangrid-and-portland-general-electric-collaborate-with-qts-and-meta-to-build-120-mwac-solar-project-in-oregon/"
+        }
+      ]
+    },
+    {
+      "id": "meta-rosemount",
+      "name": "Meta Rosemount",
+      "company": "Meta",
+      "owners": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "1772-2396 145th St, Rosemount, MN 55068, USA",
+        "city": "Rosemount",
+        "state": "MN",
+        "coordinates": {
+          "lat": 44.735,
+          "lon": -93.0626
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-06-19",
+      "power_capacity_mw": 241,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 6742996000,
+      "h100_equivalents": 215675,
+      "buildings_operating": 2,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B200"
+      ],
+      "construction_start": "2024-02-01",
+      "first_power": "2026-06-19",
+      "note": "Buildings 1 and 2 are estimated to be operational.",
+      "sources": [
+        {
+          "title": "Official Meta announcement.",
+          "url": "https://datacenters.atmeta.com/2024/03/hello-rosemount/"
+        },
+        {
+          "title": "Air quality permit for initial buildout.",
+          "url": "https://drive.google.com/file/d/1i2D0eMp9uc1CfRhymu69Bms5wz9q0Rkc/view?usp=sharing"
+        }
+      ]
+    },
+    {
+      "id": "meta-jeffersonville",
+      "name": "Meta Jeffersonville",
+      "company": "Meta",
+      "owners": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "500 8th St, Jeffersonville, IN 47130, USA",
+        "city": "Jeffersonville",
+        "state": "IN",
+        "coordinates": {
+          "lat": 38.279,
+          "lon": -85.739
+        },
+        "approximate": true
+      },
+      "status": "operational",
+      "as_of": "2026-06-04",
+      "power_capacity_mw": 241,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 6742996000,
+      "h100_equivalents": 203133,
+      "buildings_operating": 2,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B300"
+      ],
+      "construction_start": "2024-02-01",
+      "first_power": "2026-06-04",
+      "note": "Building 1 and 2 are operational.",
+      "sources": [
+        {
+          "title": "Official Meta Fact Sheet",
+          "url": "https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Jeffersonville-Data-Center.pdf"
+        },
+        {
+          "title": "Turner Construction contractor presenting their involvement in the project.",
+          "url": "https://www.turnerconstruction.com/insights/turner-construction-company-to-build-hyperscale-data-center-for-meta-in-indiana"
+        },
+        {
+          "title": "Air Quality Permit for initial buildout",
+          "url": "https://drive.google.com/file/d/1RpOCS_z32qaWskhhAJL8_QjU9VSz5Eqh/view?usp=sharing"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-abernathy",
+      "name": "Anthropic Abernathy",
+      "company": "AI XPV Platform",
+      "owners": [
+        {
+          "name": "AI XPV Platform",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Anthropic",
+          "confidence": "likely"
+        }
+      ],
+      "location": {
+        "address": "1414 Farm to Market Rd 54, Abernathy, TX 79311",
+        "city": "Abernathy",
+        "state": "TX",
+        "coordinates": {
+          "lat": 33.87623,
+          "lon": -101.85185
+        },
+        "approximate": false
+      },
+      "status": "under_construction",
+      "as_of": "2026-05-13",
+      "power_capacity_mw": 240,
+      "planned_power_mw": 240,
+      "planned_date": "2026-12-31",
+      "capital_cost_usd": 6364176000,
+      "h100_equivalents": 234462,
+      "buildings_operating": 0,
+      "water_use_mgd": null,
+      "chip_types": [
+        "TPU v7"
+      ],
+      "construction_start": "2025-12-01",
+      "first_power": "2026-12-31",
+      "note": "Building 1 construction is well underway with roughly half the roof installed. This is based on high-resolution satellite imagery from this date.",
+      "sources": [
+        {
+          "title": "TeraWulf 8-K with lease details",
+          "url": "https://www.sec.gov/Archives/edgar/data/1083301/000110465925102858/tm2529509d1_8k.htm"
+        },
+        {
+          "title": "TeraWulf joint venture announcement",
+          "url": "https://investors.terawulf.com/news-events/press-releases/detail/121/terawulf-expands-strategic-partnership-with-fluidstack-through-new-168-mw-ai-compute-joint-venture"
+        },
+        {
+          "title": "TeraWulf 10-K with building details",
+          "url": "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm"
+        },
+        {
+          "title": "TeraWulf Q4 2025 earnings call",
+          "url": "https://www.fool.com/earnings/call-transcripts/2026/02/26/terawulf-wulf-q4-2025-earnings-call-transcript/"
+        },
+        {
+          "title": "SemiAnalysis on Anthropic’s TPUv7 deal",
+          "url": "https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the"
+        },
+        {
+          "title": "Anthropic-Fluidstack partnership announcement",
+          "url": "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "google-mesa",
+      "name": "Google Mesa",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": "confident"
+        }
+      ],
+      "users": [],
+      "location": {
+        "address": "East Elliot Road & S Sossaman Rd, Arizona 85212",
+        "city": "Mesa",
+        "state": "AZ",
+        "coordinates": {
+          "lat": 33.35363,
+          "lon": -111.6761
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-08-15",
+      "power_capacity_mw": 237,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 6932406000,
+      "h100_equivalents": 289540,
+      "buildings_operating": 2,
+      "water_use_mgd": null,
+      "chip_types": [
+        "TPU v6e",
+        "TPU v5p"
+      ],
+      "construction_start": "2023-08-01",
+      "first_power": "2025-07-01",
+      "note": "Building 2 is operational. This is estimated based on the close-to-complete construction status from May 2026.",
+      "sources": [
+        {
+          "title": "DCD article on the site breaking ground",
+          "url": "https://www.datacenterdynamics.com/en/news/google-breaks-ground-on-mesa-data-center-campus-in-arizona/"
+        },
+        {
+          "title": "DCD article on announcement to build Building 2",
+          "url": "https://www.datacenterdynamics.com/en/news/google-files-to-build-second-data-center-at-mesa-campus-in-arizona/"
+        },
+        {
+          "title": "Google disclosure on average PUE across datacenters",
+          "url": "https://datacenters.google/efficiency/"
+        }
+      ]
+    },
+    {
+      "id": "meta-temple",
+      "name": "Meta Temple",
+      "company": "Meta",
+      "owners": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "2310 Eberhardt Rd, Temple, TX 76504",
+        "city": "Temple",
+        "state": "TX",
+        "coordinates": {
+          "lat": 31.12936,
+          "lon": -97.36729
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-09-30",
+      "power_capacity_mw": 231,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 6742996000,
+      "h100_equivalents": 202473,
+      "buildings_operating": 3,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B300"
+      ],
+      "construction_start": "2022-04-01",
+      "first_power": "2025-12-09",
+      "note": "Building 3 is operational. Based on the stated completion date in this regulatory filing",
+      "sources": [
+        {
+          "title": "JE Dunn project page",
+          "url": "https://jedunn.com/projects/meta-temple-data-center/"
+        },
+        {
+          "title": "TDLR filing",
+          "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2022017728"
+        },
+        {
+          "title": "TDLR filing",
+          "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026008019"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-project-osmium",
+      "name": "Microsoft Project Osmium",
+      "company": "Microsoft",
+      "owners": [
+        {
+          "name": "Microsoft",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "5855 SW Kerry St, Cumming, IA 50061",
+        "city": "Cumming",
+        "state": "IA",
+        "coordinates": {
+          "lat": 41.48332,
+          "lon": -93.76244
+        },
+        "approximate": true
+      },
+      "status": "operational",
+      "as_of": "2026-06-16",
+      "power_capacity_mw": 228,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 7197580000,
+      "h100_equivalents": 155634,
+      "buildings_operating": 4,
+      "water_use_mgd": null,
+      "chip_types": [
+        "A100",
+        "H100",
+        "B200"
+      ],
+      "construction_start": "2018-12-18",
+      "first_power": "2021-01-01",
+      "note": "No notable changes since October.",
+      "sources": [
+        {
+          "title": "SemiAnalysis article with IT power estimations and detailing usage by OpenAI for training GPT 3.5",
+          "url": "https://newsletter.semianalysis.com/p/microsofts-ai-strategy-deconstructed"
+        },
+        {
+          "title": "DCD Article on site expansion",
+          "url": "https://www.datacenterdynamics.com/en/news/microsoft-granted-permit-for-new-data-center-in-des-moines-iowa/"
+        },
+        {
+          "title": "MISO Announcement reporting power for newest buildings, likely an overestimate",
+          "url": "https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf"
+        },
+        {
+          "title": "Microsoft article on data centers in Iowa used by OpenAI",
+          "url": "https://news.microsoft.com/source/features/ai/west-des-moines-iowa-ai-supercomputer/?msockid=23bbdd21a02166402e27c929a1a567ce"
+        }
+      ]
+    },
+    {
+      "id": "google-storey-county",
+      "name": "Google Storey County",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Google DeepMind",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": null,
+        "city": "Storey County",
+        "state": "NV",
+        "coordinates": {
+          "lat": 39.49629,
+          "lon": -119.4337
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-04-13",
+      "power_capacity_mw": 214,
+      "planned_power_mw": 389,
+      "planned_date": "2027-06-30",
+      "capital_cost_usd": 6099002000,
+      "h100_equivalents": 133906,
+      "buildings_operating": 2,
+      "water_use_mgd": null,
+      "chip_types": [
+        "TPU v5e",
+        "TPU v4",
+        "TPU v6e",
+        "TPU v5p"
+      ],
+      "construction_start": "2019-03-18",
+      "first_power": "2023-08-30",
+      "note": "Building 3 has a partially complete shell, electrical and mechanical equipment. Building 4 foundation is underway.",
+      "sources": [
+        {
+          "title": "Air quality permit application listing emergency generators and a small \"R&D\" fuel cell plant",
+          "url": "https://ndep-onbase.nv.gov/api/Document/AeFo%C3%89pjclbkomJ7CWpPryLOjA6FQT9HFrkSuMWbMXTpKCzSR%C3%81W1f8zzFhGhik1iZCcNSpuTRRqNXD1inrrpBxtA%3D/"
+        },
+        {
+          "title": "Aterio",
+          "url": "https://www.aterio.io/"
+        },
+        {
+          "title": "Google data center page",
+          "url": "https://datacenters.google/locations/storey-county-nevada/"
+        }
+      ]
+    },
+    {
+      "id": "google-fort-wayne",
+      "name": "Google Fort Wayne",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Google DeepMind",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "6015 Adams Center Road, Fort Wayne, IN 46806",
+        "city": "Fort Wayne",
+        "state": "IN",
+        "coordinates": {
+          "lat": 41.03117,
+          "lon": -85.05777
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-12-01",
+      "power_capacity_mw": 207,
+      "planned_power_mw": 1035,
+      "planned_date": "2028-06-23",
+      "capital_cost_usd": 6553586000,
+      "h100_equivalents": 383022,
+      "buildings_operating": 1,
+      "water_use_mgd": null,
+      "chip_types": [],
+      "construction_start": "2024-03-01",
+      "first_power": "2026-12-01",
+      "note": "Estimated operational date of Building 2.",
+      "sources": [
+        {
+          "title": "Google's plans for wetlands in Fort Wayne",
+          "url": "https://www.thelocalfw.com/what-to-know-about-googles-plans-for-wetlands-in-fort-wayne/"
+        },
+        {
+          "title": "Data center's diesel generators",
+          "url": "https://www.thelocalfw.com/data-center-diesel-generators/"
+        },
+        {
+          "title": "Project's history and tax abatement",
+          "url": "https://www.thelocalfw.com/data-centers-secrecy-and-tax-abatements/"
+        },
+        {
+          "title": "City Council approval",
+          "url": "https://citycouncildocuments.acfw.net/documents/download/2023-12-19/R-23-12-02.pdf"
+        }
+      ]
+    },
+    {
+      "id": "qts-richmond-3",
+      "name": "QTS Richmond 3",
+      "company": null,
+      "owners": [],
+      "users": [],
+      "location": {
+        "address": "3525–3543 Portugee Rd, Sandston, VA 23150",
+        "city": "Sandston",
+        "state": "VA",
+        "coordinates": {
+          "lat": 37.4805,
+          "lon": -77.25162
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-05-14",
+      "power_capacity_mw": 202,
+      "planned_power_mw": 336,
+      "planned_date": "2027-02-13",
+      "capital_cost_usd": 5455008000,
+      "h100_equivalents": 174836,
+      "buildings_operating": 3,
+      "water_use_mgd": null,
+      "chip_types": [],
+      "construction_start": "2024-04-01",
+      "first_power": "2026-02-13",
+      "note": "Building 2 and 3 are operational, based on the previous entry.",
+      "sources": [
+        {
+          "title": "Richmond 3 factsheet",
+          "url": "https://q.com/data-centers/richmond-3/"
+        },
+        {
+          "title": "Environmental permit detailing power generation",
+          "url": "https://www.deq.virginia.gov/home/showpublisheddocument/25650/638627871515730000"
+        }
+      ]
+    },
+    {
+      "id": "coreweave-helios",
+      "name": "Coreweave Helios",
+      "company": "CoreWeave",
+      "owners": [
+        {
+          "name": "CoreWeave",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "984 County Road 112, Afton, TX 79220",
+        "city": "Afton",
+        "state": "TX",
+        "coordinates": {
+          "lat": 33.78064,
+          "lon": -100.8671
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-08-30",
+      "power_capacity_mw": 200,
+      "planned_power_mw": 800,
+      "planned_date": "2029-01-01",
+      "capital_cost_usd": 5000424000,
+      "h100_equivalents": 159552,
+      "buildings_operating": 1,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B200"
+      ],
+      "construction_start": "2025-05-01",
+      "first_power": "2026-08-30",
+      "note": "Building 1 operational at full capacity. This is based on \"Phase I\", which is expected to be operational by the end of the first half of 2026. We added two months of overhead to account for remaining construction and/or installation of CoreWeave's chips, since the June 17 image still showed active minor construction around the building.",
+      "sources": [
+        {
+          "title": "Galaxy Q3 financial results with power capacity timeline",
+          "url": "https://investor.galaxy.com/news/news-details/2025/Galaxy-Announces-Third-Quarter-2025-Financial-Results/default.aspx"
+        },
+        {
+          "title": "Permit review with details on backup generators and power capacity",
+          "url": "https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_GET_FILE&dID=8711478&Rendition=Web#:~:text=Galaxy%20Helios%20I%20LLC%20owns,are%20the%20basis%20of%20the"
+        },
+        {
+          "title": "3D renderings of Helios Building 1 on Galaxy's website, showing generators and chillers",
+          "url": "https://www.galaxy.com/data-centers"
+        },
+        {
+          "title": "TDLR record with Building 1 construction costs and end date",
+          "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2025012175"
+        }
+      ]
+    },
+    {
+      "id": "meta-montgomery",
+      "name": "Meta Montgomery",
+      "company": "Meta",
+      "owners": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "Co Rd 42, Montgomery, AL 36105, USA",
+        "city": "Montgomery",
+        "state": "AL",
+        "coordinates": {
+          "lat": 32.27005,
+          "lon": -86.32272
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-06-18",
+      "power_capacity_mw": 199,
+      "planned_power_mw": 465,
+      "planned_date": "2027-02-23",
+      "capital_cost_usd": 5795946000,
+      "h100_equivalents": 174517,
+      "buildings_operating": 2,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B300"
+      ],
+      "construction_start": "2024-03-01",
+      "first_power": "2026-06-18",
+      "note": "We estimate Buildings 1 and 2 are operational.",
+      "sources": [
+        {
+          "title": "Meta Introduction to the Montgomery Project",
+          "url": "https://datacenters.atmeta.com/2024/05/hello-montgomery/"
+        },
+        {
+          "title": "Meta expansion announcement",
+          "url": "https://datacenters.atmeta.com/2025/09/montgomery-were-growing/"
+        },
+        {
+          "title": "Contractor announcement",
+          "url": "https://www.henselphelps.com/meta-awards-hensel-phelps-montgomery-data-center/"
+        }
+      ]
+    },
+    {
+      "id": "meta-kuna",
+      "name": "Meta Kuna",
+      "company": "Meta",
+      "owners": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "601 Kuna Mora Rd, Kuna ID 83634",
+        "city": "Kuna",
+        "state": "ID",
+        "coordinates": {
+          "lat": 43.4645,
+          "lon": -116.2692
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-06-01",
+      "power_capacity_mw": 198,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 5758064000,
+      "h100_equivalents": 173248,
+      "buildings_operating": 2,
+      "water_use_mgd": 0.07,
+      "chip_types": [
+        "B300"
+      ],
+      "construction_start": "2022-07-01",
+      "first_power": "2026-06-01",
+      "note": "Building 1 and 2 are operational. The 2nd phase of an offsetting solar array goes online on May 31, 2026. Idaho Public Utilities Comission's approval for this start date notes that \"[Meta]’s load is expected to increase so much that it will suffer a capacity deficit in June 2026 if served only by Pleasant Valley Solar 1.1,” A redacted table in the staff comments document suggests the data center's load will continue to increase through August, when it presumably reaches the maximum capacity of both buildings.",
+      "sources": [
+        {
+          "title": "Official Pamphlet from Meta",
+          "url": "https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Kuna-Data-Center.pdf"
+        },
+        {
+          "title": "Application for Power Purchase Agreement, Pleasant Valley Solar 1",
+          "url": "https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/IPC/IPCE2229/CaseFiles/20221114Application.pdf"
+        },
+        {
+          "title": "Application for Power Purchase Agreement, Pleasant Valley Solar 2",
+          "url": "https://lf-puc.idaho.gov/WebLink/DocView.aspx?dbid=0&id=73294"
+        },
+        {
+          "title": "Approval to move start date of Solar 2 to May 31, 2026",
+          "url": "https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/IPC/IPCE2420/OrdNotc/20240913Final_Order_No_36322.pdf"
+        },
+        {
+          "title": "staff comments",
+          "url": "https://lf-puc.idaho.gov/WebLink/DocView.aspx?dbid=0&id=135751"
+        },
+        {
+          "title": "Notice of Application for 3rd PPA (Blacks Creek Energy Center)",
+          "url": "https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/IPC/IPCE2442/OrdNotc/20241210Notice_of_Application_Order_No_36419.pdf"
+        },
+        {
+          "title": "Idaho Statesman: Peak construction reached in March 2025",
+          "url": "https://www.idahostatesman.com/news/business/article304464416.html"
+        },
+        {
+          "title": "Idaho Statesman: Expected water usage reported in 2022",
+          "url": "https://www.idahostatesman.com/opinion/from-the-opinion-editor/article259250030.html"
+        }
+      ]
+    },
+    {
+      "id": "meta-huntsville",
+      "name": "Meta Huntsville",
+      "company": "Meta",
+      "owners": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "5400 Prosperity Dr NW, Toney, AL",
+        "city": "Huntsville",
+        "state": "AL",
+        "coordinates": {
+          "lat": 34.84093,
+          "lon": -86.63375
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-06-02",
+      "power_capacity_mw": 198,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 5530772000,
+      "h100_equivalents": 166761,
+      "buildings_operating": 2,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B300"
+      ],
+      "construction_start": "2021-12-13",
+      "first_power": "2026-03-04",
+      "note": "We estimate Building 2 becomes operational due to being 120 days after final phases of construction, 9 months since roof and cooling were done, and similar Meta data centers construction timelines.",
+      "sources": [
+        {
+          "title": "Announcement of expansion completing in 2026",
+          "url": "https://plateauexcavation.com/projects/huntsville-meta-data-center-meta-project-ferris/"
+        },
+        {
+          "title": "TVA solar installation announcements",
+          "url": "https://www.prnewswire.com/news-releases/tva-announces-largest-valley-solar-installations--built-for-facebook-300743255.html"
+        }
+      ]
+    },
+    {
+      "id": "google-red-oak",
+      "name": "Google Red Oak",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": "confident"
+        }
+      ],
+      "users": [],
+      "location": {
+        "address": "330 Austin Blvd, Red Oak, TX 75154",
+        "city": "Red Oak",
+        "state": "TX",
+        "coordinates": {
+          "lat": 32.53855,
+          "lon": -96.79369
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-12-01",
+      "power_capacity_mw": 185,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 5833828000,
+      "h100_equivalents": 279434,
+      "buildings_operating": 2,
+      "water_use_mgd": null,
+      "chip_types": [
+        "TPU v6e"
+      ],
+      "construction_start": "2023-03-01",
+      "first_power": "2025-08-25",
+      "note": "Building 2 is estimated to be operational.",
+      "sources": [
+        {
+          "title": "Media coverage confirming location, project name, investment size, and some timing",
+          "url": "https://www.mysanantonio.com/business/article/google-texas-data-center-21236627.php"
+        },
+        {
+          "title": "Google PUE data listing the Red Oak site from Q1 2026",
+          "url": "https://datacenters.google/efficiency/"
+        }
+      ]
+    },
+    {
+      "id": "google-the-dalles",
+      "name": "Google The Dalles",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": "confident"
+        }
+      ],
+      "users": [],
+      "location": {
+        "address": "3500 River Rd, The Dalles, OR",
+        "city": "The Dalles",
+        "state": "OR",
+        "coordinates": {
+          "lat": 45.63215,
+          "lon": -121.2015
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-04-29",
+      "power_capacity_mw": 185,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 5833828000,
+      "h100_equivalents": 175341,
+      "buildings_operating": 2,
+      "water_use_mgd": null,
+      "chip_types": [
+        "TPU v6e",
+        "TPU v5p",
+        "TPU v5e",
+        "TPU v7"
+      ],
+      "construction_start": "2023-03-01",
+      "first_power": "2025-03-07",
+      "note": "Building 2 is estimated to be operational, based on all external equipment being installed, and ordinary cars parked by the building.",
+      "sources": [
+        {
+          "title": "Permit confirming this is a data center and the internal square footage",
+          "url": "https://static1.squarespace.com/static/5e9a1686f716835e61268f2a/t/63659cb153e00407c9cd0bc9/1667603634454/SPR%2B512-22%2C%2BNOD%2C%2B10-31-22%2B%281%29.pdf"
+        },
+        {
+          "title": "Google PUE data listing the \"3rd facility\" from Q3 2025",
+          "url": "https://datacenters.google/efficiency/"
+        }
+      ]
+    },
+    {
+      "id": "meta-cheyenne",
+      "name": "Meta Cheyenne",
+      "company": "Meta",
+      "owners": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "Cheyenne, WY 82007, USA",
+        "city": "Cheyenne",
+        "state": "WY",
+        "coordinates": {
+          "lat": 41.13998,
+          "lon": -104.8202
+        },
+        "approximate": true
+      },
+      "status": "operational",
+      "as_of": "2026-07-25",
+      "power_capacity_mw": 182,
+      "planned_power_mw": 249,
+      "planned_date": "2027-02-15",
+      "capital_cost_usd": 5758064000,
+      "h100_equivalents": 172815,
+      "buildings_operating": 2,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B300"
+      ],
+      "construction_start": "2024-05-01",
+      "first_power": "2026-07-25",
+      "note": "Both buildings estimated to be operational.",
+      "sources": [
+        {
+          "title": "Meta Introduction to the Cheyenne Project",
+          "url": "https://datacenters.atmeta.com/2024/07/hello-cheyenne/"
+        },
+        {
+          "title": "Fortis Construction announcement",
+          "url": "https://fortisconstruction.com/news/fortis-building-metas-cheyenne-campus/"
+        },
+        {
+          "title": "Press announcement suggesting a 2027 operational date",
+          "url": "https://cheyenneleads.org/meta-announces-new-data-center-a-major-investment-in-cheyenne-wyoming/"
+        }
+      ]
+    },
+    {
+      "id": "coreweave-muskogee-ok",
+      "name": "CoreWeave Muskogee OK",
+      "company": "CoreWeave",
+      "owners": [
+        {
+          "name": "CoreWeave",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "1525 W 43rd St S, Muskogee, OK 74401, USA",
+        "city": "Muskogee",
+        "state": "OK",
+        "coordinates": {
+          "lat": 35.69692,
+          "lon": -95.38385
+        },
+        "approximate": true
+      },
+      "status": "under_construction",
+      "as_of": "2026-06-13",
+      "power_capacity_mw": 181,
+      "planned_power_mw": 181,
+      "planned_date": "2027-12-31",
+      "capital_cost_usd": 5795946000,
+      "h100_equivalents": 198080,
+      "buildings_operating": 0,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B300"
+      ],
+      "construction_start": "2024-11-18",
+      "first_power": "2026-12-31",
+      "note": "Based on satellite imagery, Building 1 has completed construction, with adjacent land cleared for what we're assuming will have power substations/generators. We can assume Building 1 is not operational from all the yard work directly surrounding it, and the lack of a parking lot. Building 2 (The one not leased to CoreWeave) is still in land clearing phase.",
+      "sources": [
+        {
+          "title": "Core Scientific ground breaking announcement",
+          "url": "https://investors.corescientific.com/news-events/press-releases/detail/99/core-scientific-and-port-muskogee-break-ground-on-100-mw-hpc-data-center"
+        },
+        {
+          "title": "Port Muskogee ground breaking announcement",
+          "url": "https://www.portmuskogee.com/core-scientific-and-port-muskogee-break-ground-on-100-mw-hpc-data-center/"
+        },
+        {
+          "title": "Air quality permit application",
+          "url": "https://applications.deq.ok.gov/permitspublic/storedpermits/9138.pdf"
+        }
+      ]
+    },
+    {
+      "id": "meta-eagle-mountain",
+      "name": "Meta Eagle Mountain",
+      "company": "Meta",
+      "owners": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "1275 N Community Cir, Eagle Mountain, UT 84005",
+        "city": "Eagle Mountain",
+        "state": "UT",
+        "coordinates": {
+          "lat": 40.26882,
+          "lon": -112.0175
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-05-02",
+      "power_capacity_mw": 179,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 5038306000,
+      "h100_equivalents": 151354,
+      "buildings_operating": 2,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B300"
+      ],
+      "construction_start": "2023-08-01",
+      "first_power": "2025-12-07",
+      "note": "Satellite image shows strong evidence that Buildings 1 and 2 are operational: colored motion artifacts on many cooling fans, plus cars parked at the building entrances.",
+      "sources": [
+        {
+          "title": "Expansion announcement by Meta",
+          "url": "https://www.facebook.com/EagleMountainDataCenter/posts/517902967007646"
+        }
+      ]
+    },
+    {
+      "id": "google-lincoln",
+      "name": "Google Lincoln",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": "confident"
+        }
+      ],
+      "users": [],
+      "location": {
+        "address": "5475 Cloud Ct, Lincoln, NE 68514",
+        "city": "Lincoln",
+        "state": "NE",
+        "coordinates": {
+          "lat": 40.90353,
+          "lon": -96.65326
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-05-12",
+      "power_capacity_mw": 170,
+      "planned_power_mw": 339,
+      "planned_date": "2027-10-01",
+      "capital_cost_usd": 5341362000,
+      "h100_equivalents": 197575,
+      "buildings_operating": 1,
+      "water_use_mgd": null,
+      "chip_types": [
+        "TPU v6e",
+        "TPU v7"
+      ],
+      "construction_start": "2023-06-01",
+      "first_power": "2026-05-12",
+      "note": "Building 1 operational. This is based on the fact that is no more visible equipment or construction around the building, and based on previous imagery and when construction started on the last pieces of equipment (fans). Building 2's roof is complete, with generator construction more than halfway complete and cooling construction beginning. Electrical equipment on the side of Building 2 is also around halfway complete.",
+      "sources": [
+        {
+          "title": "Army corps land use application with a useful construction plan diagram, split across 7 phases",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Application_no-_NWO-2019-00110-WEH_-_USACE-p16021coll15-1525.pdf"
+        },
+        {
+          "title": "DCD article on the start of site construction",
+          "url": "https://www.datacenterdynamics.com/en/news/work-on-data-center-in-lincoln-nebraska-finally-starting/"
+        },
+        {
+          "title": "Rezoning approval, stating 75 ft building height",
+          "url": "https://lnklan.granicus.com/DocumentViewer.php?file=lnklan_bfe1e3023d49404348f26355e113cb22.pdf&view=1"
+        }
+      ]
+    },
+    {
+      "id": "meta-aiken",
+      "name": "Meta Aiken",
+      "company": "Meta",
+      "owners": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "7601 State Hwy 105, Trenton, SC 29847, USA",
+        "city": "Trenton",
+        "state": "SC",
+        "coordinates": {
+          "lat": 33.64223,
+          "lon": -81.84396
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-11-05",
+      "power_capacity_mw": 168,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 4886778000,
+      "h100_equivalents": 147044,
+      "buildings_operating": 2,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B300"
+      ],
+      "construction_start": "2024-03-01",
+      "first_power": "2026-08-07",
+      "note": "Building 2 is operational assuming a 3 month lag compared to Building 1.",
+      "sources": [
+        {
+          "title": "Meta Introduction to the Aiken Project",
+          "url": "https://datacenters.atmeta.com/2024/08/hello-south-carolina/"
+        },
+        {
+          "title": "DPR Construction project page",
+          "url": "https://www.dpr.com/projects/meta-aiken-data-center-aiken-sc"
+        }
+      ]
+    },
+    {
+      "id": "google-lancaster",
+      "name": "Google Lancaster",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": "confident"
+        }
+      ],
+      "users": [],
+      "location": {
+        "address": "105 Whiley Rd, Lancaster, OH 43130",
+        "city": "Lancaster",
+        "state": "OH",
+        "coordinates": {
+          "lat": 39.72491,
+          "lon": -82.68846
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-03-12",
+      "power_capacity_mw": 164,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 5189834000,
+      "h100_equivalents": 130369,
+      "buildings_operating": 2,
+      "water_use_mgd": null,
+      "chip_types": [
+        "TPU v5e",
+        "TPU v6e"
+      ],
+      "construction_start": "2021-10-01",
+      "first_power": "2024-01-01",
+      "note": "At this point, Building 1 and 2 have since already been operational. Additionally, there is visible steam showing clear evidence of operational for both before this date.",
+      "sources": [
+        {
+          "title": "DCD article discussing the announcement of this site",
+          "url": "https://www.datacenterdynamics.com/en/news/google-to-build-two-more-data-centers-in-columbus-ohio/"
+        }
+      ]
+    },
+    {
+      "id": "meta-los-lunas",
+      "name": "Meta Los Lunas",
+      "company": "Meta",
+      "owners": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "4250 Messenger Lp, Los Lunas, NM 87031",
+        "city": "Los Lunas",
+        "state": "NM",
+        "coordinates": {
+          "lat": 34.83016,
+          "lon": -106.7838
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-10-26",
+      "power_capacity_mw": 147,
+      "planned_power_mw": 273,
+      "planned_date": "2028-01-01",
+      "capital_cost_usd": 4470076000,
+      "h100_equivalents": 133906,
+      "buildings_operating": 2,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B300"
+      ],
+      "construction_start": "2024-07-24",
+      "first_power": "2026-03-01",
+      "note": "Building 2 (a tent like building) is operational. Based on a default estimate of 3 months for fit-out after structural completion in July.",
+      "sources": [
+        {
+          "title": "Meta fact sheet",
+          "url": "https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Los-Lunas-Data-Center.pdf"
+        },
+        {
+          "title": "Air quality permit for expansion",
+          "url": "https://drive.google.com/file/d/1TxuazhSkiaHCd5FGKh_Syc_RsrzfV7Wd/view?usp=drive_link"
+        },
+        {
+          "title": "Construction contractor page for the site",
+          "url": "https://fortisconstruction.com/project/meta-los-lunas-campus/"
+        }
+      ]
+    },
+    {
+      "id": "aws-berwick",
+      "name": "AWS Berwick",
+      "company": "Amazon",
+      "owners": [
+        {
+          "name": "Amazon",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Anthropic",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "1125 Electron Ave, Berwick, PA 18603",
+        "city": "Berwick",
+        "state": "PA",
+        "coordinates": {
+          "lat": 41.08384,
+          "lon": -76.14353
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-08-01",
+      "power_capacity_mw": 139,
+      "planned_power_mw": 212,
+      "planned_date": "2027-08-01",
+      "capital_cost_usd": 4091256000,
+      "h100_equivalents": 81354,
+      "buildings_operating": 3,
+      "water_use_mgd": 0.129,
+      "chip_types": [
+        "Trainium2"
+      ],
+      "construction_start": "2021-07-01",
+      "first_power": "2025-09-09",
+      "note": "Building 3 expected to come online sometime around August 2026, since in the May satellite image it appeared structurally complete with minimal construction surrounding it. Basing MW estimate using Building 2 as a reference.",
+      "sources": [
+        {
+          "title": "NYT reporting that one of the Project Rainier sites may be in Pennsylvania",
+          "url": "https://www.nytimes.com/2025/06/24/technology/amazon-ai-data-centers.html"
+        },
+        {
+          "title": "Talen SEC filing detailing the $650M sale of the Cumulus data center campus to AWS",
+          "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162828024036935/tln-20240630.htm"
+        },
+        {
+          "title": "Pennsylvania PUC filing describing the planned 16-building AWS data center development",
+          "url": "https://www.puc.pa.gov/pcdocs/1861638.pdf"
+        },
+        {
+          "title": "SRBC filing covering AWS campus expansion and water-use plans",
+          "url": "https://www.srbc.gov/about/news/docs/2025-159-final-public-comment-responses-20260128.pdf"
+        }
+      ]
+    },
+    {
+      "id": "google-kansas-city-east",
+      "name": "Google Kansas City East",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": "confident"
+        }
+      ],
+      "users": [],
+      "location": {
+        "address": null,
+        "city": "Kansas City",
+        "state": "MO",
+        "coordinates": {
+          "lat": 39.16795,
+          "lon": -94.47882
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-08-01",
+      "power_capacity_mw": 126,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 3977610000,
+      "h100_equivalents": 202628,
+      "buildings_operating": 1,
+      "water_use_mgd": null,
+      "chip_types": [],
+      "construction_start": "2023-12-01",
+      "first_power": "2026-08-01",
+      "note": "Building 1 operational. Estimated based on present construction progress and typical timelines.",
+      "sources": [
+        {
+          "title": "Hunt Midwest Business Center press release linking data center with Google",
+          "url": "https://huntmidwest.com/2024/03/google-announces-1-billion-data-center-at-hunt-midwest-business-center/"
+        },
+        {
+          "title": "DCD article on the site",
+          "url": "https://www.datacenterdynamics.com/en/news/google-files-project-plan-for-data-center-in-kansas-city-missouri/"
+        }
+      ]
+    },
+    {
+      "id": "coreweave-lancaster-greenfield-site",
+      "name": "CoreWeave Lancaster Greenfield site",
+      "company": "CoreWeave",
+      "owners": [
+        {
+          "name": "CoreWeave",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "216 Greenfield Rd, Lancaster, PA",
+        "city": "Lancaster",
+        "state": "PA",
+        "coordinates": {
+          "lat": 40.04869,
+          "lon": -76.25609
+        },
+        "approximate": false
+      },
+      "status": "under_construction",
+      "as_of": "2026-07-13",
+      "power_capacity_mw": 124,
+      "planned_power_mw": 124,
+      "planned_date": "2027-06-30",
+      "capital_cost_usd": 3485144000,
+      "h100_equivalents": 232946,
+      "buildings_operating": 0,
+      "water_use_mgd": null,
+      "chip_types": [],
+      "construction_start": null,
+      "first_power": "2027-06-30",
+      "note": "Cooling install continues on the roof, satellite imagery indicates that not all units have been completed. Continued presence of construction vehicles and unfinished land on the campus suggests that the building is not operational yet.",
+      "sources": [
+        {
+          "title": "CoreWeave announces plans to spend $6 billion on Lancaster data centers",
+          "url": "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Multi-Billion-Dollar-Commitment-to-AI-Infrastructure-in-Pennsylvania/default.aspx"
+        },
+        {
+          "title": "Machine Investment Group purchases two former printing press sites in Lancaster, Pennsylvania",
+          "url": "https://www.datacenterdynamics.com/en/news/machine-investment-acquires-two-printing-press-sites-in-pennsylvania-plans-data-center-redevelopment/?utm_source=datacentermap.com"
+        }
+      ]
+    },
+    {
+      "id": "google-midlothian",
+      "name": "Google Midlothian",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": "confident"
+        }
+      ],
+      "users": [],
+      "location": {
+        "address": "3250 Railport Parkway, Midlothian, TX 76065",
+        "city": "Midlothian",
+        "state": "TX",
+        "coordinates": {
+          "lat": 32.44177,
+          "lon": -97.059
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-07-01",
+      "power_capacity_mw": 123,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 3901846000,
+      "h100_equivalents": 143581,
+      "buildings_operating": 1,
+      "water_use_mgd": null,
+      "chip_types": [
+        "TPU v7",
+        "TPU v6e"
+      ],
+      "construction_start": "2023-11-28",
+      "first_power": "2026-04-19",
+      "note": "Estimated full completion of the expanded row of cooling towers and backup generators.",
+      "sources": [
+        {
+          "title": "Site Map and Permit",
+          "url": "https://ecode360.com/MI6405/laws/LF1665983.pdf"
+        },
+        {
+          "title": "City Council Presentation",
+          "url": "https://archive-stream.granicus.com/OnDemand/_definst_/mp4:swagitVideo/midlothiantx/eefcd9e0-4c12-41ba-986a-165a20124c72.mp4/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "stack-infrastructure-nva02",
+      "name": "STACK Infrastructure NVA02",
+      "company": null,
+      "owners": [],
+      "users": [],
+      "location": {
+        "address": "9590 Hornbaker Rd, Manassas, VA 20109",
+        "city": "Manassas",
+        "state": "VA",
+        "coordinates": {
+          "lat": 38.74587,
+          "lon": -77.53791
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-02-14",
+      "power_capacity_mw": 118,
+      "planned_power_mw": 487,
+      "planned_date": "2028-01-01",
+      "capital_cost_usd": 3219970000,
+      "h100_equivalents": 61142,
+      "buildings_operating": 1,
+      "water_use_mgd": null,
+      "chip_types": [
+        "H100"
+      ],
+      "construction_start": "2019-10-19",
+      "first_power": "2024-10-01",
+      "note": "All buildings have begun construction (with groundwork starting for AI building 6), as depicted by satellite imagery.",
+      "sources": [
+        {
+          "title": "Official website for NVA02, showcasing their project.",
+          "url": "https://www.stackinfra.com/locations/americas/northern-virginia/nva02/"
+        },
+        {
+          "title": "Most recent official schematic of the NVA02 campus.",
+          "url": "https://www.stackinfra.com/about/news-press/press-releases/stack-infrastructure-expands-northern-virginia-data-center-campus/"
+        },
+        {
+          "title": "Air quality permit from the state of Virginia.",
+          "url": "https://www.deq.virginia.gov/home/showpublisheddocument/25966/638633868679100000"
+        }
+      ]
+    },
+    {
+      "id": "meta-gallatin",
+      "name": "Meta Gallatin",
+      "company": "Meta",
+      "owners": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "1 Meta Lp, Gallatin, TN 37066",
+        "city": "Gallatin",
+        "state": "TN",
+        "coordinates": {
+          "lat": 36.3883,
+          "lon": -86.44758
+        },
+        "approximate": true
+      },
+      "status": "operational",
+      "as_of": "2026-08-24",
+      "power_capacity_mw": 114,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 3295734000,
+      "h100_equivalents": 99545,
+      "buildings_operating": 1,
+      "water_use_mgd": 0.0,
+      "chip_types": [
+        "B300"
+      ],
+      "construction_start": "2023-09-11",
+      "first_power": "2026-08-24",
+      "note": "Building 1 is operational, based on a lack of construction activity around the shell and cooling equipment, and about 6 months passing after structural completion.",
+      "sources": [
+        {
+          "title": "Meta fact sheet",
+          "url": "https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Gallatin-Data-Center.pdf"
+        },
+        {
+          "title": "Campus extension announcement",
+          "url": "https://www.gallatingetsit.com/newsroom/meta-approved-for-another-data-center-on-gallatin-campus"
+        }
+      ]
+    },
+    {
+      "id": "coreweave-chester-va",
+      "name": "CoreWeave Chester VA",
+      "company": "CoreWeave",
+      "owners": [
+        {
+          "name": "CoreWeave",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "1401 Meadowville Technology Parkway, Chester, VA",
+        "city": "Chester",
+        "state": "VA",
+        "coordinates": {
+          "lat": 37.36175,
+          "lon": -77.32526
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-05-20",
+      "power_capacity_mw": 114,
+      "planned_power_mw": 197,
+      "planned_date": "2027-06-30",
+      "capital_cost_usd": 3106324000,
+      "h100_equivalents": 88428,
+      "buildings_operating": 2,
+      "water_use_mgd": null,
+      "chip_types": [
+        "H100",
+        "B200"
+      ],
+      "construction_start": null,
+      "first_power": "2024-01-31",
+      "note": "Based on satellite imagery, Building 3 has cleared its land and is beginning construction. Building 2 is operational judging from the colored motion artifacts on the cooling tower fans.",
+      "sources": [
+        {
+          "title": "Chirisa secures $200 million loan to fit out VA Data center for CoreWeave",
+          "url": "https://www.datacenterdynamics.com/en/news/chirisa-secures-200-million-loan-to-fit-out-virginia-data-center-for-coreweave/"
+        },
+        {
+          "title": "Blue Owl-led JV secures $750m to build out data centers for CoreWeave",
+          "url": "https://www.datacenterdynamics.com/en/news/blue-owl-led-jv-secures-750m-to-build-out-data-centers-for-coreweave/"
+        },
+        {
+          "title": "Chirisa offers former Capital One data center in Virginia to hyperscalers",
+          "url": "https://www.datacenterdynamics.com/en/news/chirisa-offers-former-capital-one-data-center-in-virginia-to-hyperscalers/"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-sat40",
+      "name": "Microsoft SAT40",
+      "company": "Microsoft",
+      "owners": [
+        {
+          "name": "Microsoft",
+          "confidence": "confident"
+        }
+      ],
+      "users": [],
+      "location": {
+        "address": "15000 Lambda Drive, San Antonio, TX 78245",
+        "city": "San Antonio",
+        "state": "TX",
+        "coordinates": {
+          "lat": 29.41495,
+          "lon": -98.80304
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-02-04",
+      "power_capacity_mw": 106,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 2841150000,
+      "h100_equivalents": 64679,
+      "buildings_operating": 2,
+      "water_use_mgd": null,
+      "chip_types": [
+        "H100",
+        "B300"
+      ],
+      "construction_start": "2018-12-28",
+      "first_power": "2024-05-24",
+      "note": "Site has already been completed, with no more visible construction on any building.",
+      "sources": [
+        {
+          "title": "TDLR for SAT40 (Building 2)",
+          "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2023013247"
+        },
+        {
+          "title": "TDLR for a set of three long buildings, which includes the first building we believe is for AI (Building 1)",
+          "url": "https://www.tdlr.texas.gov/TABS/Search/Project/EABPRJB8824650"
+        }
+      ]
+    },
+    {
+      "id": "meta-sarpy",
+      "name": "Meta Sarpy",
+      "company": "Meta",
+      "owners": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Meta",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "14436-14998 Fairview Rd, Springfield, NE 68059, USA",
+        "city": "Springfield",
+        "state": "NE",
+        "coordinates": {
+          "lat": 41.11176,
+          "lon": -96.14243
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-08-02",
+      "power_capacity_mw": 105,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 3030560000,
+      "h100_equivalents": 91966,
+      "buildings_operating": 1,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B300"
+      ],
+      "construction_start": null,
+      "first_power": "2026-08-02",
+      "note": "Building 1 is operational (estimate).",
+      "sources": [
+        {
+          "title": "Meta Sarpy info sheet (PDF)",
+          "url": "https://datacenters.atmeta.com/asset/sarpy-data-center-info-sheet/"
+        }
+      ]
+    },
+    {
+      "id": "google-arcola",
+      "name": "Google Arcola",
+      "company": "Google",
+      "owners": [
+        {
+          "name": "Google",
+          "confidence": "confident"
+        }
+      ],
+      "users": [],
+      "location": {
+        "address": "42575 Arcola Blvd, Sterling, VA 20166",
+        "city": "Arcola",
+        "state": "VA",
+        "coordinates": {
+          "lat": 38.943,
+          "lon": -77.53444
+        },
+        "approximate": true
+      },
+      "status": "operational",
+      "as_of": "2026-06-16",
+      "power_capacity_mw": 93,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 2916914000,
+      "h100_equivalents": 108135,
+      "buildings_operating": 1,
+      "water_use_mgd": null,
+      "chip_types": [
+        "TPU v6e",
+        "TPU v7"
+      ],
+      "construction_start": "2024-10-01",
+      "first_power": "2026-06-16",
+      "note": "Building 1 is operational, based off of colored motion artifacts from cooling towers and direct visual verification.",
+      "sources": [
+        {
+          "title": "Google Investing $1B To Improve Northern Virginia Data Centers (via Aterio)",
+          "url": "https://www.bisnow.com/national/news/data-center/google-investing-1b-to-improve-northern-virginia-data-centers-124025"
+        }
+      ]
+    },
+    {
+      "id": "coreweave-marble-nc",
+      "name": "CoreWeave Marble NC",
+      "company": "CoreWeave",
+      "owners": [
+        {
+          "name": "CoreWeave",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "155 Palmer Ln, Marble, NC 28905",
+        "city": "Marble",
+        "state": "NC",
+        "coordinates": {
+          "lat": 35.18499,
+          "lon": -83.91409
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-05-06",
+      "power_capacity_mw": 91,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 2462330000,
+      "h100_equivalents": 78828,
+      "buildings_operating": 1,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B200"
+      ],
+      "construction_start": null,
+      "first_power": "2026-03-13",
+      "note": "Core Scientific said Marble was fully handed over to CoreWeave with about 65 MW of billable customer power online.",
+      "sources": [
+        {
+          "title": "Core Scientific - Q1 2026 Fiscal Earnings Call",
+          "url": "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-26-031246/q1fy26earningsdeck.htm"
+        },
+        {
+          "title": "Core Scientific - Official Marble, NC Datacenter page",
+          "url": "https://corescientific.com/high-density-data-centers/marble-nc/"
+        },
+        {
+          "title": "Core Scientific - Q1 2025 Earnings Presentation",
+          "url": "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-25-023161/exhibit992-q12025earning.htm"
+        },
+        {
+          "title": "Core Scientific - June 2024 Investor and Analyst Day",
+          "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828024027821/corescientificinvestorda.htm"
+        }
+      ]
+    },
+    {
+      "id": "coreweave-ellendale-nd",
+      "name": "CoreWeave Ellendale ND",
+      "company": "CoreWeave",
+      "owners": [
+        {
+          "name": "CoreWeave",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "9685 87th Ave SE, Ellendale, ND 58436",
+        "city": "Ellendale",
+        "state": "ND",
+        "coordinates": {
+          "lat": 46.00614,
+          "lon": -98.56874
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-06-30",
+      "power_capacity_mw": 88,
+      "planned_power_mw": 520,
+      "planned_date": "2027-06-01",
+      "capital_cost_usd": 2575976000,
+      "h100_equivalents": 93482,
+      "buildings_operating": 1,
+      "water_use_mgd": 0.0,
+      "chip_types": [
+        "B200"
+      ],
+      "construction_start": "2023-10-31",
+      "first_power": "2025-10-27",
+      "note": "According to satellite imagery, Building 2 is fully roofed and shell complete, with rooftop chillers mostly installed. Building 3 construction is well underway, with about 1/4 of the roofing done and the foundation laid out.",
+      "sources": [
+        {
+          "title": "Applied Digital Announces 250MW AI Data Center Lease With CoreWeave",
+          "url": "https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with"
+        },
+        {
+          "title": "SEC 8k Filing with Applied Digital",
+          "url": "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001641172-25-013199/form8-k.htm"
+        },
+        {
+          "title": "Applied Digital Delivers Second Building at Polaris Forge 1",
+          "url": "https://ir.applieddigital.com/news-events/press-releases/detail/157/applied-digital-delivers-second-building-at-polaris-forge-1"
+        }
+      ]
+    },
+    {
+      "id": "stream-phoenix",
+      "name": "Stream Phoenix",
+      "company": null,
+      "owners": [],
+      "users": [],
+      "location": {
+        "address": "2950 S. Litchfield Road",
+        "city": "Goodyear",
+        "state": "AZ",
+        "coordinates": {
+          "lat": 33.41949,
+          "lon": -112.3599
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-05-01",
+      "power_capacity_mw": 77,
+      "planned_power_mw": 267,
+      "planned_date": "2030-01-01",
+      "capital_cost_usd": 2424448000,
+      "h100_equivalents": 46134,
+      "buildings_operating": 1,
+      "water_use_mgd": 0.0,
+      "chip_types": [
+        "H100"
+      ],
+      "construction_start": "2023-08-01",
+      "first_power": "2026-05-01",
+      "note": "Estimated: AI building 1 should be operational. Major construction work finished by January 31, 2026, and the shell looked complete by that date. We estimate after three months the building will be operational.",
+      "sources": [
+        {
+          "title": "Official page for the data center.",
+          "url": "https://www.streamdatacenters.com/locations/phoenix/"
+        },
+        {
+          "title": "Official pre-construction planning document.",
+          "url": "https://www.streamdatacenters.com/wp-content/uploads/2026/01/SDC-Goodyear-CaseStudy-251218.pdf"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-nebius-new-jersey",
+      "name": "Microsoft-Nebius New Jersey",
+      "company": "Nebius",
+      "owners": [
+        {
+          "name": "Nebius",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "Microsoft",
+          "confidence": "likely"
+        }
+      ],
+      "location": {
+        "address": "3963 S Lincoln Ave, Vineland, New Jersey",
+        "city": "Vineland",
+        "state": "NJ",
+        "coordinates": {
+          "lat": 39.42819,
+          "lon": -75.01846
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-07-12",
+      "power_capacity_mw": 70,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 1894100000,
+      "h100_equivalents": 56847,
+      "buildings_operating": 1,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B300"
+      ],
+      "construction_start": "2024-05-31",
+      "first_power": "2026-04-15",
+      "note": "Compared with the April 2026 image, the building shell is closer to completion, and several additional air-cooled chillers have appeared on the ground, though they do not yet appear to be connected or operating. We therefore keep IT capacity at 50 MW.",
+      "sources": [
+        {
+          "title": "Nebius: up to 300 MW capacity at new New Jersey data center",
+          "url": "https://nebius.com/newsroom/nebius-accelerates-us-expansion-adding-up-to-300-mw-capacity-at-new-data-center-in-new-jersey"
+        },
+        {
+          "title": "DataOne and Nebius partner for 300 MW AI data center (Data Centre Magazine)",
+          "url": "https://datacentremagazine.com/articles/dataone-and-nebius-partner-for-new-300mw-ai-data-centre"
+        },
+        {
+          "title": "Microsoft secures 100,000 NVIDIA GB300 via Nebius deal (Tom's Hardware)",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/microsoft-inks-usd33-billion-in-deals-with-neoclouds-like-nebius-coreweave-nebius-deal-alone-secures-100-000-nvidia-gb300-chips-for-internal-use"
+        },
+        {
+          "title": "DataOne CEO on first 50 MW delivery to Nebius (LinkedIn)",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7367650153555591168/"
+        },
+        {
+          "title": "Large data center nears completion in Vineland (Cape May County Herald)",
+          "url": "https://capemaycountyherald.com/article/large-data-center-nears-completion-in-vineland/"
+        },
+        {
+          "title": "SemiAnalysis: Stop Saying Half of 2026 US Datacenter Capacity Is Canceled",
+          "url": "https://newsletter.semianalysis.com/p/stop-saying-half-of-2026-us-datacenter"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-sat14",
+      "name": "Microsoft SAT14",
+      "company": "Microsoft",
+      "owners": [
+        {
+          "name": "Microsoft",
+          "confidence": "confident"
+        }
+      ],
+      "users": [],
+      "location": {
+        "address": "3545 Wiseman Boulevard, San Antonio, TX 78251",
+        "city": "San Antonio",
+        "state": "TX",
+        "coordinates": {
+          "lat": 29.47612,
+          "lon": -98.68118
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-03-31",
+      "power_capacity_mw": 66,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 1780454000,
+      "h100_equivalents": 45174,
+      "buildings_operating": 2,
+      "water_use_mgd": null,
+      "chip_types": [
+        "H100",
+        "B300"
+      ],
+      "construction_start": "2022-02-18",
+      "first_power": "2024-07-01",
+      "note": "Building 2 fully operational, Building 1 expanded. Construction is already visibly complete. Additionally, construction phases Phase 2, Phase 3, and Phase 4 on TDLR that collectively represent the completion of the site have a completion date of 2026-03-31.",
+      "sources": [
+        {
+          "title": "Phase 1 TDLR",
+          "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2021019142"
+        },
+        {
+          "title": "Phase 2 TDLR",
+          "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2021019471"
+        },
+        {
+          "title": "Phase 3 TDLR",
+          "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2021019588"
+        },
+        {
+          "title": "Phase 4 TDLR",
+          "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2021019686"
+        }
+      ]
+    },
+    {
+      "id": "core42-lake-mariner",
+      "name": "Core42 Lake Mariner",
+      "company": "Core42",
+      "owners": [
+        {
+          "name": "Core42",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "G42",
+          "confidence": "likely"
+        }
+      ],
+      "location": {
+        "address": "7725 Lake Rd, Barker, NY 14012",
+        "city": "Barker",
+        "state": "NY",
+        "coordinates": {
+          "lat": 43.34894,
+          "lon": -78.60336
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-07-23",
+      "power_capacity_mw": 58,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 2197156000,
+      "h100_equivalents": 71753,
+      "buildings_operating": 2,
+      "water_use_mgd": 0.0,
+      "chip_types": [
+        "B200"
+      ],
+      "construction_start": "2024-10-01",
+      "first_power": "2025-10-01",
+      "note": "Both buildings still operational according to satellite imagery.",
+      "sources": [
+        {
+          "title": "Terawulf press release with details of Core42 lease for Buildings 1-2",
+          "url": "https://investors.terawulf.com/news-events/press-releases/detail/99/terawulf-to-deliver-over-70-mw-of-data-center"
+        },
+        {
+          "title": "Terawulf press release with details and timeline for Buildings 1-5",
+          "url": "https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results"
+        },
+        {
+          "title": "DCD article suggesting that Fluidstack will deploy Google TPUs at Lake Mariner",
+          "url": "https://www.datacenterdynamics.com/en/news/google-offers-its-tpus-to-ai-cloud-providers-report/"
+        },
+        {
+          "title": "Announcement of Anthropic-Fluidstack partnership, including data center(s) in New York",
+          "url": "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "vantage-tx1",
+      "name": "Vantage TX1",
+      "company": null,
+      "owners": [],
+      "users": [],
+      "location": {
+        "address": "14720 Omicron Dr, San Antonio, TX 78245",
+        "city": "San Antonio",
+        "state": "TX",
+        "coordinates": {
+          "lat": 29.41668,
+          "lon": -98.78856
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-02-15",
+      "power_capacity_mw": 45,
+      "planned_power_mw": 179,
+      "planned_date": "2027-08-31",
+      "capital_cost_usd": 1212224000,
+      "h100_equivalents": 38706,
+      "buildings_operating": 1,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B200"
+      ],
+      "construction_start": "2023-12-15",
+      "first_power": "2026-02-15",
+      "note": "Building 1 operational; Roads around Building 1 complete, all cooling and side generator equipment construction has since finished as well. Although this is still earlier than the completion date reported on TDLR, based on the appearance, we believe it is operational. Reported IT power of 32 MW. Source",
+      "sources": [
+        {
+          "title": "Construction Permitting for TX11",
+          "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2024007561"
+        },
+        {
+          "title": "Construction Permitting for TX12",
+          "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026001234"
+        },
+        {
+          "title": "Air quality permitting that references TX13",
+          "url": "https://drive.google.com/file/d/1rbF-RT5Sq-iZ26hK5cKzbM2K4Vq2vObY/view?usp=sharing"
+        }
+      ]
+    },
+    {
+      "id": "coreweave-dalton-1-2",
+      "name": "CoreWeave Dalton 1 & 2",
+      "company": "CoreWeave",
+      "owners": [
+        {
+          "name": "CoreWeave",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "OpenAI",
+          "confidence": "speculative"
+        }
+      ],
+      "location": {
+        "address": "2205 Industrial South Rd, Dalton, GA, 30721",
+        "city": "Dalton",
+        "state": "GA",
+        "coordinates": {
+          "lat": 34.71351,
+          "lon": -84.95218
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-02-20",
+      "power_capacity_mw": 40,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 1060696000,
+      "h100_equivalents": 32239,
+      "buildings_operating": 1,
+      "water_use_mgd": null,
+      "chip_types": [
+        "B300"
+      ],
+      "construction_start": "2025-08-29",
+      "first_power": "2026-02-20",
+      "note": "Building 1 is operational, given it was announced completed 4 months ago and looks completed in satellite imagery. All cooling/mechanical rows are installed, with no obvious active building construction visible.",
+      "sources": [
+        {
+          "title": "Core Scientific page",
+          "url": "https://corescientific.com/high-density-data-centers/dalton-ga-dnn1-2/"
+        },
+        {
+          "title": "SEC filing with power utility information",
+          "url": "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001140361-25-039864/0001140361-25-039864.pdf"
+        },
+        {
+          "title": "DCD article",
+          "url": "https://www.datacenterdynamics.com/en/news/core-scientific-plans-new-ai-data-centers-in-dalton-georgia/"
+        },
+        {
+          "title": "Core Scientific presentation",
+          "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828024027821/corescientificinvestorda.htm"
+        }
+      ]
+    },
+    {
+      "id": "xai-qts-atlanta",
+      "name": "xAI QTS Atlanta",
+      "company": "SpaceXAI",
+      "owners": [
+        {
+          "name": "SpaceXAI",
+          "confidence": "confident"
+        }
+      ],
+      "users": [
+        {
+          "name": "SpaceXAI",
+          "confidence": "confident"
+        }
+      ],
+      "location": {
+        "address": "1025 Jefferson Street NW, Atlanta, GA 30318",
+        "city": "Atlanta",
+        "state": "GA",
+        "coordinates": {
+          "lat": 33.77566,
+          "lon": -84.42258
+        },
+        "approximate": false
+      },
+      "status": "operational",
+      "as_of": "2026-07-10",
+      "power_capacity_mw": 24,
+      "planned_power_mw": null,
+      "planned_date": null,
+      "capital_cost_usd": 656484074,
+      "h100_equivalents": 11470,
+      "buildings_operating": 1,
+      "water_use_mgd": null,
+      "chip_types": [
+        "H100",
+        "A100"
+      ],
+      "construction_start": null,
+      "first_power": "2025-02-20",
+      "note": "No significant change to the building since the August 2025 image.",
+      "sources": [
+        {
+          "title": "Develop Fulton bond fact sheet: X Corp Generative AI Equipment Project (Jan 23, 2024)",
+          "url": "https://www.developfultoncounty.com/meetings-and-minutes_239_547601452.pdf"
+        },
+        {
+          "title": "Business Insider: Elon Musk's new Atlanta data center for xAI has $700 million in AI equipment",
+          "url": "https://www.businessinsider.com/xai-elon-musk-x-new-atlanta-data-center-2025-2"
+        },
+        {
+          "title": "Fortune: Elon Musk's xAI is sharing X's equipment at its Atlanta data center (Jan 24, 2025)",
+          "url": "https://fortune.com/2025/01/24/elon-musk-xai-sharing-x-equipment-gpus-datacenter-georgia-tax-breaks-documents/"
+        }
+      ]
     }
   ]
 }

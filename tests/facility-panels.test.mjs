@@ -1,0 +1,110 @@
+import { launchBrowser, createReporter, BASE_URL } from './lib/browser.mjs'
+
+/**
+ * factories-expanded.json gives every site an environmental_risk block (risk score,
+ * heat/drought/wildfire/water risk, a 2040 projection) with no source, and markers
+ * were coloured by that score, defaulting to 5 when missing. Data
+ * centres come from Epoch AI; annual electricity is power × 8,760 h and must say so.
+ */
+const report = createReporter('Facility panels show no unsourced risk figures')
+const browser = await launchBrowser()
+const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } })
+
+const openFeature = async (layerId, lat, lng) => {
+  // Fly to the feature, then click it where the map draws it.
+  await page.evaluate(([lat, lng]) => window.__climateMap.jumpTo({ center: [lng, lat], zoom: 9 }), [lat, lng])
+  await page.waitForTimeout(2500)
+  const pt = await page.evaluate(([lat, lng]) => {
+    const m = window.__climateMap
+    const p = m.project([lng, lat]); const r = m.getCanvas().getBoundingClientRect()
+    return { x: r.left + p.x, y: r.top + p.y }
+  }, [lat, lng])
+  await page.mouse.click(pt.x, pt.y)
+  await page.waitForTimeout(1500)
+}
+
+await page.goto(`${BASE_URL}/?layers=factories,ai_data_centers`, { waitUntil: 'domcontentloaded' })
+await page.locator('.layer-card').first().waitFor({ timeout: 30000 })
+await page.waitForFunction(() => window.__climateMap && window.__climateMap.getLayer('factory-circles'), null, { timeout: 30000 })
+
+const paint = await page.evaluate(() => window.__climateMap.getPaintProperty('factory-circles', 'circle-color'))
+report.ok('factory markers use one colour, not the unsourced risk score', typeof paint === 'string', JSON.stringify(paint))
+
+const factory = await page.evaluate(async () => {
+  const src = window.__climateMap.getSource('factories')
+  const data = await src.getData()
+  const f = data.features[0]
+  return { name: f.properties.name, risk: f.properties.risk_score, lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }
+})
+report.ok('factory features carry no risk_score', factory.risk === undefined)
+
+await openFeature('factory-circles', factory.lat, factory.lng)
+const note = page.locator('[data-testid="factory-risk-note"]')
+report.ok(`clicking ${factory.name} opens its panel`, (await note.count()) === 1)
+const panelText = (await note.count()) ? await note.locator('xpath=ancestor::div[contains(@class,"widget-container")][1]').innerText() : ''
+report.ok('no Climate Risk Score is shown', !/Risk Score/i.test(panelText))
+report.ok('no heat, drought or wildfire risk rating is shown', !/Heat Risk|Drought Risk|Wildfire Risk|Water Risk|Water Stress/i.test(panelText))
+report.ok('no 2040 projection is shown', !/2040/.test(panelText))
+report.ok('the panel says no sourced assessment exists', /No sourced site-level climate-risk assessment/.test(panelText))
+
+// Close it, then open a data centre.
+await page.keyboard.press('Escape')
+const dc = await page.evaluate(async () => {
+  const m = window.__climateMap
+  const id = Object.keys(m.style._layers).find(l => /datacenter|data-center/i.test(l) && m.getLayer(l).type === 'circle')
+  const src = m.getSource(m.getLayer(id).source)
+  const data = await src.getData()
+  const f = data.features[0]
+  return { id, name: f.properties.name, lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }
+})
+await openFeature(dc.id, dc.lat, dc.lng)
+const elec = page.locator('[data-testid="dc-electricity"]')
+report.ok(`clicking ${dc.name} opens its panel`, (await elec.count()) === 1)
+const elecText = (await elec.count()) ? await elec.innerText() : ''
+report.ok('annual electricity is labelled as a full-load estimate', /assumes full load/.test(elecText), elecText)
+
+// Status badges. Close the open panel first: it covers the middle of the map.
+const openSite = async (name, headings = [name]) => {
+  const open = page.locator('.widget-container').filter({ has: page.locator('h2') })
+  await open.locator('h2').locator('xpath=../following-sibling::button').click()
+  await open.waitFor({ state: 'detached', timeout: 5000 })
+  const at = await page.evaluate(async ([id, name]) => {
+    const m = window.__climateMap
+    const f = (await m.getSource(m.getLayer(id).source).getData()).features.find(f => f.properties.name === name)
+    return { lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }
+  }, [dc.id, name])
+  await openFeature(dc.id, at.lat, at.lng)
+  return page.locator('.widget-container').filter({ has: page.locator('h2', { hasText: new RegExp(headings.join('|')) }) }).innerText({ timeout: 10000 })
+}
+
+// A built, low-impact site fell through to the "Announced" badge.
+const built = await openSite('xAI QTS Atlanta')
+report.ok('an operating, low-impact site is badged Built', /\bBuilt\b/.test(built) && /Power Now/.test(built) && !/Under construction/.test(built), built.slice(0, 120))
+
+const building = await openSite('Meta Hyperion')
+report.ok('a site being built is badged Under construction', /Under construction/.test(building) && !/\bBuilt\b|Power Now/.test(building), building.slice(0, 160))
+report.ok('its power is labelled as planned', /Planned Power\s+2,786 MW/.test(building))
+report.ok('it shows when construction started', /Construction Started\s+2024/.test(building))
+report.ok('it shows when first power is expected', /First Power Expected\s+2028/.test(building))
+report.ok('no unsourced jobs, acreage, cooling or grid-strain figures', !/Jobs|acres|sq ft|Cooling System|Grid Strain/i.test(building))
+report.ok('the panel credits Epoch AI', /Epoch AI \(CC BY\), as of \d{4}-\d\d-\d\d/.test(building))
+const links = await page.locator('[data-testid="dc-sources"] a').evaluateAll(as => as.map(a => a.href))
+report.ok('it links to its sources', links.length > 1 && links.every(h => /^https?:/.test(h)), links.join(' '))
+
+// Two sites share one address, so the map can only be clicked for one of them.
+const names = ['OpenAI Stargate Abilene', 'Crusoe Abilene Expansion']
+await openSite(names[0], names)
+const heading = page.locator('.widget-container h2').filter({ hasText: /Abilene/ })
+const first = await heading.innerText()
+const other = names.find(n => n !== first)
+await page.getByRole('button', { name: `Also at this address: ${other}` }).click()
+report.ok('a site sharing an address can be opened from the other', (await heading.innerText()) === other)
+
+// The data itself.
+const sites = await page.evaluate(async id => (await window.__climateMap.getSource(window.__climateMap.getLayer(id).source).getData()).features, dc.id)
+report.ok('the map has the full US list', sites.length >= 79, String(sites.length))
+const inUS = ([lng, lat]) => lng > -125 && lng < -66 && lat > 24 && lat < 50
+report.ok('every site is inside the contiguous US', sites.every(f => inUS(f.geometry.coordinates)))
+
+await browser.close()
+process.exit(report.finish() ? 0 : 1)

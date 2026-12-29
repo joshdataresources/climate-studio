@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "source": "CMIP6 Regional Projections + Current Drought Conditions",
+    "source": "Illustrative model: hand-set regional decline rates (scripts/fetch-river-flow-projections.py), not CMIP6 output",
     "baseline_note": "2025 values reflect CURRENT stressed conditions, not historical averages",
     "scenarios": {
       "ssp126": "SSP1-2.6: Sustainability (1.5\u00b0C warming)",

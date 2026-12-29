@@ -106,6 +106,10 @@ wetbulb_backfill_progress.json
 wetbulb_temps_progress.json
 wetbulb_temps.log
 wetbulb_decades_progress.json
+wetbulb_baselines_progress.json
+heatday_baselines_progress.json
+heatday_baselines_progress_seasonal.json
+annual_baselines_progress.json
 wetbulb_decades.log
 
 LINKEDIN_TECH_INVENTORY.md
@@ -113,3 +117,4 @@ LINKEDIN_TECH_INVENTORY.md
 
 # Dev launcher logs (scripts/dev.sh)
 .dev-logs/
+heat_days_2095_progress.json

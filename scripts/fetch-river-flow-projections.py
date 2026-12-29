@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """
-River Flow Projections Data Fetcher
-Downloads CMIP6 climate projection data and generates river flow projections
-
-Data Sources:
-- World Bank Climate API (precipitation by basin)
-- ORNL HydroSource CMIP6 streamflow projections (if available)
+River Flow Projections (illustrative model)
+Generates river flow-status projections by interpolating hand-set regional
+decline rates (REGIONAL_DECLINE_RATES). It does not download or use any CMIP6
+or streamflow-model output: the World Bank fetch below is disabled, and no
+ORNL HydroSource data is read. Label anything built from this as illustrative.
 
 Usage:
   python fetch-river-flow-projections.py
@@ -194,7 +193,7 @@ def generate_river_projections() -> dict:
 
     river_projections = {
         "metadata": {
-            "source": "CMIP6 Climate Projections",
+            "source": "Illustrative model: hand-set regional decline rates, not CMIP6 output",
             "methodology": "Regional decline rates from USGS, Bureau of Reclamation, and EPA studies",
             "scenarios": {
                 "ssp126": "SSP1-2.6: Sustainability (low emissions)",
@@ -332,7 +331,7 @@ def enhance_rivers_with_projections(existing_data: dict, projections: dict) -> d
     enhanced["metadata"]["flow_projections_added"] = True
     enhanced["metadata"]["projection_scenarios"] = list(SCENARIOS)
     enhanced["metadata"]["projection_years"] = YEARS
-    enhanced["metadata"]["projection_source"] = "CMIP6 regional decline rates (USGS, Bureau of Reclamation, EPA)"
+    enhanced["metadata"]["projection_source"] = "Illustrative model: hand-set regional decline rates, not CMIP6 output"
 
     return enhanced
 
@@ -347,7 +346,6 @@ def main():
     print("  - USGS National Climate Change Viewer")
     print("  - Bureau of Reclamation Colorado River studies")
     print("  - EPA Climate Change Indicators")
-    print("  - CMIP6 precipitation projections")
 
     # Generate projections for major rivers
     projections = generate_river_projections()

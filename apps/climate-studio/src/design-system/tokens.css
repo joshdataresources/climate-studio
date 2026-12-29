@@ -415,6 +415,13 @@
   --cs-tone-blue-bg: rgba(59, 130, 246, 0.18);
   --cs-tone-blue-text: #60a5fa;
 
+  /* Component: score badge (filled chip, white text). Same in both themes, and
+     dark enough that white text passes WCAG AA (4.5:1). */
+  --cs-score-badge-good-bg: #047857;
+  --cs-score-badge-fair-bg: #b45309;
+  --cs-score-badge-poor-bg: #dc2626;
+  --cs-score-badge-text: #ffffff;
+
   /* Component: Callout */
   --cs-callout-success-bg: rgba(16, 185, 129, 0.10);
   --cs-callout-success-border: rgba(16, 185, 129, 0.30);
