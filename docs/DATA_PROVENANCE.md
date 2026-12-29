@@ -17,6 +17,7 @@ anyone being able to tell by looking.
 | Sea level rise figures | NOAA Technical Report NOS 01 (2022), GMSL scenarios. See `src/config/climateProjections.ts`. |
 | Temperature anomaly figures | IPCC AR6 WG1, Table SPM.1 best estimates. Same file. |
 | FEMA flood zones | FEMA National Flood Hazard Layer, layer 28 "Flood Hazard Zones", fetched direct from `hazards.fema.gov`. Rendered with FEMA's own symbology and labels (Zone AE, Zone X, levee-reduced-risk). Drawn from zoom 12 up. The service carries minScale 36,111 and returns a transparent image above it, but ArcGIS computes that scale from the requested dpi, so a lower dpi brings wider tiles under the limit — 96 at z14+, 48 at z13, 24 at z12. Below z12 FEMA takes ~25s per tile, which is where it stops being worth it. |
+| City and state flood maps | An option on the FEMA layer, off by default. Four publishers' own live services, listed in `utils/localFloodTiles.ts`: California DWR Best Available Maps (its FEMA sub-layers left out), NYC DEP stormwater map (extreme rain with 2080 sea level; tiles hosted by NYC Emergency Management), City of Austin fully developed floodplain, Mecklenburg County community floodplain. Recoloured to one pink. Each measures something different. Not used in any score. Harris County's new study is a draft, so it is not included. |
 | Map raster layers | Served live: NOAA Sea Level Rise Viewer, USFS Wildfire Hazard Potential, and Earth Engine imagery. Fetched by the browser direct from source. |
 
 ## Not real — removed
