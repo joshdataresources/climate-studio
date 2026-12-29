@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { launchBrowser, createReporter, BASE_URL } from './lib/browser.mjs'
 
 /**
@@ -86,10 +87,21 @@ report.ok('a site being built is badged Under construction', /Under construction
 report.ok('its power is labelled as planned', /Planned Power\s+2,786 MW/.test(building))
 report.ok('it shows when construction started', /Construction Started\s+2024/.test(building))
 report.ok('it shows when first power is expected', /First Power Expected\s+2028/.test(building))
+// Where its power comes from: the site's own plant first, then the regional average, labelled as one.
+report.ok('a site with its own gas plants says fossil fuel', /Power Source\s+Fossil fuel: gas plant planned for this site/.test(building), building.slice(0, 600))
+report.ok('the regional mix is labelled as an average, not its own supply', /average for the region, not this site's own supply/.test(building))
+report.ok('the claim about the site links to its source',
+  await page.locator('[data-testid="dc-power-source"] p a').first().getAttribute('href').then(h => /^https:/.test(h)))
 report.ok('no unsourced jobs, acreage, cooling or grid-strain figures', !/Jobs|acres|sq ft|Cooling System|Grid Strain/i.test(building))
 report.ok('the panel credits Epoch AI', /Epoch AI \(CC BY\), as of \d{4}-\d\d-\d\d/.test(building))
 const links = await page.locator('[data-testid="dc-sources"] a').evaluateAll(as => as.map(a => a.href))
 report.ok('it links to its sources', links.length > 1 && links.every(h => /^https?:/.test(h)), links.join(' '))
+
+const hydro = await openSite('Google The Dalles')
+report.ok('a hydro region names the dams and river', /Grand Coulee, Chief Joseph, John Day \(Columbia River\)/.test(hydro))
+report.ok('a mixed grid is not called hydro', /Regional grid: mixed, fossil fuel largest/.test(hydro))
+const unknown = await openSite('Google Omaha')
+report.ok('a site with nothing published says so', /We found no published supply for this site itself/.test(unknown))
 
 // Two sites share one address, so the map can only be clicked for one of them.
 const names = ['OpenAI Stargate Abilene', 'Crusoe Abilene Expansion']
@@ -101,10 +113,20 @@ await page.getByRole('button', { name: `Also at this address: ${other}` }).click
 report.ok('a site sharing an address can be opened from the other', (await heading.innerText()) === other)
 
 // The data itself.
+const power = JSON.parse(readFileSync(new URL('../apps/climate-studio/src/data/datacenter-power.json', import.meta.url), 'utf8'))
+report.ok('every site has a power record', Object.keys(power.sites).length >= 79 && Object.values(power.sites).every(s => power.regions[s.region]))
+report.ok('each regional mix adds up to 100%',
+  Object.values(power.regions).every(r => Math.abs(Object.values(r.mix_pct).reduce((a, b) => a + b, 0) - 100) < 0.5))
 const sites = await page.evaluate(async id => (await window.__climateMap.getSource(window.__climateMap.getLayer(id).source).getData()).features, dc.id)
 report.ok('the map has the full US list', sites.length >= 79, String(sites.length))
 const inUS = ([lng, lat]) => lng > -125 && lng < -66 && lat > 24 && lat < 50
 report.ok('every site is inside the contiguous US', sites.every(f => inUS(f.geometry.coordinates)))
+
+// Switching theme replaces the whole map style, which drops every layer the app added.
+await page.getByText('Dark', { exact: true }).click()
+await page.waitForFunction(() => !window.__climateMap.getLayer('datacenter-circle'), null, { timeout: 10000 }).catch(() => {})
+const back = await page.waitForFunction(() => window.__climateMap.getLayer('datacenter-circle'), null, { timeout: 15000 }).then(() => true, () => false)
+report.ok('data centres stay on the map in dark mode', back)
 
 await browser.close()
 process.exit(report.finish() ? 0 : 1)
