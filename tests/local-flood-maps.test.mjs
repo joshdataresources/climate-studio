@@ -51,8 +51,8 @@ async function desktop() {
   const list = page.getByTestId('local-flood-maps')
   for (const [place, host] of Object.entries(HOSTS)) {
     await list.getByRole('button', { name: place, exact: true }).click()
-    // An empty 256px PNG is a few hundred bytes, so over 1,500 means shapes were drawn.
-    const real = () => drawn.some(d => host.test(d.url) && d.size > 1500)
+    // An empty 512px PNG from these servers is 2,231 bytes, so over 3,000 means shapes were drawn.
+    const real = () => drawn.some(d => host.test(d.url) && d.size > 3000)
     for (let i = 0; i < 40 && !real(); i++) await page.waitForTimeout(500)
     report.ok(`${place}: flood areas arrive from the publisher`, real(), `${drawn.filter(d => host.test(d.url)).length} images`)
   }
@@ -102,6 +102,21 @@ async function recolour() {
   await page.close()
 }
 
-await Promise.all([desktop(), tablet(), serviceDown(), recolour()])
+// Switching theme replaces the whole map style, which drops every layer the app added.
+async function themeSwitch() {
+  const { page, box } = await open(1600)
+  await box.check()
+  const order = () => page.evaluate(() => window.__climateMap.getStyle().layers.map(l => l.id).filter(id => /flood/.test(id)))
+  const layers = n => page.waitForFunction(n =>
+    window.__climateMap.getStyle()?.layers.filter(l => /flood/.test(l.id)).length === n, n, { timeout: 15000 }).then(() => true, () => false)
+  await layers(5)
+  await page.getByText('Dark', { exact: true }).click()
+  await layers(0)
+  const back = await layers(5)
+  report.ok('dark mode keeps FEMA and all four local maps, FEMA underneath', back && (await order())[0] === 'fema-flood-layer', (await order()).join())
+  await page.close()
+}
+
+await Promise.all([desktop(), tablet(), serviceDown(), recolour(), themeSwitch()])
 await browser.close()
 process.exit(report.finish() ? 0 : 1)

@@ -2676,8 +2676,9 @@ export default function ClimateStudioView() {
     console.log('🎨 WaterAccessView: Changing map style to:', mapStyle)
     console.log('📦 Current aquifer data:', currentAquiferData ? `${currentAquiferData.features.length} features` : 'none')
 
-    // Change the style
-    map.setStyle(mapStyle as any)
+    // Load the style in full. By default MapLibre applies only the differences, which removes
+    // every layer the app added but never fires the style.load event that restores them.
+    map.setStyle(mapStyle as any, { diff: false })
 
     // Function to restore everything after style loads with retry logic
     const restoreLayersAndData = (retryCount = 0) => {
@@ -3077,7 +3078,7 @@ export default function ClimateStudioView() {
         console.log('Map already removed during sea level layer cleanup')
       }
     }
-  }, [showSeaLevelRiseLayer, seaLevelRiseFeet, controls.projectionYear, mapLoaded])
+  }, [showSeaLevelRiseLayer, seaLevelRiseFeet, controls.projectionYear, mapLoaded, mapStyleEpoch])
 
   // Manage Wildfire Hazard Potential layer (USFS raster ImageServer, client-side — no backend)
   useEffect(() => {
@@ -3110,7 +3111,7 @@ export default function ClimateStudioView() {
         console.log('Map already removed during wildfire layer cleanup')
       }
     }
-  }, [showWildfireLayer, wildfireOpacity, mapLoaded])
+  }, [showWildfireLayer, wildfireOpacity, mapLoaded, mapStyleEpoch])
 
   // Manage the FEMA flood hazard layer (NFHL MapServer, fetched direct from FEMA)
   useEffect(() => {
@@ -3148,7 +3149,7 @@ export default function ClimateStudioView() {
         console.log('Map already removed during FEMA flood layer cleanup')
       }
     }
-  }, [showFemaFloodLayer, femaFloodOpacity, mapLoaded])
+  }, [showFemaFloodLayer, femaFloodOpacity, mapLoaded, mapStyleEpoch])
 
   // Local flood maps: an option on the FEMA layer, drawn over it. Runs after the FEMA
   // effect so that these layers are added on top.
@@ -3197,7 +3198,7 @@ export default function ClimateStudioView() {
         console.log('Map already removed during local flood map cleanup')
       }
     }
-  }, [localFloodVisible, mapLoaded])
+  }, [localFloodVisible, mapLoaded, mapStyleEpoch])
 
   // Add/remove temperature projection layer based on climate context toggle
   useEffect(() => {
@@ -3738,7 +3739,7 @@ export default function ClimateStudioView() {
       safeRemoveLayer(map, 'factory-labels')
       safeRemoveSource(map, 'factories')
     }
-  }, [mapLoaded, showFactoriesLayer])
+  }, [mapLoaded, showFactoriesLayer, mapStyleEpoch])
 
   // AI Data Centers Layer - Map Visualization with ⚡ electricity symbols
   useEffect(() => {
@@ -3889,7 +3890,7 @@ export default function ClimateStudioView() {
       safeRemoveLayer(map, 'datacenter-glow')
       safeRemoveSource(map, 'ai-datacenters')
     }
-  }, [mapLoaded, showAIDataCentersLayer])
+  }, [mapLoaded, showAIDataCentersLayer, mapStyleEpoch])
 
   // Handle Topographic Relief layer rendering
   useEffect(() => {
@@ -3931,7 +3932,7 @@ export default function ClimateStudioView() {
       safeRemoveLayer(map, 'contours')
       safeRemoveSource(map, 'mapbox-dem')
     }
-  }, [mapLoaded, showTopographicRelief])
+  }, [mapLoaded, showTopographicRelief, mapStyleEpoch])
 
   // Handle Precipitation & Drought layer rendering
   useEffect(() => {
