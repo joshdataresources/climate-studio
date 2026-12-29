@@ -10,7 +10,13 @@ import { readFileSync } from 'node:fs'
  */
 const report = createReporter('Temperature anomaly is a real anomaly')
 
-const raw = execFileSync('python3', ['qgis-processing/sample_temperature_anomaly.py', '2050', 'ssp245'],
+// Same interpreter order as scripts/dev.sh, so this runs where the backend's packages are.
+const python = ['python3.12', 'python3', 'python'].find(p => {
+  try { execFileSync(p, ['--version'], { stdio: 'ignore' }); return true } catch { return false }
+})
+if (!python) throw new Error('No python found on PATH')
+
+const raw = execFileSync(python, ['qgis-processing/sample_temperature_anomaly.py', '2050', 'ssp245'],
   { cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8', timeout: 240000 })
 const sample = JSON.parse(raw.trim().split('\n').pop())
 for (const city of ['Phoenix', 'Duluth']) {
