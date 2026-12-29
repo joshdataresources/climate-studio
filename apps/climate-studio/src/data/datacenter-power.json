@@ -1,0 +1,750 @@
+{
+  "metadata": {
+    "source": "US EPA eGRID",
+    "source_url": "https://www.epa.gov/egrid",
+    "data_year": 2023
+  },
+  "regions": {
+    "AZNM": {
+      "name": "WECC Southwest",
+      "mix_pct": {
+        "gas": 47.8,
+        "coal": 12.0,
+        "other_fossil": 0.0,
+        "hydro": 2.6,
+        "nuclear": 18.0,
+        "wind_solar": 15.6,
+        "other": 4.0
+      },
+      "largest_dams": [
+        {
+          "name": "Hoover",
+          "river": "Colorado"
+        },
+        {
+          "name": "Davis",
+          "river": "Colorado"
+        },
+        {
+          "name": "Parker",
+          "river": "Colorado"
+        }
+      ]
+    },
+    "ERCT": {
+      "name": "ERCOT (Texas)",
+      "mix_pct": {
+        "gas": 48.8,
+        "coal": 13.1,
+        "other_fossil": 0.9,
+        "hydro": 0.1,
+        "nuclear": 8.5,
+        "wind_solar": 28.2,
+        "other": 0.5
+      },
+      "largest_dams": []
+    },
+    "MROW": {
+      "name": "MRO West (Upper Midwest)",
+      "mix_pct": {
+        "gas": 12.8,
+        "coal": 35.6,
+        "other_fossil": 0.0,
+        "hydro": 4.1,
+        "nuclear": 7.8,
+        "wind_solar": 38.7,
+        "other": 1.0
+      },
+      "largest_dams": [
+        {
+          "name": "Garrison",
+          "river": "Missouri"
+        },
+        {
+          "name": "Oahe",
+          "river": "Missouri"
+        },
+        {
+          "name": "Fort Randall",
+          "river": "Missouri"
+        }
+      ]
+    },
+    "NWPP": {
+      "name": "WECC Northwest",
+      "mix_pct": {
+        "gas": 24.5,
+        "coal": 16.8,
+        "other_fossil": 0.2,
+        "hydro": 38.7,
+        "nuclear": 3.1,
+        "wind_solar": 14.7,
+        "other": 2.0
+      },
+      "largest_dams": [
+        {
+          "name": "Grand Coulee",
+          "river": "Columbia"
+        },
+        {
+          "name": "Chief Joseph",
+          "river": "Columbia"
+        },
+        {
+          "name": "John Day",
+          "river": "Columbia"
+        }
+      ]
+    },
+    "NYUP": {
+      "name": "NPCC Upstate New York",
+      "mix_pct": {
+        "gas": 25.2,
+        "coal": 0.0,
+        "other_fossil": 0.5,
+        "hydro": 32.9,
+        "nuclear": 32.3,
+        "wind_solar": 7.7,
+        "other": 1.5
+      },
+      "largest_dams": [
+        {
+          "name": "Robert Moses Niagara",
+          "river": "Niagara"
+        },
+        {
+          "name": "Robert Moses Power",
+          "river": "St. Lawrence"
+        }
+      ]
+    },
+    "RFCE": {
+      "name": "RFC East (Mid-Atlantic)",
+      "mix_pct": {
+        "gas": 53.5,
+        "coal": 4.6,
+        "other_fossil": 0.4,
+        "hydro": 1.1,
+        "nuclear": 36.4,
+        "wind_solar": 2.0,
+        "other": 2.0
+      },
+      "largest_dams": []
+    },
+    "RFCM": {
+      "name": "RFC Michigan",
+      "mix_pct": {
+        "gas": 50.8,
+        "coal": 27.2,
+        "other_fossil": 0.2,
+        "hydro": 0.0,
+        "nuclear": 10.2,
+        "wind_solar": 10.1,
+        "other": 1.6
+      },
+      "largest_dams": []
+    },
+    "RFCW": {
+      "name": "RFC West (Ohio Valley)",
+      "mix_pct": {
+        "gas": 37.2,
+        "coal": 25.6,
+        "other_fossil": 0.7,
+        "hydro": 1.0,
+        "nuclear": 28.4,
+        "wind_solar": 6.3,
+        "other": 0.8
+      },
+      "largest_dams": []
+    },
+    "RMPA": {
+      "name": "WECC Rockies",
+      "mix_pct": {
+        "gas": 25.7,
+        "coal": 32.4,
+        "other_fossil": 0.0,
+        "hydro": 10.5,
+        "nuclear": 0.0,
+        "wind_solar": 31.1,
+        "other": 0.3
+      },
+      "largest_dams": [
+        {
+          "name": "Glen Canyon",
+          "river": "Colorado"
+        },
+        {
+          "name": "Yellowtail",
+          "river": "Bighorn"
+        },
+        {
+          "name": "Flaming Gorge",
+          "river": "Green"
+        }
+      ]
+    },
+    "SPNO": {
+      "name": "SPP North (Kansas, Missouri)",
+      "mix_pct": {
+        "gas": 13.4,
+        "coal": 32.4,
+        "other_fossil": 0.1,
+        "hydro": 0.1,
+        "nuclear": 14.0,
+        "wind_solar": 39.9,
+        "other": 0.1
+      },
+      "largest_dams": []
+    },
+    "SPSO": {
+      "name": "SPP South (Oklahoma)",
+      "mix_pct": {
+        "gas": 47.0,
+        "coal": 15.9,
+        "other_fossil": 0.0,
+        "hydro": 2.5,
+        "nuclear": 0.0,
+        "wind_solar": 33.0,
+        "other": 1.5
+      },
+      "largest_dams": [
+        {
+          "name": "Bull Shoals",
+          "river": "White"
+        },
+        {
+          "name": "Table Rock",
+          "river": "White"
+        },
+        {
+          "name": "Dardanelle",
+          "river": "Arkansas"
+        }
+      ]
+    },
+    "SRMV": {
+      "name": "SERC Mississippi Valley",
+      "mix_pct": {
+        "gas": 63.0,
+        "coal": 7.9,
+        "other_fossil": 1.7,
+        "hydro": 1.3,
+        "nuclear": 22.1,
+        "wind_solar": 0.7,
+        "other": 3.3
+      },
+      "largest_dams": []
+    },
+    "SRSO": {
+      "name": "SERC South (Georgia, Alabama)",
+      "mix_pct": {
+        "gas": 55.3,
+        "coal": 14.0,
+        "other_fossil": 0.2,
+        "hydro": 2.4,
+        "nuclear": 20.4,
+        "wind_solar": 3.6,
+        "other": 4.2
+      },
+      "largest_dams": [
+        {
+          "name": "Walter Bouldin",
+          "river": "Coosa"
+        },
+        {
+          "name": "Lay",
+          "river": "Coosa"
+        },
+        {
+          "name": "Walter F George",
+          "river": "Chattahoochee"
+        }
+      ]
+    },
+    "SRTV": {
+      "name": "SERC Tennessee Valley",
+      "mix_pct": {
+        "gas": 29.3,
+        "coal": 28.3,
+        "other_fossil": 0.0,
+        "hydro": 7.6,
+        "nuclear": 32.8,
+        "wind_solar": 0.8,
+        "other": 1.1
+      },
+      "largest_dams": [
+        {
+          "name": "Wilson",
+          "river": "Tennessee"
+        },
+        {
+          "name": "Kentucky",
+          "river": "Tennessee"
+        },
+        {
+          "name": "Pickwick Landing",
+          "river": "Tennessee"
+        }
+      ]
+    },
+    "SRVC": {
+      "name": "SERC Virginia/Carolina",
+      "mix_pct": {
+        "gas": 40.1,
+        "coal": 9.7,
+        "other_fossil": 0.0,
+        "hydro": 1.4,
+        "nuclear": 39.9,
+        "wind_solar": 6.5,
+        "other": 2.4
+      },
+      "largest_dams": []
+    }
+  },
+  "sites": {
+    "meta-hyperion": {
+      "region": "SRMV",
+      "own": {
+        "kind": "gas",
+        "status": "planned",
+        "text": "Ten new Entergy gas plants approved for the campus, about 7,540 MW in all",
+        "source": {
+          "title": "Baxtel, 2026",
+          "url": "https://baxtel.com/news/louisiana-psc-approves-5-278mw-of-gas-plants-for-meta-s-hyperion-campus"
+        }
+      }
+    },
+    "openai-stargate-new-mexico": {
+      "region": "AZNM",
+      "own": {
+        "kind": "gas",
+        "status": "planned",
+        "text": "Fuel cells on site, running on natural gas and off the public grid",
+        "source": {
+          "title": "Oracle, 2026",
+          "url": "https://www.oracle.com/news/announcement/blog/weve-overhauled-project-jupiters-power-plan-2026-07-01/"
+        }
+      }
+    },
+    "openai-stargate-shackelford": {
+      "region": "ERCT",
+      "own": {
+        "kind": "gas",
+        "status": "planned",
+        "text": "Its own 2,580 MW gas plant, off the public grid, approved in 2026",
+        "source": {
+          "title": "Baxtel, 2026",
+          "url": "https://baxtel.com/news/texas-approves-2-58gw-gas-plant-to-power-vantage-s-frontier-ai-campus"
+        }
+      }
+    },
+    "colossus-2": {
+      "region": "SRTV",
+      "own": {
+        "kind": "gas",
+        "status": "running",
+        "text": "Gas turbines in Southaven, Mississippi; a permit for 41 permanent ones was granted in March 2026",
+        "source": {
+          "title": "Mississippi Free Press, 2026",
+          "url": "https://www.mississippifreepress.org/mississippi-permit-board-grants-xais-request-for-41-southaven-gas-turbines-to-power-memphis-data-center/"
+        }
+      }
+    },
+    "qts-cedar-rapids": {
+      "region": "MROW",
+      "own": null
+    },
+    "openai-stargate-michigan": {
+      "region": "RFCM",
+      "own": null
+    },
+    "openai-stargate-wisconsin": {
+      "region": "RFCW",
+      "own": null
+    },
+    "goodnight": {
+      "region": "ERCT",
+      "own": {
+        "kind": "gas",
+        "status": "planned",
+        "text": "A 933 MW gas plant for the site, expected in 2027",
+        "source": {
+          "title": "Environmental Integrity Project, 2026",
+          "url": "https://environmentalintegrity.org/wp-content/uploads/2026/06/EIP-Data-Center-Power-Report-EMBARGOED-for-7.1.26.pdf"
+        }
+      }
+    },
+    "anthropic-amazon-new-carlisle": {
+      "region": "RFCW",
+      "own": null
+    },
+    "openai-stargate-milam": {
+      "region": "ERCT",
+      "own": null
+    },
+    "openai-stargate-abilene": {
+      "region": "ERCT",
+      "own": {
+        "kind": "gas",
+        "status": "running",
+        "text": "10 gas turbines built on site, with 41 more requested; the developer calls them backup",
+        "source": {
+          "title": "Texas Tribune, 2026",
+          "url": "https://www.texastribune.org/2026/07/09/texas-data-centers-ai-power-plants-pollution-state-permits/"
+        }
+      }
+    },
+    "meta-prometheus": {
+      "region": "RFCW",
+      "own": {
+        "kind": "gas",
+        "status": "planned",
+        "text": "A 200 MW gas plant built only for this campus, not connected to the grid (Socrates South)",
+        "source": {
+          "title": "Ohio Power Siting Board, 2025",
+          "url": "https://content.govdelivery.com/accounts/OHPUC/bulletins/3e43bed"
+        }
+      }
+    },
+    "crusoe-abilene-expansion": {
+      "region": "ERCT",
+      "own": null
+    },
+    "microsoft-fairwater-atlanta": {
+      "region": "SRSO",
+      "own": null
+    },
+    "google-cedar-rapids": {
+      "region": "MROW",
+      "own": null
+    },
+    "meta-bowling-green": {
+      "region": "RFCW",
+      "own": {
+        "kind": "gas",
+        "status": "planned",
+        "text": "The 350 MW Apollo gas plant, being built next to the site",
+        "source": {
+          "title": "Epoch AI",
+          "url": "https://epoch.ai/data/ai-data-centers/directory/meta-bowling-green"
+        }
+      }
+    },
+    "google-pryor-north": {
+      "region": "SPSO",
+      "own": null
+    },
+    "microsoft-fairwater-wisconsin": {
+      "region": "RFCW",
+      "own": null
+    },
+    "colossus-1": {
+      "region": "SRTV",
+      "own": {
+        "kind": "gas",
+        "status": "running",
+        "text": "15 permitted gas turbines on site, plus the Tennessee Valley Authority grid",
+        "source": {
+          "title": "Environmental Integrity Project, 2026",
+          "url": "https://environmentalintegrity.org/wp-content/uploads/2026/06/EIP-Data-Center-Power-Report-EMBARGOED-for-7.1.26.pdf"
+        }
+      }
+    },
+    "qts-eagle-mountain": {
+      "region": "NWPP",
+      "own": null
+    },
+    "google-new-albany": {
+      "region": "RFCW",
+      "own": null
+    },
+    "coreweave-denton-tx": {
+      "region": "ERCT",
+      "own": null
+    },
+    "google-columbus": {
+      "region": "RFCW",
+      "own": null
+    },
+    "amazon-madison-mega-site": {
+      "region": "SRTV",
+      "own": null
+    },
+    "qts-richmond-1": {
+      "region": "SRVC",
+      "own": null
+    },
+    "anthropic-river-bend": {
+      "region": "SRMV",
+      "own": null
+    },
+    "anthropic-barber-lake": {
+      "region": "ERCT",
+      "own": null
+    },
+    "openai-stargate-lordstown": {
+      "region": "RFCW",
+      "own": null
+    },
+    "google-bristow": {
+      "region": "SRVC",
+      "own": null
+    },
+    "google-council-bluffs-east": {
+      "region": "MROW",
+      "own": null
+    },
+    "google-omaha": {
+      "region": "MROW",
+      "own": null
+    },
+    "google-papillion": {
+      "region": "MROW",
+      "own": null
+    },
+    "amazon-ridgeland": {
+      "region": "SRMV",
+      "own": null
+    },
+    "microsoft-goodyear": {
+      "region": "AZNM",
+      "own": null
+    },
+    "aws-new-albany": {
+      "region": "RFCW",
+      "own": null
+    },
+    "qts-richmond-2": {
+      "region": "SRVC",
+      "own": null
+    },
+    "anthropic-lake-mariner": {
+      "region": "NYUP",
+      "own": {
+        "kind": "utility",
+        "status": "running",
+        "text": "Western New York grid: 89% carbon-free, mostly Niagara Falls hydro and nuclear",
+        "source": {
+          "title": "Data Center Richness",
+          "url": "https://datacenterrichness.substack.com/p/inside-an-accelerated-ai-data-center"
+        }
+      }
+    },
+    "meta-qts-hillsboro-2": {
+      "region": "NWPP",
+      "own": {
+        "kind": "utility",
+        "status": "running",
+        "text": "Portland General Electric: 45% carbon-free in 2024",
+        "source": {
+          "title": "Portland General Electric, 2025",
+          "url": "https://portlandgeneral.com/news/2025-03-pge-reports-record-clean-energy-resources-in-newly-released-report"
+        }
+      }
+    },
+    "meta-rosemount": {
+      "region": "MROW",
+      "own": null
+    },
+    "meta-jeffersonville": {
+      "region": "RFCW",
+      "own": null
+    },
+    "anthropic-abernathy": {
+      "region": "ERCT",
+      "own": null
+    },
+    "google-mesa": {
+      "region": "AZNM",
+      "own": null
+    },
+    "meta-temple": {
+      "region": "ERCT",
+      "own": null
+    },
+    "microsoft-project-osmium": {
+      "region": "MROW",
+      "own": null
+    },
+    "google-storey-county": {
+      "region": "NWPP",
+      "own": null
+    },
+    "google-fort-wayne": {
+      "region": "RFCW",
+      "own": null
+    },
+    "qts-richmond-3": {
+      "region": "SRVC",
+      "own": null
+    },
+    "coreweave-helios": {
+      "region": "ERCT",
+      "own": null
+    },
+    "meta-montgomery": {
+      "region": "SRSO",
+      "own": null
+    },
+    "meta-kuna": {
+      "region": "NWPP",
+      "own": {
+        "kind": "utility",
+        "status": "running",
+        "text": "Idaho Power: about 37% hydro from the Snake River and its tributaries, 23% gas and 10% coal in 2025",
+        "source": {
+          "title": "Idaho Power, 2026",
+          "url": "https://docs.idahopower.com/pdfs/newscommunity/news/customerconnection/202604.pdf"
+        }
+      }
+    },
+    "meta-huntsville": {
+      "region": "SRTV",
+      "own": {
+        "kind": "utility",
+        "status": "running",
+        "text": "Tennessee Valley Authority grid, with two solar farms (377 MW) supporting the site",
+        "source": {
+          "title": "Epoch AI",
+          "url": "https://epoch.ai/data/ai-data-centers/directory/meta-huntsville"
+        }
+      }
+    },
+    "google-red-oak": {
+      "region": "ERCT",
+      "own": null
+    },
+    "google-the-dalles": {
+      "region": "NWPP",
+      "own": {
+        "kind": "utility",
+        "status": "running",
+        "text": "Northern Wasco PUD. Its 2023 supply averaged 0.23 t of CO₂ per MWh, so it is not all hydro",
+        "source": {
+          "title": "Oregon DEQ, 2025",
+          "url": "https://oregon.gov/deq/ghgp/Documents/cfpElectricCIV2025.pdf"
+        }
+      }
+    },
+    "meta-cheyenne": {
+      "region": "RMPA",
+      "own": null
+    },
+    "coreweave-muskogee-ok": {
+      "region": "SPSO",
+      "own": null
+    },
+    "meta-eagle-mountain": {
+      "region": "NWPP",
+      "own": {
+        "kind": "gas",
+        "status": "planned",
+        "text": "The 521 MW Eagle Mountain gas plant (Aquila), expected in 2027 or 2028",
+        "source": {
+          "title": "Environmental Integrity Project, 2026",
+          "url": "https://environmentalintegrity.org/wp-content/uploads/2026/06/EIP-Data-Center-Power-Report-EMBARGOED-for-7.1.26.pdf"
+        }
+      }
+    },
+    "google-lincoln": {
+      "region": "MROW",
+      "own": null
+    },
+    "meta-aiken": {
+      "region": "SRVC",
+      "own": null
+    },
+    "google-lancaster": {
+      "region": "RFCW",
+      "own": null
+    },
+    "meta-los-lunas": {
+      "region": "AZNM",
+      "own": null
+    },
+    "aws-berwick": {
+      "region": "RFCE",
+      "own": null
+    },
+    "google-kansas-city-east": {
+      "region": "SPNO",
+      "own": null
+    },
+    "coreweave-lancaster-greenfield-site": {
+      "region": "RFCE",
+      "own": null
+    },
+    "google-midlothian": {
+      "region": "ERCT",
+      "own": null
+    },
+    "stack-infrastructure-nva02": {
+      "region": "SRVC",
+      "own": null
+    },
+    "meta-gallatin": {
+      "region": "SRTV",
+      "own": null
+    },
+    "coreweave-chester-va": {
+      "region": "SRVC",
+      "own": null
+    },
+    "microsoft-sat40": {
+      "region": "ERCT",
+      "own": null
+    },
+    "meta-sarpy": {
+      "region": "MROW",
+      "own": null
+    },
+    "google-arcola": {
+      "region": "SRVC",
+      "own": null
+    },
+    "coreweave-marble-nc": {
+      "region": "SRVC",
+      "own": null
+    },
+    "coreweave-ellendale-nd": {
+      "region": "MROW",
+      "own": null
+    },
+    "stream-phoenix": {
+      "region": "AZNM",
+      "own": null
+    },
+    "microsoft-nebius-new-jersey": {
+      "region": "RFCE",
+      "own": null
+    },
+    "microsoft-sat14": {
+      "region": "ERCT",
+      "own": null
+    },
+    "core42-lake-mariner": {
+      "region": "NYUP",
+      "own": {
+        "kind": "utility",
+        "status": "running",
+        "text": "Western New York grid: 89% carbon-free, mostly Niagara Falls hydro and nuclear",
+        "source": {
+          "title": "Data Center Richness",
+          "url": "https://datacenterrichness.substack.com/p/inside-an-accelerated-ai-data-center"
+        }
+      }
+    },
+    "vantage-tx1": {
+      "region": "ERCT",
+      "own": null
+    },
+    "coreweave-dalton-1-2": {
+      "region": "SRSO",
+      "own": null
+    },
+    "xai-qts-atlanta": {
+      "region": "SRSO",
+      "own": null
+    }
+  }
+}

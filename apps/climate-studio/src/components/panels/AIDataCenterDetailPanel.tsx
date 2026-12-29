@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { X, AlertTriangle, Clock, MapPin, Thermometer, Factory as FactoryIcon } from 'lucide-react'
 import { useTheme } from '../../contexts/ThemeContext'
 import { dataCenterImpact } from '../../utils/dataCenterImpact'
+import { dataCenterPower, GRID_DATA_YEAR } from '../../utils/dataCenterPower'
 
 /** Epoch AI tags each owner and user with how sure it is. */
 interface TaggedName {
@@ -54,6 +55,9 @@ export function AIDataCenterDetailPanel({ datacenter, onClose, sameLocation = []
 
   const [showFullNote, setShowFullNote] = useState(false)
   const impactInfo = dataCenterImpact(datacenter.power_capacity_mw)
+  const power = dataCenterPower(datacenter.id)
+  const muted = isDark ? '#9ca3af' : '#697487'
+  const strong = isDark ? '#e5e7eb' : '#101728'
 
   // Determine panel variation
   const isBuilt = datacenter.status === 'operational'
@@ -213,6 +217,46 @@ export function AIDataCenterDetailPanel({ datacenter, onClose, sameLocation = []
                 </div>
               )}
             </div>
+
+            {power && (
+              <>
+                <div className="h-px w-full mb-3" style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : '#e0e0e0' }} />
+                <div className="text-xs mb-3 flex flex-col gap-2.5" style={{ color: muted }} data-testid="dc-power-source">
+                  <div>
+                    <div>Power Source</div>
+                    <div className="font-semibold" style={{ color: strong }}>{power.headline}</div>
+                  </div>
+                  <p className="m-0">
+                    {power.own ? (
+                      <>
+                        {power.own.text}.{' '}
+                        <a href={power.own.source.url} target="_blank" rel="noopener noreferrer" className="underline">{power.own.source.title}</a>
+                      </>
+                    ) : 'We found no published supply for this site itself.'}
+                  </p>
+                  <div>
+                    <div className="mb-1">Regional grid mix: {power.region}</div>
+                    <div className="flex h-2 w-full rounded-full overflow-hidden mb-1.5" aria-hidden="true">
+                      {power.shares.map(s => <div key={s.key} style={{ width: `${s.pct}%`, backgroundColor: s.color }} />)}
+                    </div>
+                    <ul className="list-none p-0 m-0 space-y-0.5">
+                      {power.shares.filter(s => s.pct >= 0.5).map(s => (
+                        <li key={s.key} className="flex items-baseline gap-1.5">
+                          <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: s.color }} />
+                          <span className="flex-1">{s.label}{s.detail && ` (${s.detail})`}</span>
+                          <span className="font-semibold" style={{ color: strong }}>{Math.round(s.pct)}%</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  {power.dams && <p className="m-0">Region's largest dams: {power.dams}</p>}
+                  <p className="m-0 text-[10px]">
+                    The mix is an average for the region, not this site's own supply.{' '}
+                    <a href="https://www.epa.gov/egrid" target="_blank" rel="noopener noreferrer" className="underline">EPA eGRID</a> {GRID_DATA_YEAR}
+                  </p>
+                </div>
+              </>
+            )}
 
             <div className="h-px w-full mb-3" style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : '#e0e0e0' }} />
             <p className={`text-xs mb-0 ${showFullNote ? '' : 'line-clamp-4'}`} style={{ color: isDark ? '#9ca3af' : '#697487' }}>

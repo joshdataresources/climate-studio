@@ -10,6 +10,14 @@ import {
   femaFloodTileUrl,
   FEMA_FLOOD_MIN_ZOOM,
 } from '../utils/femaFloodTiles'
+import {
+  LOCAL_FLOOD_COLOR,
+  LOCAL_FLOOD_MAPS,
+  LOCAL_FLOOD_MIN_ZOOM,
+  localFloodLayerId,
+  localFloodTileUrl,
+  registerLocalFloodTileProtocol,
+} from '../utils/localFloodTiles'
 import { noaaInundationFeet } from '../config/climateProjections'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { useMap } from '../contexts/MapContext'
@@ -883,6 +891,8 @@ export default function ClimateStudioView() {
   const [showWildfireLayer, setShowWildfireLayer] = useState(false)
   const [showFemaFloodLayer, setShowFemaFloodLayer] = useState(false)
   const [femaFloodOpacity, setFemaFloodOpacity] = useState(0.65)
+  const [showLocalFloodMaps, setShowLocalFloodMaps] = useState(false)
+  const [failedLocalFloodMaps, setFailedLocalFloodMaps] = useState<ReadonlySet<string>>(new Set())
   const [wildfireOpacity, setWildfireOpacity] = useState(0.2)
   const [showHumidityWetBulb, setShowHumidityWetBulb] = useState(true)
   const [showTopographicRelief, setShowTopographicRelief] = useState(true) // Default ON at 20% opacity
@@ -912,6 +922,7 @@ export default function ClimateStudioView() {
     ai_data_centers: showAIDataCentersLayer,
     wildfire_hazard: showWildfireLayer,
     fema_flood: showFemaFloodLayer,
+    local_flood_maps: showLocalFloodMaps,
   }
   viewLayerSettersRef.current = {
     sea_level_rise: setShowSeaLevelRiseLayer,
@@ -925,6 +936,7 @@ export default function ClimateStudioView() {
     ai_data_centers: setShowAIDataCentersLayer,
     wildfire_hazard: setShowWildfireLayer,
     fema_flood: setShowFemaFloodLayer,
+    local_flood_maps: setShowLocalFloodMaps,
   }
 
   useEffect(() => {
@@ -2118,6 +2130,56 @@ export default function ClimateStudioView() {
             FEMA National Flood Hazard Layer. A 1% annual chance is the "100-year"
             flood — roughly a one in four chance over a 30-year mortgage.
           </p>
+          <div className="border-t border-border pt-3 space-y-2">
+            <label className="flex items-start gap-2 cursor-pointer">
+              <input
+                type="checkbox"
+                className="mt-0.5 h-4 w-4 flex-shrink-0 accent-blue-500"
+                checked={showLocalFloodMaps}
+                onChange={() => setShowLocalFloodMaps(!showLocalFloodMaps)}
+              />
+              <span className="min-w-0">
+                <span className="block text-xs font-semibold text-foreground">City and state flood maps</span>
+                <span className="block text-[11px] text-muted-foreground">
+                  Drawn over FEMA's, where a city, county or state publishes its own
+                </span>
+              </span>
+            </label>
+            {showLocalFloodMaps && (
+              <div className="space-y-2" data-testid="local-flood-maps">
+                <div className="flex items-center gap-2 text-[11px] text-foreground">
+                  <div
+                    className="w-4 h-3 rounded-sm flex-shrink-0 border border-black/10"
+                    style={{ backgroundColor: `rgb(${LOCAL_FLOOD_COLOR.join(',')})` }}
+                  />
+                  Local flood area
+                </div>
+                {LOCAL_FLOOD_MAPS.map(m => (
+                  <div key={m.id} className="text-[11px] leading-snug">
+                    <button
+                      className="unstyled-btn p-0 bg-transparent border-none cursor-pointer font-semibold text-[#5a7cec] hover:underline"
+                      onClick={() => setViewport({ ...viewport, ...m.view })}
+                    >
+                      {m.place}
+                    </button>
+                    <div className="text-muted-foreground">
+                      {m.shows}.{' '}
+                      <a href={m.url} target="_blank" rel="noopener noreferrer" className="underline">{m.publisher}</a>
+                    </div>
+                    {failedLocalFloodMaps.has(m.id) && (
+                      <div role="status" className="text-foreground">
+                        This map isn't loading fully right now, so gaps don't mean no flood risk.
+                      </div>
+                    )}
+                  </div>
+                ))}
+                <p className="text-[10px] text-muted-foreground leading-snug">
+                  Shown from zoom {LOCAL_FLOOD_MIN_ZOOM}. Each place measures flooding differently, so don't
+                  compare them with each other. City scores use FEMA data only.
+                </p>
+              </div>
+            )}
+          </div>
         </div>
       )}
     </div>
@@ -2614,8 +2676,9 @@ export default function ClimateStudioView() {
     console.log('🎨 WaterAccessView: Changing map style to:', mapStyle)
     console.log('📦 Current aquifer data:', currentAquiferData ? `${currentAquiferData.features.length} features` : 'none')
 
-    // Change the style
-    map.setStyle(mapStyle as any)
+    // Load the style in full. By default MapLibre applies only the differences, which removes
+    // every layer the app added but never fires the style.load event that restores them.
+    map.setStyle(mapStyle as any, { diff: false })
 
     // Function to restore everything after style loads with retry logic
     const restoreLayersAndData = (retryCount = 0) => {
@@ -3015,7 +3078,7 @@ export default function ClimateStudioView() {
         console.log('Map already removed during sea level layer cleanup')
       }
     }
-  }, [showSeaLevelRiseLayer, seaLevelRiseFeet, controls.projectionYear, mapLoaded])
+  }, [showSeaLevelRiseLayer, seaLevelRiseFeet, controls.projectionYear, mapLoaded, mapStyleEpoch])
 
   // Manage Wildfire Hazard Potential layer (USFS raster ImageServer, client-side — no backend)
   useEffect(() => {
@@ -3048,7 +3111,7 @@ export default function ClimateStudioView() {
         console.log('Map already removed during wildfire layer cleanup')
       }
     }
-  }, [showWildfireLayer, wildfireOpacity, mapLoaded])
+  }, [showWildfireLayer, wildfireOpacity, mapLoaded, mapStyleEpoch])
 
   // Manage the FEMA flood hazard layer (NFHL MapServer, fetched direct from FEMA)
   useEffect(() => {
@@ -3086,7 +3149,56 @@ export default function ClimateStudioView() {
         console.log('Map already removed during FEMA flood layer cleanup')
       }
     }
-  }, [showFemaFloodLayer, femaFloodOpacity, mapLoaded])
+  }, [showFemaFloodLayer, femaFloodOpacity, mapLoaded, mapStyleEpoch])
+
+  // Local flood maps: an option on the FEMA layer, drawn over it. Runs after the FEMA
+  // effect so that these layers are added on top.
+  const localFloodVisible = showFemaFloodLayer && showLocalFloodMaps
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !mapLoaded || !localFloodVisible) return
+    registerLocalFloodTileProtocol()
+    setFailedLocalFloodMaps(new Set())
+
+    const onError = (event: unknown) => {
+      const failed = LOCAL_FLOOD_MAPS.find(m => localFloodLayerId(m.id) === (event as { sourceId?: string }).sourceId)
+      if (failed) setFailedLocalFloodMaps(prev => new Set(prev).add(failed.id))
+    }
+    map.on('error', onError)
+
+    for (const m of LOCAL_FLOOD_MAPS) {
+      const id = localFloodLayerId(m.id)
+      if (!map.getSource(id)) {
+        map.addSource(id, {
+          type: 'raster',
+          tiles: [localFloodTileUrl(m.id)],
+          tileSize: m.tileSize,
+          minzoom: LOCAL_FLOOD_MIN_ZOOM,
+          bounds: m.bounds,
+          attribution: m.publisher,
+        })
+      }
+      if (!map.getLayer(id)) {
+        map.addLayer(
+          { id, type: 'raster', source: id, minzoom: LOCAL_FLOOD_MIN_ZOOM, paint: { 'raster-opacity': 0.55 } },
+          getBeforeId(map, id)
+        )
+      }
+    }
+
+    return () => {
+      try {
+        map.off('error', onError)
+        for (const m of LOCAL_FLOOD_MAPS) {
+          const id = localFloodLayerId(m.id)
+          if (map.getLayer(id)) map.removeLayer(id)
+          if (map.getSource(id)) map.removeSource(id)
+        }
+      } catch {
+        console.log('Map already removed during local flood map cleanup')
+      }
+    }
+  }, [localFloodVisible, mapLoaded, mapStyleEpoch])
 
   // Add/remove temperature projection layer based on climate context toggle
   useEffect(() => {
@@ -3627,7 +3739,7 @@ export default function ClimateStudioView() {
       safeRemoveLayer(map, 'factory-labels')
       safeRemoveSource(map, 'factories')
     }
-  }, [mapLoaded, showFactoriesLayer])
+  }, [mapLoaded, showFactoriesLayer, mapStyleEpoch])
 
   // AI Data Centers Layer - Map Visualization with ⚡ electricity symbols
   useEffect(() => {
@@ -3778,7 +3890,7 @@ export default function ClimateStudioView() {
       safeRemoveLayer(map, 'datacenter-glow')
       safeRemoveSource(map, 'ai-datacenters')
     }
-  }, [mapLoaded, showAIDataCentersLayer])
+  }, [mapLoaded, showAIDataCentersLayer, mapStyleEpoch])
 
   // Handle Topographic Relief layer rendering
   useEffect(() => {
@@ -3820,7 +3932,7 @@ export default function ClimateStudioView() {
       safeRemoveLayer(map, 'contours')
       safeRemoveSource(map, 'mapbox-dem')
     }
-  }, [mapLoaded, showTopographicRelief])
+  }, [mapLoaded, showTopographicRelief, mapStyleEpoch])
 
   // Handle Precipitation & Drought layer rendering
   useEffect(() => {
