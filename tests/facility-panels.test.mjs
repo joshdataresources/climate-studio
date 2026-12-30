@@ -65,6 +65,8 @@ const elecText = (await elec.count()) ? await elec.innerText() : ''
 report.ok('annual electricity is labelled as a full-load estimate', /assumes full load/.test(elecText), elecText)
 
 // Status badges. Close the open panel first: it covers the middle of the map.
+// Returns the text with More details open; what it showed before that is in closedText.
+let closedText = '', closedHeight = 0
 const openSite = async (name, headings = [name]) => {
   const open = page.locator('.widget-container').filter({ has: page.locator('h2') })
   await open.locator('h2').locator('xpath=../following-sibling::button').click()
@@ -75,7 +77,13 @@ const openSite = async (name, headings = [name]) => {
     return { lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }
   }, [dc.id, name])
   await openFeature(dc.id, at.lat, at.lng)
-  return page.locator('.widget-container').filter({ has: page.locator('h2', { hasText: new RegExp(headings.join('|')) }) }).innerText({ timeout: 10000 })
+  const panel = page.locator('.widget-container').filter({ has: page.locator('h2', { hasText: new RegExp(headings.join('|')) }) })
+  await panel.waitFor({ timeout: 10000 })
+  closedText = await panel.innerText()
+  closedHeight = (await panel.boundingBox()).height
+  await panel.getByRole('button', { name: 'More details' }).click()
+  await panel.locator('[data-testid="dc-more-details"]').waitFor({ timeout: 5000 })
+  return panel.innerText()
 }
 
 // A built, low-impact site fell through to the "Announced" badge.
@@ -99,7 +107,34 @@ report.ok('it links to its sources', links.length > 1 && links.every(h => /^http
 
 const hydro = await openSite('Google The Dalles')
 report.ok('a hydro region names the dams and river', /Grand Coulee, Chief Joseph, John Day \(Columbia River\)/.test(hydro))
+report.ok('the dams, the mix caveat and the note wait behind More details',
+  !/largest dams|not this site's own supply|Building 2 is estimated/.test(closedText) && /Building 2 is estimated/.test(hydro), closedText.slice(0, 200))
+report.ok('the closed panel still calls the mix a regional average', /Regional grid mix \(average\)/.test(closedText))
+report.ok('the closed panel is shorter than the open one',
+  closedHeight < (await page.locator('.widget-container').filter({ has: page.locator('h2') }).boundingBox()).height, `${closedHeight}px`)
+report.ok('the dates sit in the right-hand column',
+  (await page.locator('.detail-popup-right-col').getByText('First Power Recorded').count()) === 1)
+await page.setViewportSize({ width: 390, height: 844 })
+report.ok('on a phone, where the right column is hidden, the dates still show',
+  await page.locator('[data-testid="dc-dates-mobile"]').getByText('First Power Recorded').isVisible() &&
+  !(await page.locator('.detail-popup-right-col').isVisible()))
+await page.setViewportSize({ width: 1600, height: 1000 })
+report.ok('on a wide screen the dates show once', !(await page.locator('[data-testid="dc-dates-mobile"]').isVisible()))
 report.ok('a mixed grid is not called hydro', /Regional grid: mixed, fossil fuel largest/.test(hydro))
+// The longest note in the list used to push the close button off the top.
+await openSite('Colossus 2')
+await page.setViewportSize({ width: 1440, height: 900 })
+const tall = await page.locator('.detail-popup-panel').boundingBox()
+report.ok('the longest panel stays on screen with details open', tall.y >= 0 && tall.y + tall.height <= 900, JSON.stringify(tall))
+await page.setViewportSize({ width: 390, height: 844 })
+// The panel slides to its new place after the resize, so wait for it to settle.
+const closeOnTop = await page.waitForFunction(() => {
+  const b = document.querySelector('.detail-popup-panel h2').parentElement.nextElementSibling
+  const r = b.getBoundingClientRect()
+  return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+}, null, { timeout: 5000 }).then(() => true, () => false)
+report.ok('on a phone nothing covers its close button', closeOnTop)
+await page.setViewportSize({ width: 1600, height: 1000 })
 const unknown = await openSite('Google Omaha')
 report.ok('a site with nothing published says so', /We found no published supply for this site itself/.test(unknown))
 
