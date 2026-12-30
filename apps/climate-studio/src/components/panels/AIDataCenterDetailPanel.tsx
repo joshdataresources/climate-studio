@@ -1,6 +1,6 @@
 // AI Data Center Detail Panel - figures from Epoch AI (see scripts/build-ai-datacenters.py)
 import { useState } from 'react'
-import { X, AlertTriangle, Clock, MapPin, Thermometer, Factory as FactoryIcon } from 'lucide-react'
+import { X, AlertTriangle, ChevronDown, Clock, MapPin, Thermometer, Factory as FactoryIcon } from 'lucide-react'
 import { useTheme } from '../../contexts/ThemeContext'
 import { dataCenterImpact } from '../../utils/dataCenterImpact'
 import { dataCenterPower, GRID_DATA_YEAR } from '../../utils/dataCenterPower'
@@ -53,7 +53,7 @@ export function AIDataCenterDetailPanel({ datacenter, onClose, sameLocation = []
   const { theme } = useTheme()
   const isDark = theme === 'dark'
 
-  const [showFullNote, setShowFullNote] = useState(false)
+  const [showDetails, setShowDetails] = useState(false)
   const impactInfo = dataCenterImpact(datacenter.power_capacity_mw)
   const power = dataCenterPower(datacenter.id)
   const muted = isDark ? '#9ca3af' : '#697487'
@@ -87,6 +87,18 @@ export function AIDataCenterDetailPanel({ datacenter, onClose, sameLocation = []
   const names = (list: TaggedName[]) =>
     list.map(n => (n.confidence && n.confidence !== 'confident' ? `${n.name} (${n.confidence})` : n.name)).join(', ') || 'Not known'
 
+  const dates = isBuilt
+    ? [
+        ['First Power Recorded', yearOf(datacenter.first_power)],
+        datacenter.planned_power_mw
+          ? [`Planned by ${yearOf(datacenter.planned_date)}`, `${datacenter.planned_power_mw.toLocaleString()} MW`]
+          : ['Planned Expansion', 'None recorded'],
+      ]
+    : [
+        ['Construction Started', yearOf(datacenter.construction_start)],
+        ['First Power Expected', yearOf(datacenter.first_power)],
+      ]
+
   const stats = [
     [isBuilt ? 'Capital Cost (est.)' : 'Planned Cost (est.)', formatCurrency(datacenter.capital_cost_usd)],
     ['Buildings Operating', datacenter.buildings_operating?.toString() ?? 'Not known'],
@@ -99,8 +111,20 @@ export function AIDataCenterDetailPanel({ datacenter, onClose, sameLocation = []
     ],
   ]
 
+  const renderStat = ([label, value]: string[]) => (
+    <div
+      key={label}
+      className="p-3 border-t"
+      style={{ borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)' }}
+    >
+      <div className="text-[11px] mb-1" style={{ color: isDark ? '#9ca3af' : '#697487' }}>{label}</div>
+      <div className="text-xs font-semibold" style={{ color: isDark ? '#fff' : '#000' }}>{value}</div>
+    </div>
+  )
+
   return (
-    <div className="widget-container">
+    // Never taller than the window (or, on phones, the space under the toolbar), so the close button stays in reach
+    <div className="widget-container overflow-y-auto max-h-[calc(100dvh-90px)] min-[769px]:max-h-[calc(100dvh-40px)]">
       {/* Header - Figma style: Name as title, company + location as subtitle */}
       <div className="flex items-start justify-between pb-3">
         <div className="flex-1">
@@ -221,7 +245,7 @@ export function AIDataCenterDetailPanel({ datacenter, onClose, sameLocation = []
             {power && (
               <>
                 <div className="h-px w-full mb-3" style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : '#e0e0e0' }} />
-                <div className="text-xs mb-3 flex flex-col gap-2.5" style={{ color: muted }} data-testid="dc-power-source">
+                <div className="text-xs flex flex-col gap-2.5" style={{ color: muted }} data-testid="dc-power-source">
                   <div>
                     <div>Power Source</div>
                     <div className="font-semibold" style={{ color: strong }}>{power.headline}</div>
@@ -235,7 +259,7 @@ export function AIDataCenterDetailPanel({ datacenter, onClose, sameLocation = []
                     ) : 'We found no published supply for this site itself.'}
                   </p>
                   <div>
-                    <div className="mb-1">Regional grid mix: {power.region}</div>
+                    <div className="mb-1">Regional grid mix (average): {power.region}</div>
                     <div className="flex h-2 w-full rounded-full overflow-hidden mb-1.5" aria-hidden="true">
                       {power.shares.map(s => <div key={s.key} style={{ width: `${s.pct}%`, backgroundColor: s.color }} />)}
                     </div>
@@ -249,69 +273,23 @@ export function AIDataCenterDetailPanel({ datacenter, onClose, sameLocation = []
                       ))}
                     </ul>
                   </div>
-                  {power.dams && <p className="m-0">Region's largest dams: {power.dams}</p>}
-                  <p className="m-0 text-[10px]">
-                    The mix is an average for the region, not this site's own supply.{' '}
-                    <a href="https://www.epa.gov/egrid" target="_blank" rel="noopener noreferrer" className="underline">EPA eGRID</a> {GRID_DATA_YEAR}
-                  </p>
                 </div>
               </>
             )}
 
-            <div className="h-px w-full mb-3" style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : '#e0e0e0' }} />
-            <p className={`text-xs mb-0 ${showFullNote ? '' : 'line-clamp-4'}`} style={{ color: isDark ? '#9ca3af' : '#697487' }}>
-              {datacenter.note}
-            </p>
-            {datacenter.note.length > 170 && (
-              <button
-                onClick={() => setShowFullNote(!showFullNote)}
-                className="text-xs font-semibold mt-1 p-0 bg-transparent border-none"
-                style={{ color: isDark ? '#e5e7eb' : '#101728' }}
-              >
-                {showFullNote ? 'Show less' : 'Show more'}
-              </button>
-            )}
           </div>
 
-          {/* Bottom Info Boxes */}
-          <div className="flex gap-3">
-            {(isBuilt
-              ? [
-                  ['First Power Recorded', yearOf(datacenter.first_power)],
-                  datacenter.planned_power_mw
-                    ? [`Planned by ${yearOf(datacenter.planned_date)}`, `${datacenter.planned_power_mw.toLocaleString()} MW`]
-                    : ['Planned Expansion', 'None recorded'],
-                ]
-              : [
-                  ['Construction Started', yearOf(datacenter.construction_start)],
-                  ['First Power Expected', yearOf(datacenter.first_power)],
-                ]
-            ).map(([label, value]) => (
-              <div
-                key={label}
-                className="flex-1 p-3 rounded-lg"
-                style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)' }}
-              >
-                <div className="text-[11px] mb-1" style={{ color: isDark ? '#9ca3af' : '#697487' }}>{label}</div>
-                <div className="text-xs font-semibold" style={{ color: isDark ? '#e5e7eb' : '#101728' }}>{value}</div>
-              </div>
-            ))}
+          {/* Phones hide the right column, so the dates show here instead */}
+          <div className="grid grid-cols-2 gap-3 min-[769px]:hidden" data-testid="dc-dates-mobile">
+            {dates.map(renderStat)}
           </div>
         </div>
 
         {/* RIGHT COLUMN - Supporting Info */}
         <div className="flex-1 flex flex-col gap-3 detail-popup-right-col">
           <div className="grid grid-cols-2 gap-3">
-            {stats.map(([label, value]) => (
-              <div
-                key={label}
-                className="p-3 border-t"
-                style={{ borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)' }}
-              >
-                <div className="text-[11px] mb-1" style={{ color: isDark ? '#9ca3af' : '#697487' }}>{label}</div>
-                <div className="text-xs font-semibold" style={{ color: isDark ? '#fff' : '#000' }}>{value}</div>
-              </div>
-            ))}
+            {stats.map(renderStat)}
+            {dates.map(renderStat)}
           </div>
 
           <div className="px-3 text-[11px]" style={{ color: isDark ? '#9ca3af' : '#697487' }} data-testid="dc-sources">
@@ -341,6 +319,34 @@ export function AIDataCenterDetailPanel({ datacenter, onClose, sameLocation = []
             </button>
           ))}
         </div>
+      </div>
+
+      {/* Background reading, closed by default so the panel stays short */}
+      <div className="mt-3 border-t" style={{ borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)' }}>
+        <button
+          onClick={() => setShowDetails(!showDetails)}
+          aria-expanded={showDetails}
+          aria-controls="dc-more-details"
+          className="w-full flex items-center justify-between pt-3 px-0 pb-0 text-xs font-semibold bg-transparent border-none"
+          style={{ color: strong }}
+        >
+          {showDetails ? 'Fewer details' : 'More details'}
+          <ChevronDown size={16} className={`transition-transform ${showDetails ? 'rotate-180' : ''}`} />
+        </button>
+        {showDetails && (
+          <div id="dc-more-details" className="flex flex-col min-[769px]:flex-row gap-2.5 min-[769px]:gap-4 mt-3 max-h-40 overflow-y-auto text-xs" style={{ color: muted }} data-testid="dc-more-details">
+            {power && (
+              <div className="flex-1 flex flex-col gap-2.5">
+                {power.dams && <p className="m-0">Region's largest dams: {power.dams}</p>}
+                <p className="m-0">
+                  The mix is an average for the region, not this site's own supply.{' '}
+                  <a href="https://www.epa.gov/egrid" target="_blank" rel="noopener noreferrer" className="underline">EPA eGRID</a> {GRID_DATA_YEAR}
+                </p>
+              </div>
+            )}
+            <p className="flex-1 m-0">{datacenter.note}</p>
+          </div>
+        )}
       </div>
     </div>
   )
